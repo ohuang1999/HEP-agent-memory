@@ -1,0 +1,136 @@
+---
+title: ML and agents in HEP analysis
+type: concept
+tags: [bridge, ml, agents, hep, automation]
+created: 2026-08-19
+updated: 2026-08-30
+sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+confidence: low
+---
+
+# ML and agents in HEP analysis
+
+**Definition:** The bridge page for this wiki's two halves — where machine learning and agentic systems touch the high-energy-physics workflow, what they already do, and where they plausibly could.
+
+> **Status: half-fed.** Three sources in — two physics, and now one genuine methods source ([[evenet-foundation-model-2026]]). The ML side of the bridge is real; the **agent** side is still entirely inference. Nothing in this wiki yet describes an LLM agent, a memory system, or an autonomous workflow in science. Claims marked *(inference)* remain the wiki's extrapolation.
+
+## What the physics literature already delegates to ML
+
+| Stage | Evidence | Source |
+|---|---|---|
+| Production-process classification within each decay mode | "mostly via dedicated machine-learning approaches" — the only explicit ML statement in the source | [[atlas-higgs-run2-combination-2022]] |
+| Real-time event selection | two-level trigger, 40 MHz → ~1 kHz; irreversible discard | [[atlas-experiment]] |
+| Reconstruction under pile-up, boosted H→bb̄ tagging | credited with up to **50%** of Run 2's sensitivity gain, beyond luminosity scaling | [[atlas-higgs-run2-combination-2022]] |
+
+That last row is the striking one: **method improvements bought as much as data volume did.** If that ratio holds, the methods half of this wiki is not a side interest — it is where the next factor comes from *(inference)*.
+
+### The saturation question, answered — and the constraint it reveals
+
+The table above was assembled when the wiki's physics sources said almost nothing about ML, which made "is frontier HEP less ML-saturated than the methods literature implies?" a live question. [[atlas-exotic-higgs-4b-6b-2025]] settles the descriptive half: a single 2025 search runs **at least five trained models** before it reaches its own classifier —
+
+| Model | Job |
+|---|---|
+| [[dexter|DeXTer]] deep-sets NN | tag merged double-b jets |
+| DeXTer-style NN regression (Huber loss) | calibrate B-jet mass |
+| DL1r deep NN | resolved b-tagging, 4 working points |
+| global NN jet calibration | jet energy resolution down to p_T > 15 GeV |
+| multivariate JVT | pileup jet rejection |
+| quadruplet selection NN (deep sets, mass-parameterised) | assign b-objects to the H→2a cascade |
+| XGBoost BDT, per mass point per region | signal/background |
+
+So the field is not ML-shy. **The constraint is not appetite — it is calibratability.** Every one of those models is a *component* whose efficiency is measured in data on a known process (tt̄, Z+g→bb̄, Z→μμ, W→qq), corrected by scale factors, and represented in the final likelihood by nuisance parameters — 45 variations for DL1r b-jets, 12 eigenvectors for DeXTer. See [[heavy-flavour-tagging]].
+
+That is the rule an end-to-end model has to satisfy to enter a published result, and it is the sharpest open challenge to [[foundation-models-in-hep]] the wiki holds *(inference — no source frames it this way)*. A b-tagger can be calibrated in tt̄. What is the known-answer process against which one calibrates a backbone that ingests a whole event and emits a significance? [[evenet-foundation-model-2026]] does not say; its own systematics work measures *stability*, not calibrated efficiency, and it disclaims being uncertainty-aware.
+
+## What the methods literature is actually building (2026)
+
+[[evenet-foundation-model-2026]] is the first source here written *from* the ML side, and it reframes the question. The proposal is not "add a classifier to an analysis" but **replace the per-analysis model-building layer entirely** with one pretrained backbone ([[foundation-models-in-hep]]), fine-tuned per task.
+
+| What it collapses | Previously | With [[evenet]] |
+|---|---|---|
+| signal/background discrimination | bespoke BDT or NN per analysis | one head, fine-tuned |
+| object→resonance assignment | [[spanet]], trained per topology | one head, and pretraining makes it near-free |
+| neutrino / invisible reconstruction | analytic weighted solvers | supervised diffusion head |
+| background modelling for searches | conditional normalising flow per search | generative head, ensembled |
+| mass-scan model training | one model per hypothesis (×121) | one backbone + adapters, 8M trainable params |
+
+The efficiency numbers are the argument: **~3× fewer optimiser steps**, **5% of the training data beating baselines at 100%**, and fine-tuning that runs on 1–16 GPUs after a one-time 512-GPU pretraining at [[nersc-perlmutter]]. If a HEP analysis's ML layer becomes a fine-tune rather than a research project, the human bottleneck moves upstream — to analysis *design*, which is exactly the layer an agent would have to operate at *(inference)*.
+
+Two findings from that source are worth carrying into any agentic design:
+
+1. **Constraint-violation as a diagnostic.** Forcing generated events onto exact two-body kinematics and measuring the required correction cleanly separated a model that learned physics (11–16%) from one that memorised data (75%) — and the latter's headline significance collapsed from apparently-fine to 1.45σ once the constraint was enforced. A cheap, *known-answer* check that catches a plausible-looking wrong result is precisely what [[monte-carlo-generator-stack]] notes is missing from these pipelines. See [[weakly-supervised-anomaly-detection]].
+2. **Negative results are reported.** Parameterised training — the field's standard trick for mass scans — lost to per-point fine-tuning, and the paper says so. An agent optimising this pipeline would have had to discover the same thing empirically.
+
+## Where the workload is, per the first source
+
+- >2,600 systematic uncertainty sources in one likelihood, each needing a correlation decision across ~20 analyses — see [[systematic-uncertainty-dominance]]
+- theory-uncertainty decomposition at [[simplified-template-cross-sections]] granularity (18 sources for ggF QCD scale alone)
+- reconciling analyses across differing reconstruction algorithms and software releases
+- driving [[root-roofit]] workspaces, scans, and Asimov datasets — see [[profile-likelihood-ratio]]
+
+## The negative datapoint: where ML is absent (and its 2026 counterpoint)
+[[severi-quantum-tops-entanglement-2022]] contains **no classifier, no network, no BDT** — b-tagging inside Delphes aside. That is notable rather than incidental. The analysis is a hard inference problem (extract a 3×3 matrix through a 12%-efficiency reconstruction with two unobserved neutrinos) solved entirely with hand-built machinery: an explicit likelihood-weighted neutrino solver, fixed analytic axis choices, and iterative Bayesian [[unfolding]]. The paper's own diagnosis is that its sensitivity is destroyed by unfolding, and the obvious ML response — simulation-based inference, or comparing at reconstructed level to skip the inversion — is never raised. Whether that is conservatism, a publication-date artefact (2021), or a real argument that these methods do not apply, the wiki cannot say *(gap)*.
+
+**Partial resolution.** [[evenet-foundation-model-2026]] takes the same physics — dileptonic t̄t, the same observable D, the same neutrino and pairing problems — and applies a foundation model to it, reporting a 70% improvement in precision on D over its stated benchmark. So the answer is largely "publication-date artefact": the methods community was already moving on this. **But it still unfolds.** The unfolding-free alternative that [[severi-quantum-tops-entanglement-2022]]'s own diagnosis points to is not taken by either paper, four years apart. The gap that remains is narrower and sharper than before — see [[unfolding]].
+
+## Three very different automation targets
+Holding the physics sources at once sharpens what "automating HEP" could mean, because they sit at different ends:
+
+| | [[atlas-higgs-run2-combination-2022]] | [[severi-quantum-tops-entanglement-2022]] | [[atlas-exotic-higgs-4b-6b-2025]] |
+|---|---|---|---|
+| The hard part | correlating >2,600 systematics across ~20 analyses | choosing observables and regularisation that survive [[unfolding]] | designing regions, object abstractions and discriminants for a soft, high-multiplicity final state |
+| Ground truth | none — it *is* the measurement | parton level, available in simulation | limits published per mass point |
+| Iteration cost | collaboration-scale | laptop-scale ([[fast-detector-simulation]]) | collaboration-scale (needs full sim + calibrated taggers) |
+| Access | internal software, config "available upon request" | fully public [[monte-carlo-generator-stack]] | no HEPData, no code found in the text *(gap)* |
+| Failure mode | biased headline number, hard to detect | plausible-looking number, checkable against published tables | a limit that is quietly weaker than it should be |
+| Verdict *(inference)* | highest value, least tractable | **lowest barrier to a real experiment** | richest inventory of *design* decisions; least reproducible |
+
+The second column is where an agent could actually be evaluated today. The knob space is enumerable (three cut selections × two unfolding methods × iterations 3–6 × bins 6–12 × SVD *k* 3–5 × fixed vs per-event axes × two test statistics), the inner loop is cheap, the ground truth is known, and the paper publishes answers at several grid points to score against. Also worth noting: the source's own validation move — reproduce [[cms-experiment]]'s published unfolded uncertainties at matched cuts before trusting your own chain — is exactly the kind of self-check an agent would need to perform unprompted.
+
+The catch is that nothing in that pipeline is *locally* checkable. An over-iterated unfold or a wrong generator tune emits a number, not an error. See [[monte-carlo-generator-stack]].
+
+## What the judgement layer actually consists of
+
+[[synthesis]] argues that if model-building collapses into a fine-tune, the remaining human work is analysis *design*. [[atlas-exotic-higgs-4b-6b-2025]] is the wiki's best inventory of what that layer contains, because a search has more of it than a measurement does. A partial list of decisions that paper made, none of which any model in it could have made:
+
+- Use ZH, not WH, on a background argument; trigger on the Z because the b's are untriggerable.
+- Invent the **b-object** abstraction that unifies three taggers' outputs into one countable quantity, so that regions can be defined by n_b + 2n_B + n_v.
+- Abandon cascade reconstruction in the 6b channel at ~1% full-reconstruction efficiency, and count instead.
+- Parameterise the *assignment* network on m_a but train the *classifier* per mass point.
+- Use reduced masses m_a^red, m_H^red because correlated jet energy response makes the residual better-resolved than the mass itself.
+- Choose which systematics to de-correlate between the 0ℓ and 2ℓ channels, and justify each.
+- Accept that Z+HF cannot be split into separate normalisations because the control regions cannot constrain them.
+
+Each is small, physics-reasoned, locally checkable in simulation, and consequential. That combination is what makes the layer a plausible agentic target rather than a wall *(inference)* — and the sheer count of them (dozens, in one paper) is what makes it worth automating at all.
+
+**A hazard that comes with it.** An agent that searches this decision space against a metric evaluated on data is running an uncontrolled multiple-comparisons procedure. HEP's defence is procedural — blinding, plus a trials factor — and [[atlas-exotic-higgs-4b-6b-2025]] shows the stakes: a 3.28σ local excess is 2.57σ global. Any agentic analysis proposal needs a blinding protocol before it needs anything else. See [[look-elsewhere-effect]].
+
+## Candidate agentic surfaces *(all inference)*
+
+1. **Combination bookkeeping** — proposing and checking nuisance-parameter correlation schemes; flagging inconsistent treatments across input analyses.
+2. **Reproduction** — re-deriving a published result from [[hepdata]] plus open code. Blocked in both directions so far: the ATLAS configuration layer is "available upon request", and [[severi-quantum-tops-entanglement-2022]] publishes no code, no HEPData record and no tool versions at all, despite running an entirely public stack. Reproducing the latter from its prose is a well-posed, self-contained benchmark task *(inference)*.
+3. **Fine-tuning-recipe search** — with a pretrained backbone available ([[evenet]]), the per-analysis ML decision shrinks to an enumerable grid: which heads, freeze vs adapter vs full fine-tune, backbone LR ratio, dataset fraction, parameterised vs per-point. [[evenet-foundation-model-2026]] runs exactly that grid by hand as its ablation study. Cheap inner loop, published answers to score against — the same properties that make the t̄t pipeline a good benchmark *(inference)*.
+4. **Literature synthesis** — precisely what this wiki is; two collaborations publishing companion measurements of the same quantities ([[cms-experiment]]) is a natural cross-check task.
+5. **Analysis-preservation QA** — checking that a decade-old analysis still runs and still gives the same numbers.
+
+## The counterargument, stated fairly
+Correlation schemes and uncertainty models are physics judgements with a direct path to a wrong headline number, made by people who can be held accountable for them. "Tedious" is not the same as "safe to delegate". Any claim on this page about agents helping should be treated as a hypothesis the wiki is trying to test, not a position it holds.
+
+## What to read next
+- Anything on **LLM agents, agent memory, or autonomous experimentation** in scientific workflows *(gap — still zero sources; this is now the only completely unfed half of the domain)*
+- **Simulation-based inference / unfolding-free measurement** — pointed at by [[severi-quantum-tops-entanglement-2022]]'s diagnosis and still not taken by [[evenet-foundation-model-2026]] *(gap, twice sharpened)*
+- **OmniLearned** — the object-level framework [[evenet-foundation-model-2026]] names as its integration target and never describes *(gap)*
+- **Differentiable simulation / end-to-end differentiable analysis pipelines** — named by that source as the route to "gradient-based optimisation from experimental observables directly to fundamental theory parameters" *(gap)*
+- The [[spanet]] paper directly, rather than through a successor's benchmark table *(gap)*
+- The ATLAS or CMS experimental t̄t entanglement measurement, if it exists — would show what real systematics do to a projection *(gap)*
+- The CMS companion Higgs paper — see [[cms-experiment]]
+- A source on ML triggers / real-time inference *(gap)*
+- A source on ATLAS analysis preservation and RECAST-style workflows *(gap)*
+- **How a learned component is calibrated for use in a published result** — the DeXTer or DL1r calibration papers themselves. This is now the load-bearing unread topic: it is the rule that decides whether a foundation model can enter a real search at all *(gap)*
+
+## Evaluation
+If a memory-centric agent is the contribution, the eval design lives at
+[[benchmarking-agent-memory-in-hep]] — ablation ladder, HEP task substrate, memory-specific metrics.
+
+## Related
+[[benchmarking-agent-memory-in-hep]] · [[systematic-uncertainty-dominance]] · [[hepdata]] · [[root-roofit]] · [[trexfitter]] · [[atlas-experiment]] · [[atlas-higgs-run2-combination-2022]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[heavy-flavour-tagging]] · [[dexter]] · [[exotic-higgs-decays]] · [[look-elsewhere-effect]] · [[cls-limit-setting]] · [[unfolding]] · [[fast-detector-simulation]] · [[monte-carlo-generator-stack]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet]] · [[hybrid-pretraining-with-simulation-labels]] · [[weakly-supervised-anomaly-detection]] · [[significance-improvement-characteristic]] · [[cms-open-data]]

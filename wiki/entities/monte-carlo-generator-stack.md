@@ -1,0 +1,72 @@
+---
+title: Monte Carlo generator stack (MadGraph / Pythia / Delphes / RooUnfold)
+type: entity
+kind: framework
+tags: [hep, simulation, software, tooling, automation]
+created: 2026-08-23
+updated: 2026-08-30
+sources: [severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+confidence: high
+---
+
+# Monte Carlo generator stack
+
+**What it is:** The standard public toolchain for turning a Lagrangian into pseudo-data — matrix-element generation → parton shower → detector response → statistical correction — and the substrate on which essentially all HEP phenomenology runs.
+
+## Summary
+The stack is modular and each stage has a dominant public implementation. [[severi-quantum-tops-entanglement-2022]] runs the canonical configuration end to end, and its description doubles as a worked example of the pipeline's shape. Each stage is separately configurable, separately versioned, and separately capable of silently changing an answer — which is why the source spends as much text on validation as on physics.
+
+## The stages, as used in the source
+
+| Stage | Tool | Configuration in the source |
+|---|---|---|
+| Matrix elements | **MadGraph5_aMC@NLO** | LO in the SM, pp → ℓ⁻ℓ⁺ν ν̄ b b̄ at 13 TeV; **~5,000 diagrams** summed (non-, single-, double-resonant, plus non-top diagrams reaching the same final state); cuts only m_ℓℓ > 5 GeV (same flavour, for IR safety of γ*→ℓℓ) and lepton p_T > 10 GeV; rate normalised to a measured cross section |
+| Spin correlations / finite width in decays | **MadSpin** | used for the NLO QCD robustness check at 250 fb⁻¹ |
+| Shower and hadronisation | **Pythia 8** | default |
+| Detector, trigger, reconstruction | **Delphes** | ATLAS setup — see [[fast-detector-simulation]] |
+| Unfolding | **RooUnfold** | iterative Bayesian (3–6 iterations, 6–12 bins), cross-checked with SVD (k = 3–5) — see [[unfolding]] |
+
+## Key facts
+- **The stack is where the physics assumptions hide.** NLO QCD corrections to the [[spin-correlation-matrix]] are known to be small, so the source works at LO and verifies with MadSpin that the test statistics move only at the **percent level** — sub-leading to statistical uncertainty at realistic LHC luminosities (per [[severi-quantum-tops-entanglement-2022]]).
+- **Summing ~5,000 diagrams including non-resonant contributions** is what lets the source claim its irreducible backgrounds are modelled rather than estimated — the final state, not the t̄t intermediate state, defines the generated process.
+- RooUnfold sits in the [[root-roofit]] ecosystem; the rest of the stack is independent of it.
+- Every tool here is **public and citable**, unlike the collaboration reconstruction software behind [[atlas-higgs-run2-combination-2022]].
+
+## Relationships
+- **Feeds** [[fast-detector-simulation]] → [[unfolding]] → [[spin-correlation-matrix]]
+- **Used by** [[severi-quantum-tops-entanglement-2022]]
+- **Adjacent to** [[root-roofit]] (statistics/fitting side of the same ecosystem)
+- **Standing in for** the collaborations' full-simulation chains at [[atlas-experiment]] and [[cms-experiment]]
+
+## Automation surface *(inference)*
+Each stage is driven by text config — MadGraph process cards, Pythia settings, Delphes detector cards, RooUnfold parameters — which is to say the entire pipeline is an LLM-legible artefact. Its weakness as an automation target is also clear: correctness is not locally checkable. A wrong Pythia tune or an over-iterated unfold produces a plausible number, not an error. Validation is comparison against known results, and the source demonstrates the pattern (reproduce CMS's unfolded uncertainties at matched cuts before trusting your own). See [[ml-in-hep-analysis]].
+
+## Open questions
+- No version numbers or config files are published with [[severi-quantum-tops-entanglement-2022]] — no Zenodo, no HEPData, no repository. Reproducing it means rebuilding the stack from prose. What would it take to actually re-derive the paper's tables? *(open — a concrete test case for an analysis agent)*
+- How much do generator-level choices (tune, PDF set, scale choice) move the entanglement markers? Not studied; only the LO→NLO step is checked.
+
+
+## Same stack, industrial scale
+
+[[evenet-foundation-model-2026]] runs the identical MadGraph5_aMC@NLO → Pythia → Delphes chain that [[severi-quantum-tops-entanglement-2022]] does, at √s = 13 TeV — but generates **2.93 billion events** and keeps 543M after preselection, across QCD, t̄t, t̄tW, t̄tZ, V+jets, dibosons and H(WW*). Generator-level filters (p_T > 10 GeV on jets/leptons/photons, |η| < 2.5 on leptons, process-specific multiplicity requirements) do the trimming.
+
+Two observations worth carrying:
+
+- **The public stack is the pretraining corpus.** Whatever this toolchain gets wrong about physics is now baked into a distributed model checkpoint, not just into one paper's tables. See [[hybrid-pretraining-with-simulation-labels]].
+- **The reproducibility contrast is stark.** Same tools, opposite disclosure: [[severi-quantum-tops-entanglement-2022]] publishes no versions, no configs, no repository; [[evenet-foundation-model-2026]] publishes weights and datasets on HuggingFace and code on GitHub (pretraining configs alone are "upon request"). The obstacle to reproduction was never the stack — it is a norms question *(inference)*.
+
+For the downstream [[cms-open-data]] samples, the generator chain is visible in the dataset names themselves (`powheg-pythia8`, `madgraphMLM-pythia8`, `amcatnlo-pythia8`) — i.e. full-simulation CMS production rather than Delphes.
+
+## The collaboration version of the same stack
+
+[[atlas-exotic-higgs-4b-6b-2025]] runs the same generators to a different standard, and the contrast is instructive. Powheg Box v2 + Pythia 8 for signal and tt̄; Sherpa 2.2.11 for V+jets at NLO for ≤2 partons and LO to 5; MadGraph5_aMC@NLO as the alternative; EvtGen for b/c-hadron decays; NNPDF3.0/3.1 PDFs; A14/AZNLO/A3 tunes; Geant4 (or parameterised calorimetry) instead of [[fast-detector-simulation|Delphes]].
+
+Two things follow:
+
+- **Every generator choice becomes a systematic.** Alternative samples exist *specifically* to be varied: Powheg+Herwig against Powheg+Pythia for parton-shower/hadronisation uncertainty; MadGraph5 against Powheg for ME-matching; seven-point scale variations for Z+jets; CKKW and QSF resummation-scale variations; PDF and α_s variations. The nominal sample is a choice, and the alternatives are the price of having made it.
+- **Simulation is not trusted on rate.** The main backgrounds are reweighted to data in two steps (summed pseudo-continuous b-tagging score, then jet multiplicity and a reduced H_T), and their normalisations float freely in the fit. Additional-heavy-flavour production in tt̄ and Z+jets is explicitly "known to be mismodeled".
+
+This is the gap between "a generator chain good enough for a projection" and "a generator chain good enough for a published limit" — and it is mostly made of calibration and variation samples rather than of better physics.
+
+## Related
+[[fast-detector-simulation]] · [[unfolding]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[severi-quantum-tops-entanglement-2022]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[hybrid-pretraining-with-simulation-labels]]

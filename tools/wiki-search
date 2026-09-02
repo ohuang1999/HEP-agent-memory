@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Naive search over wiki/ + raw/. A page matches if it contains ANY term (OR).
+# Ranked by distinct terms matched, then total hits — so the pages that would
+# have satisfied an AND still sort to the top, but a page matching only one term
+# is never hidden. Recall first: a silently dropped page reads as "not in the
+# wiki", which is the one failure mode this tool must not have.
+# Usage: tools/wiki-search "agent" "eval"
+set -uo pipefail
+[ $# -ge 1 ] || { echo "usage: wiki-search <term> [term...]"; exit 1; }
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
+terms=("$@")
+
+files=$(for t in "${terms[@]}"; do
+  grep -rila -- "$t" wiki raw --include='*.md' 2>/dev/null || true
+done | sort -u)
+[ -n "$files" ] || { echo "no matches"; exit 0; }
+
+printf '%s\n' "$files" | while read -r f; do
+  hits=0; matched=0
+  for t in "${terms[@]}"; do
+    c=$(grep -ica -- "$t" "$f")
+    hits=$(( hits + c ))
+    [ "$c" -gt 0 ] && matched=$(( matched + 1 ))
+  done
+  printf '%s\t%s\t%s\n' "$matched" "$hits" "$f"
+done | sort -t$'\t' -k1,1nr -k2,2nr | while IFS=$'\t' read -r matched hits f; do
+  echo "=== $f ($hits hits, $matched/${#terms[@]} terms)"
+  for t in "${terms[@]}"; do
+    grep -ina --color=never -m2 -- "$t" "$f" | sed 's/^/    /'
+  done
+done

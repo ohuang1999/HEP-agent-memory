@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Mechanical health check over wiki/. Judgment calls are the LLM's job.
+set -uo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT"
+
+pages=$(find wiki -name '*.md' -not -path 'wiki/_templates/*' | sort)
+slugs=$(printf '%s\n' "$pages" | xargs -r -n1 basename | sed 's/\.md$//' | sort -u)
+links=$(grep -rhoE '\[\[[^]|#]+' wiki --include='*.md' --exclude-dir=_templates 2>/dev/null \
+        | sed 's/^\[\[//' | sed 's/[[:space:]]*$//' | sort -u)
+
+echo "== pages: $(printf '%s\n' "$pages" | grep -c . ) | links: $(printf '%s\n' "$links" | grep -c .)"
+
+echo
+echo "== broken links (target page does not exist)"
+comm -23 <(printf '%s\n' "$links" | grep . ) <(printf '%s\n' "$slugs") | sed 's/^/  [[/;s/$/]]/' || true
+
+echo
+echo "== orphans (no inbound [[link]] from any other page)"
+for p in $pages; do
+  s=$(basename "$p" .md)
+  case "$s" in index|log|overview|synthesis) continue;; esac
+  c=$(grep -rl "\[\[$s\(\]\||\)" wiki --include='*.md' --exclude-dir=_templates 2>/dev/null | grep -v "^$p$" | wc -l)
+  [ "$c" -eq 0 ] && echo "  $p"
+done
+
+echo
+echo "== missing/blank frontmatter fields"
+for p in $pages; do
+  head -1 "$p" | grep -q '^---$' || { echo "  $p: no frontmatter"; continue; }
+  for k in title type updated; do
+    grep -qE "^$k: *\S" "$p" || echo "  $p: $k empty"
+  done
+done
+
+echo
+echo "== stale (updated: older than 90d)"
+cut=$(date -d '90 days ago' +%Y-%m-%d 2>/dev/null || echo 0000-00-00)
+for p in $pages; do
+  d=$(grep -m1 '^updated:' "$p" | awk '{print $2}')
+  [ -n "${d:-}" ] && [ "$d" \< "$cut" ] && echo "  $p ($d)"
+done
+
+echo
+echo "== raw sources not yet ingested"
+for f in raw/*.md raw/*.txt raw/*.pdf; do
+  [ -e "$f" ] || continue
+  case "$f" in raw/README.md) continue;; esac
+  grep -rqF "$(basename "$f")" wiki --include='*.md' || echo "  $f"
+done
+echo
+echo "(orphans, contradictions, and gaps still need the LLM's read)"

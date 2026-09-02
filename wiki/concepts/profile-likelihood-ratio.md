@@ -1,0 +1,53 @@
+---
+title: Profile likelihood ratio
+type: concept
+tags: [hep, statistics, methods]
+created: 2026-08-19
+updated: 2026-08-30
+sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025]
+confidence: high
+---
+
+# Profile likelihood ratio
+
+**Definition:** The test statistic Λ(α) = L(α, θ̂̂(α)) / L(α̂, θ̂) — likelihood at fixed parameters of interest α with nuisance parameters θ re-maximized, over the unconditional maximum.
+
+## The likelihood being profiled
+L(α, θ, data) = ∏_categories ∏_bins P(n | n_signal(α,θ) + n_bkg(θ)) × ∏ G(θ)
+
+Poisson per bin, Gaussian constraint terms on nuisance parameters. Some nuisance parameters carry **no** constraint term — background normalizations determined by control regions from data alone.
+
+## How systematics enter
+Two forms of nuisance-parameter response:
+- multiplicative n(θ) = n⁰(1+σ)^θ — guarantees n > 0 for negative θ
+- linear n(θ) = n⁰(1+σθ) — used for the majority, including all shape uncertainties
+
+Uncertainties are decomposed into independent sources so that a source affecting many analyses gets **one shared nuisance parameter**, correlating them coherently. See [[systematic-uncertainty-dominance]] for what this costs at scale.
+
+## Asymptotics
+λ(α) = −2ln Λ(α) follows χ² with dof = number of parameters of interest. Confidence intervals come from scanning λ; the SM p-value is p_SM = 1 − F_n(λ(α_SM)); parameter correlations from inverting the matrix of second derivatives. Expected significances use **Asimov datasets** — observed yields set to expectation at the best-fit nuisance values.
+
+The Gaussian approximation was validated against pseudo-experiments in earlier analyses and holds down to **≳5 background events**, which is why the asymptotic formulae are used everywhere here despite some sparse categories.
+
+## What this machinery is not: the resampling alternative
+Not every HEP significance comes from a profiled likelihood. [[severi-quantum-tops-entanglement-2022]] needs a p-value for an observable — λ + λ′, the two largest eigenvalues of CᵗC — whose **bias, not just variance, is intractable**, because the same events choose the maximising axes and evaluate the inequality. There is no clean likelihood to profile, so they do this instead:
+
+1. Reconstruct the [[spin-correlation-matrix]] *C* from (simulated) data.
+2. Smear its entries many times according to their uncertainties; build the distribution of λ + λ′.
+3. Do the same for a fixed worst-case "classical" matrix diag(1/√2, 1/√2, −1/√2), which sits exactly on the bound with λ + λ′ = 1.
+4. The probability that the smeared classical hypothesis exceeds the observed median is the significance for rejecting it.
+
+Two things are worth noting. The null is a **hand-picked adversarial point** rather than a fitted model — "the worst-case scenario to reject, as it imitates the spin correlations we want to observe." And the significance is **statistical only**: no nuisance parameters exist in this construction, because no systematics were evaluated. That is the price of using resampling where the collaborations would build a workspace — see [[systematic-uncertainty-dominance]].
+
+## In a search: the same machinery, three practical additions
+
+[[atlas-exotic-higgs-4b-6b-2025]] runs the standard construction — binned Poisson likelihood over BDT bins in all signal and control regions, Gaussian-constrained nuisance parameters, q̃_μ = −2ln(L(μ,θ̂̂_μ)/L(μ̂,θ̂)) with 0 ≤ μ̂ ≤ μ, in RooStats via [[trexfitter]] — and adds three things this page did not previously record:
+
+1. **Pruning and smoothing.** Systematics with <1% normalisation impact and negligible shape impact are *dropped*, per region and per sample; the survivors' templates are smoothed against statistical noise. Stated purpose: fit time, minimisation stability, and "unphysical effects due to statistical fluctuations". The likelihood that is actually maximised is therefore an approximation whose thresholds a human chose. No source here describes a check on what pruning costs *(gap)*.
+2. **Free-floating background normalisations constrained by control regions**, not by theory — the mechanism by which "the highly populated background-dominated channels" absorb systematic freedom and shrink its effect on the signal region.
+3. **The asymptotic approximation is verified against pseudo-experiments** at representative points (agreement better than 10%). The Gaussian/χ² result is a limit theorem, and a null search is exactly where it is least safe.
+
+For turning q̃_μ into a published exclusion, see [[cls-limit-setting]]; for the multiplicity correction on the discovery side, [[look-elsewhere-effect]].
+
+## Related
+[[signal-strength]] · [[kappa-framework]] · [[systematic-uncertainty-dominance]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] · [[trexfitter]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[chsh-bell-inequality]] · [[spin-correlation-matrix]] · [[severi-quantum-tops-entanglement-2022]]
