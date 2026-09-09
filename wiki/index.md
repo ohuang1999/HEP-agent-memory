@@ -1,19 +1,41 @@
 ---
 title: Index
 type: meta
-updated: 2026-08-30
+updated: 2026-09-09
 ---
 
 # Index
 
 Catalog of every page in the wiki. Updated on every ingest. Read this first when answering a query.
 
-**Domain:** agentic AI for high-energy physics · **Counts:** sources 4 · entities 15 · concepts 22 · questions 1
+**Domain:** agentic AI for high-energy physics · **Counts:** sources 6 · entities 15 · concepts 24 · questions 1 · episodes 2 · recipes 2 · playbook entries 10
 
 ## Meta
 - [[overview]] — the map of the domain; start here
 - [[synthesis]] — current thesis and confidence
 - [[log]] — chronological record of every operation
+- [[playbook]] — procedural memory: transferable rules distilled from episodes; read in full at plan time
+
+## Episodes
+
+Experience pool — one page per completed pipeline run. `archive/` and the run dirs are to
+these what `raw/` is to `sources/`: immutable, cited, never edited.
+
+| Page | Task | Date | Outcome | Cost | Headline |
+|---|---|---|---|---|---|
+| [[ep-0001-hsu-bench3-helicity-repro]] | tt2l-quantum-correlation | 2026-09-04 | success | 68.7 GPU-h | D = 1.45813 ± 0.01523, ΔD = 3.32% |
+| [[ep-0002-tt2l-qc-entangle]] | tt2l-quantum-correlation | 2026-09-06 | success | 84.6 GPU-h | same D to 10 s.f. under 4 bug treatments; ΔD = 3.291% |
+
+## Recipes
+
+Scored, reusable configurations. Retrieved only within a matching `task` family, and only
+in `warm-start` mode. Never deleted — superseded entries are kept as stepping stones.
+
+| Page | Task | Parent | Status | Score |
+|---|---|---|---|---|
+| [[r-0001]] | tt2l-quantum-correlation | — (root) | verified | ΔD = 3.32%, 68.7 GPU-h |
+| [[r-0002]] | tt2l-quantum-correlation | r-0001 | verified | ΔD = 3.291%, pairing 82.30%, 84.6 GPU-h |
+
 
 ## Sources
 
@@ -23,6 +45,8 @@ Catalog of every page in the wiki. Updated on every ingest. Read this first when
 | [[severi-quantum-tops-entanglement-2022]] | Severi, Degli Esposti Boschi, Maltoni, Sioli, *Quantum tops at the LHC: from entanglement to Bell inequalities*, EPJC (arXiv:2110.10112) | 2022-04 | 15 pages |
 | [[evenet-foundation-model-2026]] | Hsu et al., *EveNet: A Foundation Model for Particle Collision Data Analysis* (arXiv:2601.17126) — **first methods-side source** | 2026-01 | 18 pages |
 | [[atlas-exotic-higgs-4b-6b-2025]] | ATLAS, *Search for decays of the Higgs boson into scalar particles decaying into four or six b-quarks*, PRD 112 072005 (arXiv:2507.01165) — **first null-result search**; same final state as EveNet's Benchmark 2 | 2025-07 | 24 pages |
+| [[afik-munoz-de-nova-tops-entanglement-2021]] | Afik & Muñoz de Nova, *Entanglement and quantum tomography with top quarks at the LHC*, EPJ Plus 136:907 (arXiv:2003.02280) — **the origin paper of the collider-quantum-information line**; defines D = tr[C]/3 < −1/3 | 2021-09 | 12 pages |
+| [[evenet-tt2l-qc-study-code-2026]] | `EveNet-HEP/TT2L-QC-Study` — released analysis code for EveNet's t̄t quantum-correlation benchmark. **First code source**; makes the selection, unfolding config and fine-tuning recipe literal | 2026-08 | 13 pages |
 
 ## Entities
 
@@ -34,10 +58,10 @@ Catalog of every page in the wiki. Updated on every ingest. Read this first when
 | [[cms-experiment]] | experiment | The other LHC general-purpose detector; reference measurement, data provider, and competing search | 4 |
 | [[lhc]] | facility | Proton–proton collider; Run 2 = 139/140 fb⁻¹ at 13 TeV; HL-LHC = 3 ab⁻¹ | 4 |
 | [[cern]] | org | Host laboratory — thin stub | 1 |
-| [[hepdata]] | infrastructure | Machine-readable published results — and a four-source disclosure ladder, newest source at the bottom | 3 |
-| [[root-roofit]] | software | The C++ statistics stack HEP combinations are built in; [[trexfitter]] sits on top | 3 |
+| [[hepdata]] | infrastructure | Machine-readable published results — and a disclosure ladder that is not totally ordered | 4 |
+| [[root-roofit]] | software | The C++ statistics stack HEP combinations are built in; RooUnfold is the reproduction wall | 4 |
 | [[monte-carlo-generator-stack]] | framework | MadGraph → Pythia → Delphes → RooUnfold; and the collaboration version, where every generator choice becomes a systematic | 3 |
-| [[evenet]] | model | Event-level foundation model; open weights; 500M pretraining events; beats a published 6.4σ with 7.6σ on real data | 1 |
+| [[evenet]] | model | Event-level foundation model; open weights; 500M pretraining events; a downstream fine-tune is one LR ratio and ~2 h × 16 A100 | 2 |
 | [[cms-open-data]] | infrastructure | Real CMS collision data + full-sim MC, per-sample DOIs — the outsider's route to genuine LHC events | 1 |
 | [[spanet]] | model | Symmetry-preserving assignment network; ATLAS built the same thing independently and did not cite it | 2 |
 | [[nersc-perlmutter]] | infrastructure | 512 A100s; where the pretraining bill is paid, once | 1 |
@@ -55,13 +79,15 @@ Catalog of every page in the wiki. Updated on every ingest. Read this first when
 | [[profile-likelihood-ratio]] | The test statistic, how systematics enter, the resampling alternative — and what pruning quietly approximates away | 3 |
 | [[systematic-uncertainty-dominance]] | Four regimes, and the axis is the channel, not the field's maturity — one source now holds two of them | 4 |
 | [[higgs-self-coupling]] | The unmeasured property; the real frontier | 1 |
-| [[spin-correlation-matrix]] | C_ij = −9⟨cos θ_i cos θ̄_j⟩; the one object both quantum tests reduce to | 2 |
-| [[quantum-entanglement-in-collider-events]] | Peres criterion on C; >5σ available in Run 2 data; precision on D is reconstruction-limited | 2 |
-| [[chsh-bell-inequality]] | √2\|−C_rr + C_nn\| ≤ 2; ~2σ even at HL-LHC | 1 |
-| [[unfolding]] | Detector correction as an inverse problem — where sensitivity goes to die, and still unchallenged in 2026 | 2 |
+| [[spin-correlation-matrix]] | C_ij = −9⟨cos θ_i cos θ̄_j⟩; the one object both quantum tests reduce to — and its basis-invariant trace is all entanglement needs | 4 |
+| [[quantum-entanglement-in-collider-events]] | Peres criterion on C; D = tr[C]/3 < −1/3 from one angular distribution; >5σ available in Run 2 data; the mass cut *is* the measurement | 4 |
+| [[quantum-tomography]] | Reconstruct ρ, not one inequality — 2/4/15 parameters, fixed basis, positivity constraint; proposed 2021, still not performed | 2 |
+| [[chsh-bell-inequality]] | √2\|−C_rr + C_nn\| ≤ 2; ~2σ even at HL-LHC — and now an implemented estimator, in the region where it cannot fire | 2 |
+| [[helicity-basis]] | {k̂, r̂, n̂} — the triad C is quoted in; **contested**: the origin paper says the fixed beam basis is required for tomography | 4 |
+| [[unfolding]] | Detector correction as an inverse problem — where sensitivity goes to die; still unchallenged in 2026, and the 2026 pipeline skips the stability sweep | 3 |
 | [[fast-detector-simulation]] | Delphes; enables outside phenomenology, pretrains foundation models — and ATLAS rations full sim too | 3 |
-| [[foundation-models-in-hep]] | One pretrained backbone, many analyses; the compute economics — and the calibration barrier | 2 |
-| [[hybrid-pretraining-with-simulation-labels]] | Why SSL alone is the wrong recipe when your simulator ships perfect truth labels | 1 |
+| [[foundation-models-in-hep]] | One pretrained backbone, many analyses; the compute economics (~2 h × 16 A100 per fine-tune) — and the calibration barrier | 3 |
+| [[hybrid-pretraining-with-simulation-labels]] | Why SSL alone is the wrong recipe when your simulator ships perfect truth labels; the ladder is one LR ratio | 2 |
 | [[particle-cloud-event-representation]] | The event as an unordered set; and the same inductive bias arrived at independently inside ATLAS | 2 |
 | [[weakly-supervised-anomaly-detection]] | Sideband → generate → classify; plus the calibration diagnostic that catches a fake result | 1 |
 | [[significance-improvement-characteristic]] | SIC = ε_S/√ε_B — the metric HEP actually wants, and why not AUC | 1 |
@@ -69,7 +95,7 @@ Catalog of every page in the wiki. Updated on every ingest. Read this first when
 | [[exotic-higgs-decays]] | The hidden-sector portal in the ≲12% branching-fraction window; soft, hadronic, hard | 3 |
 | [[cls-limit-setting]] | How "we found nothing" becomes a number; deliberately conservative by construction | 1 |
 | [[look-elsewhere-effect]] | Local vs global significance — and the multiple-comparisons hazard for any searching agent | 1 |
-| [[ml-in-hep-analysis]] | **Bridge page** — where ML/agents touch the HEP workflow | 4 |
+| [[ml-in-hep-analysis]] | **Bridge page** — where ML/agents touch the HEP workflow; surface #3 now has a runnable target | 5 |
 
 ## Questions
 

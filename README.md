@@ -11,11 +11,15 @@ and ask questions; the agent reads, files, cross-references, and keeps everythin
 
 ```
 raw/          your sources — immutable, the agent never writes here
+archive/      run artifacts from the analysis pipeline — immutable, the agent never writes here
 wiki/         the agent's output: sources, entities, concepts, questions
   index.md      catalog of every page (read first)
   log.md        append-only history of every operation
   overview.md   map of the domain
   synthesis.md  current thesis + confidence
+  episodes/     one page per completed pipeline run — what happened, what it cost, what failed
+  recipes/      scored, reusable configurations with lineage; superseded, never deleted
+  playbook.md   procedural memory: transferable rules, read in full at plan time
 CLAUDE.md     the schema — how the agent must behave. The important file.
 tools/        wiki-search, wiki-lint, wiki-new
 ```
@@ -27,6 +31,7 @@ tools/        wiki-search, wiki-lint, wiki-new
 | `ingest raw/foo.md` | reads it, discusses takeaways, writes a source page, propagates to 5–15 pages, updates index + log |
 | any domain question | reads index → pages → answers with citations; offers to file the answer under `wiki/questions/` |
 | `lint the wiki` | runs `tools/wiki-lint`, then reports contradictions, stale claims, orphans, and gaps worth reading next |
+| `reflect on run <path>` | reads a finished run's plan, results and logs; writes an episode page, a recipe, and playbook deltas |
 
 ## Tools
 
@@ -34,6 +39,10 @@ tools/        wiki-search, wiki-lint, wiki-new
 tools/wiki-search "agent" "eval"        # pages containing ANY term (OR), best match first
 tools/wiki-lint                         # broken links, orphans, stale pages, un-ingested sources
 tools/wiki-new concept tool-use "Tool Use"   # new page from template, dates prefilled
+tools/wiki-episode episode ep-0003-foo "Title"   # new episode page
+tools/wiki-episode recipe  <task> r-0003 "Title" # new recipe page
+tools/playbook-apply upvote P-014 ep-0003        # vote arithmetic + decay rule
+tools/playbook-apply audit                       # firewall + dead-entry check
 ```
 
 ## Getting started

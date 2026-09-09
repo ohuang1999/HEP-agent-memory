@@ -8,6 +8,9 @@ pages=$(find wiki -name '*.md' -not -path 'wiki/_templates/*' | sort)
 slugs=$(printf '%s\n' "$pages" | xargs -r -n1 basename | sed 's/\.md$//' | sort -u)
 links=$(grep -rhoE '\[\[[^]|#]+' wiki --include='*.md' --exclude-dir=_templates 2>/dev/null \
         | sed 's/^\[\[//' | sed 's/[[:space:]]*$//' | sort -u)
+# playbook entries are addressable as [[P-NNN]] -> "### P-NNN" inside wiki/playbook.md
+pbids=$(grep -oE '^### P-[0-9]+' wiki/playbook.md 2>/dev/null | awk '{print $2}' | sort -u)
+slugs=$(printf '%s\n%s\n' "$slugs" "$pbids" | grep . | sort -u)
 
 echo "== pages: $(printf '%s\n' "$pages" | grep -c . ) | links: $(printf '%s\n' "$links" | grep -c .)"
 
@@ -48,5 +51,73 @@ for f in raw/*.md raw/*.txt raw/*.pdf; do
   case "$f" in raw/README.md) continue;; esac
   grep -rqF "$(basename "$f")" wiki --include='*.md' || echo "  $f"
 done
+
+# ---------------------------------------------------------------- episodic layer
+echo
+echo "== EPISODIC LAYER"
+
+echo
+echo "-- episodes whose artifacts/ path is missing on disk"
+for p in wiki/episodes/*.md; do
+  [ -e "$p" ] || continue
+  a=$(grep -m1 '^artifacts:' "$p" | sed 's/^artifacts: *//')
+  [ -n "${a:-}" ] && [ ! -e "$a" ] && echo "  $p -> $a"
+done
+
+echo
+echo "-- episodes with no deltas emitted (a run that taught nothing is suspicious)"
+for p in wiki/episodes/*.md; do
+  [ -e "$p" ] || continue
+  grep -q '^## Deltas emitted' "$p" || { echo "  $p: no Deltas section"; continue; }
+  awk '/^## Deltas emitted/{f=1;next} /^## /{f=0} f&&/\| *(ADD|EDIT|UPVOTE|DOWNVOTE|SUPERSEDE)/{n++} END{exit !(n>0)}' "$p" \
+    || echo "  $p: Deltas section is empty"
+done
+
+echo
+echo "-- episodes missing a required frontmatter field"
+for p in wiki/episodes/*.md; do
+  [ -e "$p" ] || continue
+  for k in task run mode artifacts heads outcome verified_by; do
+    grep -qE "^$k: *\S" "$p" || echo "  $p: $k empty"
+  done
+done
+
+echo
+echo "-- recipes with no lineage field or no episode provenance"
+for p in wiki/recipes/*/*.md; do
+  [ -e "$p" ] || continue
+  grep -qE '^parent: *\S' "$p" || echo "  $p: parent missing (use 'null' for a root)"
+  grep -qE '^episode: *\S' "$p" || echo "  $p: episode provenance missing"
+done
+
+echo
+echo "-- FIREWALL: measured results leaking into the playbook (must be empty)"
+if [ -e wiki/playbook.md ]; then
+  grep -nE '^(action|why): .*[0-9]+\.[0-9]{3,}' wiki/playbook.md | sed 's/^/  /'
+  grep -nE '^(action|why): .*(sigma|Delta_?D|purity|significance|accuracy) *[=:] *[0-9]' wiki/playbook.md | sed 's/^/  /'
+fi
+
+echo
+echo "-- playbook entries at count <= 0 (ExpeL decay: must be removed)"
+[ -e wiki/playbook.md ] && awk '/^### P-/{id=$2} /^count:/{if ($2+0<=0) print "  "id" (count "$2")"}' wiki/playbook.md
+
+echo
+echo "-- playbook entries with no episode provenance"
+[ -e wiki/playbook.md ] && awk '/^### P-/{id=$2; seen=0} /^from:/{if ($0 !~ /\[\[/) print "  "id}' wiki/playbook.md
+
+echo
+echo "-- playbook entries never fired since being added (write-precision watch)"
+[ -e wiki/playbook.md ] && awk '/^### P-/{id=$2} /^from:/{if ($0 !~ /UPVOTE|DOWNVOTE|EDIT/) print "  "id}' wiki/playbook.md
+
+echo
+echo "-- stale recall: episode read a wiki commit older than the current HEAD"
+head_sha=$(git rev-parse --short HEAD 2>/dev/null || echo unavailable)
+for p in wiki/episodes/*.md; do
+  [ -e "$p" ] || continue
+  w=$(awk '/^  wiki:/{print $2; exit}' "$p")
+  [ -n "${w:-}" ] && [ "$w" != "$head_sha" ] && [ "$w" != unrecorded ] && [ "$w" != unavailable ] \
+    && echo "  $(basename "$p"): read $w, HEAD is $head_sha"
+done
+
 echo
 echo "(orphans, contradictions, and gaps still need the LLM's read)"

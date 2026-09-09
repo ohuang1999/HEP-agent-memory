@@ -16,6 +16,8 @@ most valuable pages are the ones that bridge them. See [[ml-in-hep-analysis]] fo
 |---|---|---|---|
 | Raw sources | `raw/` | human | **Immutable.** Read, never edit, never delete. |
 | Wiki | `wiki/` | LLM | You create, update, cross-link, and prune. |
+| Run artifacts | `archive/`, pipeline `run/` dirs | pipeline | **Immutable.** Read, never edit. The `raw/` of the episodic layer. |
+| Episodic | `wiki/episodes/`, `wiki/recipes/`, `wiki/playbook.md` | LLM (reflector) | You create and curate. Written **only after a run's result is final**. |
 | Schema | `CLAUDE.md` | both | Co-evolved. Update when a convention changes. |
 
 ## Directory map
@@ -31,8 +33,11 @@ wiki/
   entities/           people, orgs, products, papers, models, frameworks
   concepts/           ideas, techniques, patterns, debates
   questions/          filed answers to queries; open questions
+  episodes/           one page per completed pipeline run — the experience pool
+  recipes/<task>/     scored, reusable configurations; lineage kept, never deleted
+  playbook.md         procedural memory: transferable rules, read IN FULL at plan time
   _templates/         page skeletons — copy these
-tools/                wiki-search, wiki-lint, wiki-new (see below)
+tools/                wiki-search, wiki-lint, wiki-new, wiki-episode, playbook-apply (see below)
 ```
 
 ## Page conventions
@@ -44,7 +49,7 @@ tools/                wiki-search, wiki-lint, wiki-new (see below)
 ```yaml
 ---
 title: Human Readable Title
-type: source | entity | concept | question | meta
+type: source | entity | concept | question | episode | recipe | meta
 tags: [agents, evals]
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
@@ -96,6 +101,55 @@ Trigger: any question about the domain.
 4. **If the answer is durable, file it** as `wiki/questions/<slug>.md` and index it. Ask first if it's borderline. Good answers should not evaporate into chat history.
 5. Log it.
 
+### Reflect (episodic memory)
+Trigger: a pipeline run has finished and its result is final. Never before.
+
+This is the write side of the episodic layer. It is a **separate operation from ingest**, with
+a different provenance layer (`archive/` and run dirs, not `raw/`) and a different output set.
+
+1. Read the run's `plan.md`, its result artifacts, its logs, and its Slurm accounting. Numbers
+   come from files, never from recollection; every numeric claim in the episode page cites the
+   artifact path it came from, the same bar as `(per [[source]])`.
+2. Write `wiki/episodes/<ep-NNNN-slug>.md` from `_templates/episode.md`
+   (`tools/wiki-episode episode <slug> "Title"`).
+3. Emit **deltas**, one at a time, never a rewrite:
+   - `playbook.md`: `ADD | EDIT | UPVOTE | DOWNVOTE`. New entries start at `count: 2`;
+     UPVOTE/EDIT increments, DOWNVOTE decrements, **removed at 0**. Count arithmetic is
+     `tools/playbook-apply`, not eyeballed.
+   - `wiki/recipes/<task>/r-NNNN.md`: `ADD | SUPERSEDE`. **Never DELETE** — a superseded or
+     losing configuration is kept as a `stepping-stone`, because an archive of paths not taken
+     is what keeps a search from collapsing onto one lineage.
+4. Update `index.md` and append to `log.md` with verb `reflect`.
+
+**The firewall — this is the rule the whole design rests on.** `physics-planner` reads the
+playbook on every run, so anything in the playbook is present in every future plan.
+Therefore: **no measured physics result may appear in `playbook.md`.** A rule may name a knob,
+a check, or a habit; it may not carry a value. *"Sweep the unfolding regulariser and report the
+spread"* is a playbook entry; *"k = 5 at 20x4 bins"* is a result and belongs in a recipe.
+`tools/wiki-lint` enforces this mechanically; if the check ever fires, the entry is wrong, not
+the check.
+
+**What the pipeline may read, and when.** Declared as `mode:` in the plan and recorded in the
+episode's frontmatter:
+
+| mode | `physics-planner` may read |
+|---|---|
+| `independent` (default) | `wiki/` semantic pages + `playbook.md` entries whose `scope:` matches. Nothing else. This preserves run isolation exactly as it stands today. |
+| `warm-start` | the above, plus top-k `recipes/<task>/` for the matching family, plus the **`## Failures` section only** of matching episodes. |
+
+The asymmetry is deliberate: **failures transfer, decisions do not.** A failure is about
+machinery — a mask formula that assumed a daughter was always locatable, a job flag that
+silently re-splits the training set. A decision is about physics — which cut, which slot
+mapping, which observable. Machinery generalises; reusing a physics decision is the leak that
+run isolation exists to prevent, which is why it stays gated behind an explicitly declared mode.
+
+**Propagation to the semantic layer is off by default.** Unlike an ingest, which touches 5–15
+pages, a reflect writes only to `episodes/`, `recipes/`, `playbook.md`, `index.md` and `log.md`.
+One narrow exception: a run may discover a fact about *tooling or data* — a defect in a released
+implementation, a degenerate shipped file, a metadata/data disagreement — and that may propagate
+to the relevant entity/concept page. A **measured physics result never may**, for the same
+reason it may not enter the playbook.
+
 ### Lint
 Trigger: "lint the wiki", or every ~10 ingests.
 
@@ -118,7 +172,7 @@ Report findings; fix the mechanical ones directly, ask before restructuring.
 - notable: contradicts [[x]] on <point>
 ```
 
-Verb is one of `ingest | query | lint | refactor`. Keep the `## [date] verb | title` prefix exact — it is grepped:
+Verb is one of `ingest | query | lint | refactor | run | reflect`. Keep the `## [date] verb | title` prefix exact — it is grepped:
 `grep "^## \[" wiki/log.md | tail -5`
 
 ## Hard rules
@@ -129,3 +183,8 @@ Verb is one of `ingest | query | lint | refactor`. Keep the `## [date] verb | ti
 4. Prefer updating an existing page over creating a near-duplicate; check `index.md` first.
 5. Every new page gets at least one inbound link from an existing page. No orphans at birth.
 6. Dates are absolute (`2026-08-19`), never relative.
+7. Never edit `archive/` or any pipeline `run/` directory. Episodes cite them; they are raw.
+8. Never write an episode before the run's result is final. A verification gate (`verified_by:`)
+   is what separates memory from a diary — the same discipline that makes a skill library or an
+   evolutionary archive work rather than accumulate noise.
+9. No measured physics result in `playbook.md`. See the firewall under `### Reflect`.
