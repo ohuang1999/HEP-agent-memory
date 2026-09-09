@@ -3,8 +3,8 @@ title: Unfolding
 type: concept
 tags: [hep, statistics, methods, inverse-problems, automation]
 created: 2026-08-23
-updated: 2026-08-24
-sources: [severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026]
+updated: 2026-09-02
+sources: [severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, evenet-tt2l-qc-study-code-2026]
 confidence: high
 ---
 
@@ -57,5 +57,24 @@ The two sources therefore locate the bottleneck in different places:
 
 Not a contradiction — different baselines and different quoted quantities — but worth holding together, because **neither takes the third option**: simulation-based inference, or comparing at reconstructed level and skipping the inversion altogether. The 2026 methods paper had every tool needed to drop unfolding and did not. That is a stronger signal about the field's conservatism here than the 2022 paper's silence was *(inference)*.
 
+
+## What the 2026 pipeline actually configured
+
+[[evenet-tt2l-qc-study-code-2026]] is the released code behind that measurement, so the "still unfolds" line above can now be read off rather than inferred:
+
+| Choice | [[severi-quantum-tops-entanglement-2022]] (2022) | [[evenet-tt2l-qc-study-code-2026]] (2026) |
+|---|---|---|
+| Method | iterative Bayesian **and** SVD, compared | SVD only (`RooUnfoldSvd`) |
+| Regularisation | swept: iterations 3→6, *k* = 3→5 | **fixed at *k* = 5**, no sweep |
+| Binning | swept: 6→12 bins | **fixed at 20 bins** × 4 m_tt bins, flattened to 80 |
+| Correlations | bin-to-bin correlations propagated into C | uncertainties propagated one parameter at a time, treated as uncorrelated |
+| Closure / cross-check | reproduces [[cms-experiment]]'s published unfolded uncertainties at matched cuts | none in the released code |
+
+So the field's standard validation move — the knob sweep this page calls "the field's standard" — **is absent from the ML paper's pipeline**. That is not a contradiction of anything either paper claims; the 2026 paper never claimed a stability study. But it sharpens the note below: stability under knob variation is a necessary check, and here a released, reproducible, methods-community pipeline does not perform it. The regularisation choice is a module-level constant with no comment. *(inference)*
+
+Two further details worth holding. First, the **2D→1D flattening**: rather than a 2D unfolder, the code merges variable-bin and m_tt-bin indices into a single 80-bin problem, `b = i_var + i_mtt × n_var`, unfolds that, and reshapes. Standard practice, and cheap. Second, the response matrix as written carries **no acceptance correction** — the `RooUnfoldResponse.Miss()` branch is unreachable because of a NaN-comparison guard — so it corrects migration but not inefficiency (per [[evenet-tt2l-qc-study-code-2026]], observed in code).
+
+The automation reading is unchanged and strengthened: SVD *k*, bin count, m_tt edges and method are four scalars in one file, parton truth ships in the same prediction tensor, and nobody has swept them. That is the cheapest well-posed agentic task the wiki has identified. See [[ml-in-hep-analysis]].
+
 ## Related
-[[spin-correlation-matrix]] · [[chsh-bell-inequality]] · [[fast-detector-simulation]] · [[root-roofit]] · [[systematic-uncertainty-dominance]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]]
+[[spin-correlation-matrix]] · [[chsh-bell-inequality]] · [[fast-detector-simulation]] · [[root-roofit]] · [[systematic-uncertainty-dominance]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]]

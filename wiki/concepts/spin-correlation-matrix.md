@@ -3,8 +3,8 @@ title: Spin correlation matrix (C)
 type: concept
 tags: [hep, top-quark, quantum-information, observables]
 created: 2026-08-23
-updated: 2026-08-24
-sources: [severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026]
+updated: 2026-09-08
+sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, evenet-tt2l-qc-study-code-2026]
 confidence: high
 ---
 
@@ -54,5 +54,32 @@ What is new is the reconstruction feeding it: an assignment head for the lepton�
 
 So C remains the object every t̄t quantum measurement reduces to; what changed between 2022 and 2026 is who computes the angles.
 
+
+## The estimator as implemented
+
+[[evenet-tt2l-qc-study-code-2026]] releases the code, which fixes the recipe exactly:
+
+- Histogram cos θ_A^i and cos θ_B^j (both projected on the **same** triad built from the top — see [[helicity-basis]]) in 100 bins over (−1, 1); form the nine products.
+- **B_i = 3⟨cos θ⟩ / κ**, **C_ij = 9⟨cos θ_A^i cos θ_B^j⟩ / (κ_A κ_B)**, with κ = (+1, −1) for the two leptons.
+- Since κ_A κ_B = −1 this *is* C_ij = −9⟨x_ij⟩ — the same estimator, and the same sign, as the 2022 phenomenology paper derives. The convention is stable across four years and two communities; only the bookkeeping differs.
+- All **15** parameters are measured and unfolded — six polarisation B_i plus nine C_ij — even though the paper reports only D and drops B as negligible for tt̄.
+
+What the code then computes goes beyond D: the full density matrix ρ = ¼(1⊗1 + ΣB_i σ_i⊗1 + ΣA_j 1⊗σ_j + ΣC_ij σ_i⊗σ_j), **concurrence** via the Wootters R-matrix (a quantitative entanglement measure, not just the Peres yes/no), and the three fixed-axis CHSH statistics |C_ii ± C_jj| − √2. None of these appear in the paper. *(gap: computed but unreported, or computed and discarded?)*
+
+Uncertainties are propagated by perturbing each of the 15 parameters one at a time and summing eigenvalue shifts in quadrature — a numerical derivative that assumes the 15 are uncorrelated, which [[unfolding]] says they are not *(inference)*.
+
+
+## Before it was a matrix measurement: the trace
+
+The earliest source in this line, [[afik-munoz-de-nova-tops-entanglement-2021]], gets an entanglement answer out of *C* without measuring *C* at all. Only the trace is needed:
+
+> **D = tr[C]/3**, extracted from (1/σ) dσ/dcos φ = ½(1 − D cos φ) — one 1-D histogram in the opening angle between the two leptons, each taken in its parent's rest frame.
+
+Because tr[C] = 2C_⊥ + C_z = C_kk + C_rr + C_nn is **basis-invariant**, this single number is immune to the basis question that governs everything else on this page, and to the per-entry uncertainty imbalance (the factor ~2 noted above) that makes some inequalities harder than others. It is the cheapest possible reading of *C*, and it is the one the collaborations adopted.
+
+Full nine-entry measurement is needed for the Bell forms, and all fifteen parameters for [[quantum-tomography]] — see that page for what the 2026 pipeline does and does not do with them.
+
+**One structural note the 2021 paper supplies** that the later sources assume: at LO the production density matrix has only **five** non-zero coefficients in the helicity basis (Ã, C̃_kk, C̃_nn, C̃_rr, C̃_kr) — polarisations vanish, and the n̂ axis is uncorrelated with the other two (C̃_nr = C̃_nk = 0). Symmetry, not measurement, is why B^± can be dropped for t̄t. After averaging over top directions in the beam basis, even C̃_kr vanishes and two numbers remain: C_⊥ and C_z.
+
 ## Related
-[[quantum-entanglement-in-collider-events]] · [[chsh-bell-inequality]] · [[top-quark]] · [[unfolding]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[evenet]]
+[[quantum-entanglement-in-collider-events]] · [[chsh-bell-inequality]] · [[top-quark]] · [[unfolding]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[evenet]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]]

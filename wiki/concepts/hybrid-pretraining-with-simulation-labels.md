@@ -3,8 +3,8 @@ title: Hybrid pretraining with simulation labels
 type: concept
 tags: [ml, pretraining, self-supervised, simulation, inductive-bias]
 created: 2026-08-24
-updated: 2026-08-24
-sources: [evenet-foundation-model-2026]
+updated: 2026-09-02
+sources: [evenet-foundation-model-2026, evenet-tt2l-qc-study-code-2026]
 confidence: medium
 ---
 
@@ -48,5 +48,18 @@ Read carefully: **SSL alone is sometimes worse than scratch** (ΔD at low statis
 - **Simulation bias is inherited by construction.** If the labels come from [[monte-carlo-generator-stack]] truth records, the representation encodes the generator's physics, including its mismodelling. [[evenet-foundation-model-2026]] concedes no systematic evaluation under severe simulation mis-modelling has been done. This is the obvious failure mode. *(inference, though the paper flags the gap)*
 - Only one paper, one architecture, one corpus supports the claim so far. *(gap: needs a second, independent test.)*
 
+
+## The ablation ladder, as configuration
+
+[[evenet-tt2l-qc-study-code-2026]] releases the configs for the Scratch / SSL / Full comparison this page rests on, and the operational difference between the three rungs is smaller than the argument around them:
+
+| Variant | `pretrain_model_load_path` | Head LR | Body LR |
+|---|---|---|---|
+| Scratch | null | 5e-5 | 5e-5 |
+| SSL (Stage I only) | Stage-I checkpoint | 5e-5 | **5e-6** |
+| Full (Stage I + II) | Stage-II checkpoint | 5e-5 | **5e-6** |
+
+So the ladder is one checkpoint path and one learning-rate ratio. That matters for reading the ablation: SSL and Full are fine-tuned *identically*, differing only in what the backbone saw during pretraining — which is exactly the comparison this page needs, and is cleanly isolated. Scratch, by contrast, differs in the LR schedule too, so "Scratch is worse" mixes the absence of pretraining with a different optimisation regime *(inference — the paper does not discuss this, and a scratch model does need a faster body LR)*.
+
 ## Related
-[[foundation-models-in-hep]] · [[particle-cloud-event-representation]] · [[fast-detector-simulation]] · [[monte-carlo-generator-stack]]
+[[foundation-models-in-hep]] · [[particle-cloud-event-representation]] · [[fast-detector-simulation]] · [[monte-carlo-generator-stack]] · [[evenet-tt2l-qc-study-code-2026]]

@@ -4,8 +4,8 @@ type: entity
 kind: experiment
 tags: [hep, detector]
 created: 2026-08-19
-updated: 2026-08-30
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-08
+sources: [afik-munoz-de-nova-tops-entanglement-2021, atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
 confidence: low
 ---
 
@@ -37,5 +37,12 @@ This is the collaboration functioning as infrastructure rather than as author, a
 
 On [[exotic-higgs-decays]], CMS holds the prior best 4b limit — 138 fb⁻¹ of Run 2, limits running from 1.1 at m_a = 20 GeV to 0.36 at 60 GeV — now superseded in sensitivity by [[atlas-exotic-higgs-4b-6b-2025]] (per that source). Both collaborations also cover the complementary 4μ, 2μ2τ, 4τ, bb̄μμ, bb̄ττ, 4γ and γγgg channels. Whether CMS sees anything at the two mass points where ATLAS finds ~2σ global deviations is unknown here *(gap)*.
 
+
+## Fourth role: the measurement that was precise enough and asked the wrong question
+
+[[afik-munoz-de-nova-tops-entanglement-2021]] builds its case around a single published CMS number: **D = −0.237 ± 0.011** for the t̄t spin-correlation trace observable, measured with **no restriction on the t̄t invariant mass**. At 4.6% relative uncertainty that measurement was already precise enough to establish entanglement at >5σ — the paper's own bar is 6% — but D > −1/3, so it showed nothing. Entanglement was destroyed by the angular and mass averaging, not by the precision.
+
+This is the cleanest example in the wiki of a result whose limitation was a **selection choice, not a capability**: the data existed, the method existed, the analysis existed, and the missing ingredient was an upper cut at ~450 GeV. Worth holding onto whenever an agentic-analysis claim is framed as needing better measurement rather than better framing *(inference)*.
+
 ## Related
-[[atlas-experiment]] · [[higgs-boson]] · [[lhc]] · [[top-quark]] · [[unfolding]] · [[exotic-higgs-decays]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[severi-quantum-tops-entanglement-2022]] · [[cms-open-data]] · [[evenet-foundation-model-2026]]
+[[atlas-experiment]] · [[higgs-boson]] · [[lhc]] · [[top-quark]] · [[unfolding]] · [[exotic-higgs-decays]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[severi-quantum-tops-entanglement-2022]] · [[cms-open-data]] · [[evenet-foundation-model-2026]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-entanglement-in-collider-events]]

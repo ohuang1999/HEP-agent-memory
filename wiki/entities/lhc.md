@@ -4,8 +4,8 @@ type: entity
 kind: facility
 tags: [hep, accelerator]
 created: 2026-08-19
-updated: 2026-08-30
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-08
+sources: [afik-munoz-de-nova-tops-entanglement-2021, atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
 confidence: medium
 ---
 
@@ -44,5 +44,12 @@ All of [[evenet]]'s 543M pretraining events are pp collisions at **√s = 13 TeV
 
 Sources here quote both **139 fb⁻¹** ([[atlas-higgs-run2-combination-2022]], [[severi-quantum-tops-entanglement-2022]]) and **140 fb⁻¹** ([[atlas-exotic-higgs-4b-6b-2025]]) for the same 2015–2018 ATLAS dataset. Not a contradiction: ATLAS re-derived its Run-2 luminosity calibration, with a final uncertainty of 0.83%. Newer papers use 140.
 
+
+## The gg-dominance precondition
+
+That the LHC is a *proton–proton* machine is not incidental to the quantum-information programme: gluon fusion dominates t̄t production there, and gg → t̄t at threshold is the only channel producing the rotationally invariant spin singlet that survives averaging over top directions (per [[afik-munoz-de-nova-tops-entanglement-2021]]). At a p̄p machine such as the Tevatron the q̄q fraction is far larger, and q̄q at threshold gives a *separable* state. The measurement is a property of the collider's initial state as much as of the top quark.
+
+The same source quotes **~5 × 10⁴** dilepton events surviving M_t̄t ∈ [2m_t, 450 GeV] at **139 fb⁻¹** including efficiency and acceptance — the yield estimate the >5σ claim rests on, borrowed from an existing ATLAS measurement rather than simulated.
+
 ## Related
-[[cern]] · [[atlas-experiment]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[higgs-boson]] · [[higgs-self-coupling]] · [[top-quark]] · [[quantum-entanglement-in-collider-events]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[cms-open-data]]
+[[cern]] · [[atlas-experiment]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[higgs-boson]] · [[higgs-self-coupling]] · [[top-quark]] · [[quantum-entanglement-in-collider-events]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]]

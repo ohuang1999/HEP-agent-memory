@@ -3,8 +3,8 @@ title: ML and agents in HEP analysis
 type: concept
 tags: [bridge, ml, agents, hep, automation]
 created: 2026-08-19
-updated: 2026-08-30
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-08
+sources: [afik-munoz-de-nova-tops-entanglement-2021, atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026]
 confidence: low
 ---
 
@@ -132,5 +132,37 @@ Correlation schemes and uncertainty models are physics judgements with a direct 
 If a memory-centric agent is the contribution, the eval design lives at
 [[benchmarking-agent-memory-in-hep]] — ablation ladder, HEP task substrate, memory-specific metrics.
 
+
+## Surface #3 stops being hypothetical
+
+Candidate agentic surface #3 above — *fine-tuning-recipe search* — was inferred from [[evenet-foundation-model-2026]]'s hand-run ablation ladder. [[evenet-tt2l-qc-study-code-2026]] releases the control surface for it, and the whole knob space turns out to be YAML scalars and module-level constants in twelve files:
+
+| Stage | Knobs, all public | Cost per point |
+|---|---|---|
+| Fine-tune | `learning_rate`, `learning_rate_body`, `pretrain_model_load_path`, which `Components` to `include`, `freeze.type` ∈ {none, partial, full, random} + `random_freeze_fraction`, `dataset_limit`, `diffusion_steps` | ~2 h × 16 A100 |
+| Predict | checkpoint choice, `extra_save` list | minutes |
+| Analyse | SVD *k* (=5), bins (=20), m_tt edges, m_tt slice quoted, which κ | seconds |
+
+Three properties make this the wiki's cleanest agentic benchmark to date, and they are the same three this page demanded of the [[severi-quantum-tops-entanglement-2022]] pipeline:
+
+1. **Ground truth ships with the data** — parton-level t, t̄, ℓ±, ν are saved alongside the prediction (`EXTRA/lhe/*` in the predict config), so a proposed configuration can be scored against ΔD without a human.
+2. **Published answers to score against** — the paper's ΔD at 1.5 / 15 / 150% dataset fractions across three pretraining variants is a nine-cell table the agent's search must reproduce or beat.
+3. **The analysis-side inner loop is seconds, not GPU-hours.** The unfolding knobs — the ones nobody swept — are the cheap half.
+
+And it exposes a *specific* thing an agent should catch that the humans did not: the released pipeline hard-codes one (method, *k*, binning) point where the field's standard is a stability sweep. See [[unfolding]]. An agent whose first move on any unfolded result is "vary the regularisation and check the answer doesn't move" would flag this in minutes. That is a small, checkable, genuinely useful behaviour — a better near-term target than "design an analysis." *(inference)*
+
+**The blocker is not the ML.** Reproducing this end-to-end requires RooUnfold from CERN GitLab over SSH plus a source ROOT build; the ML half runs in a pinned public container. The reproduction wall this page identified for collaboration analyses ("configuration available upon request") has a methods-side analogue: the *statistics* dependency, not the model, is what an outsider cannot install. See [[hepdata]] and [[root-roofit]].
+
+
+## An unclaimed step, and a note on what the target function is
+
+[[afik-munoz-de-nova-tops-entanglement-2021]] is the oldest source in the wiki and contains no ML whatsoever — analytic LO QCD plus a MadGraph cross-check. It still moves this page in two ways.
+
+**1. It is where the objective came from.** The 2026 foundation-model work spends a 500M-event pretraining run to reduce ΔD on the t̄t entanglement observable. This paper is where D acquired its meaning: one scalar, one angular distribution, one inequality (D < −1/3) that is a literal threshold rather than a fit result, with a closed-form expected value over a restricted phase space. That combination — a cheap objective with an analytic ground truth — is rarer in HEP than the wiki's other benchmarks suggest, and it is what makes this observable a good agentic target rather than merely a popular one *(inference)*.
+
+**2. It names a step nobody has automated.** The paper's [[quantum-tomography]] protocol requires a **positivity-constrained maximum-likelihood estimation** over the 15 density-matrix parameters — force the reconstructed ρ to be a physical (non-negative) operator, rather than reporting 15 independent expectation values. [[evenet-tt2l-qc-study-code-2026]] unfolds all 15 and assembles ρ with no such constraint. This is a small constrained optimisation with a known feasible set and a known-answer test available in simulation, sitting unimplemented in a public pipeline. It belongs beside the [[unfolding]] regularisation sweep on the short list of *specific, checkable things an agent could do that the humans did not* — with the difference that the sweep is cheap-and-skipped while this is simply absent.
+
+**3. A caution for any agent reading across this literature.** The symbol **D** means two different things four years apart — tr[C]/3 with threshold −1/3 here, |C_kk + C_rr| − C_nn with threshold 1 in the 2026 papers — and "ΔD" figures are quoted against both. An agent synthesising precision claims across these sources without checking the definition would produce a confident, wrong comparison. Notation drift within a single observable's literature is a concrete failure mode for automated literature synthesis, and this is the wiki's first worked example of it *(inference)*.
+
 ## Related
-[[benchmarking-agent-memory-in-hep]] · [[systematic-uncertainty-dominance]] · [[hepdata]] · [[root-roofit]] · [[trexfitter]] · [[atlas-experiment]] · [[atlas-higgs-run2-combination-2022]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[heavy-flavour-tagging]] · [[dexter]] · [[exotic-higgs-decays]] · [[look-elsewhere-effect]] · [[cls-limit-setting]] · [[unfolding]] · [[fast-detector-simulation]] · [[monte-carlo-generator-stack]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet]] · [[hybrid-pretraining-with-simulation-labels]] · [[weakly-supervised-anomaly-detection]] · [[significance-improvement-characteristic]] · [[cms-open-data]]
+[[benchmarking-agent-memory-in-hep]] · [[systematic-uncertainty-dominance]] · [[hepdata]] · [[root-roofit]] · [[trexfitter]] · [[atlas-experiment]] · [[atlas-higgs-run2-combination-2022]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[heavy-flavour-tagging]] · [[dexter]] · [[exotic-higgs-decays]] · [[look-elsewhere-effect]] · [[cls-limit-setting]] · [[unfolding]] · [[fast-detector-simulation]] · [[monte-carlo-generator-stack]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet]] · [[hybrid-pretraining-with-simulation-labels]] · [[weakly-supervised-anomaly-detection]] · [[significance-improvement-characteristic]] · [[cms-open-data]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]]

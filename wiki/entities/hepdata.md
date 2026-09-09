@@ -4,8 +4,8 @@ type: entity
 kind: infrastructure
 tags: [hep, data, reproducibility, automation]
 created: 2026-08-19
-updated: 2026-08-30
-sources: [atlas-higgs-run2-combination-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-02
+sources: [atlas-higgs-run2-combination-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026]
 confidence: medium
 ---
 
@@ -52,5 +52,20 @@ The disclosure ladder across the wiki's four sources:
 | [[atlas-exotic-higgs-4b-6b-2025]] | not stated *(gap)* | no | not stated |
 | [[severi-quantum-tops-entanglement-2022]] | no | no | no |
 
+
+## A fifth rung, and it breaks the ordering
+
+[[evenet-tt2l-qc-study-code-2026]] releases analysis code, a task-specific dataset (HuggingFace, split train/val/test) and a **pinned container** (`avencast1994/evenet:1.5`) — strictly more re-executable than anything else in the table above. And it still fails an end-to-end reproduction, because the unfolding step needs RooUnfold from CERN GitLab over SSH plus a from-source ROOT build (see [[root-roofit]]).
+
+| Source | Numbers | Events | Code / weights | Environment | Runs end-to-end for an outsider? |
+|---|---|---|---|---|---|
+| [[evenet-tt2l-qc-study-code-2026]] | in paper | HuggingFace | GitHub | **Docker, pinned** | **no** — CERN-gated statistics dep |
+| [[evenet-foundation-model-2026]] | in paper | HuggingFace + 121 DOIs | GitHub + HuggingFace | not pinned | untested |
+| [[atlas-higgs-run2-combination-2022]] | HEPData | no | "upon request" | no | no |
+| [[atlas-exotic-higgs-4b-6b-2025]] | not stated *(gap)* | no | not stated | no | no |
+| [[severi-quantum-tops-entanglement-2022]] | no | no | no | no | no |
+
+The lesson for anyone treating "openness" as one number: **it is at least two independent axes** — the model/data axis, which the methods community has largely solved, and the statistics/environment axis, which it has not. A reproduction agent needs both, and the second one fails silently at install time rather than at result time. *(inference)*
+
 ## Related
-[[root-roofit]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[ml-in-hep-analysis]] · [[atlas-experiment]] · [[cern]] · [[cms-open-data]] · [[evenet-foundation-model-2026]]
+[[root-roofit]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[ml-in-hep-analysis]] · [[atlas-experiment]] · [[cern]] · [[cms-open-data]] · [[evenet-foundation-model-2026]] · [[evenet-tt2l-qc-study-code-2026]]

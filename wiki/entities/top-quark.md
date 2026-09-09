@@ -4,8 +4,8 @@ type: entity
 kind: particle
 tags: [hep, top-quark, standard-model, quantum-information]
 created: 2026-08-23
-updated: 2026-08-30
-sources: [severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-08
+sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
 confidence: high
 ---
 
@@ -47,5 +47,20 @@ A third role, visible in [[atlas-exotic-higgs-4b-6b-2025]]: tt̄ is simultaneous
 
 That dual role is also the source's hardest modelling problem: tt̄ with *additional heavy flavour* is known to be mismodelled at high b-jet multiplicity, needs a data-driven reweighting, and its normalisation parameters carry 65–80% uncertainties — one of the two dominant systematics in the result.
 
+
+## The timescale hierarchy, in numbers
+
+[[afik-munoz-de-nova-tops-entanglement-2021]] gives the three-scale ordering that the rest of this page asserts qualitatively:
+
+| Process | Timescale |
+|---|---|
+| Top decay | ~10⁻²⁵ s |
+| Hadronisation | ~10⁻²³ s |
+| Spin decorrelation | ~10⁻²¹ s |
+
+Two orders of magnitude at each step, from a top width Γ_t ~ 1 GeV. That margin is the entire reason a hadron collider can be a two-qubit laboratory, and it is why the programme is specific to the top rather than extensible to any other quark.
+
+That source also fixes the production picture more sharply than the threshold/high-p_T split above: gg → t̄t at exactly threshold gives the **spin singlet**, maximally entangled *and rotationally invariant*, which is what lets it survive the average over top directions; q̄q → t̄t at threshold gives the separable mixture ½(|↑↑⟩⟨↑↑| + |↓↓⟩⟨↓↓|) along the beam. At very high energy and central angles both channels converge on the maximally entangled triplet. See [[quantum-entanglement-in-collider-events]].
+
 ## Related
-[[severi-quantum-tops-entanglement-2022]] · [[spin-correlation-matrix]] · [[quantum-entanglement-in-collider-events]] · [[higgs-boson]] · [[lhc]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[evenet-foundation-model-2026]] · [[evenet]]
+[[severi-quantum-tops-entanglement-2022]] · [[spin-correlation-matrix]] · [[quantum-entanglement-in-collider-events]] · [[higgs-boson]] · [[lhc]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[evenet-foundation-model-2026]] · [[evenet]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]]

@@ -3,8 +3,8 @@ title: CHSH / Bell inequality at colliders
 type: concept
 tags: [hep, quantum-information, bell-inequalities, statistics]
 created: 2026-08-23
-updated: 2026-08-23
-sources: [severi-quantum-tops-entanglement-2022]
+updated: 2026-09-08
+sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-tt2l-qc-study-code-2026]
 confidence: high
 ---
 
@@ -46,5 +46,29 @@ At 350 fb⁻¹ (Run 2 + Run 3) the uncertainty on the fixed-axis statistic is ±
 - **Direct contradiction of earlier projections.** Fabbrichesi, Floreanini & Panizzo (PRL 127, 161801) were more optimistic; this source attributes the gap to the λ+λ′ bias and to sensitivity lost in [[unfolding]], and reproduces their test statistic to show the two methods agree once the bias is handled.
 - Whether systematic uncertainties — unevaluated here — leave anything of a 2σ result at all. See [[systematic-uncertainty-dominance]].
 
+
+## What the ML pipeline implements
+
+[[evenet-tt2l-qc-study-code-2026]] — the released code for the 2026 tt̄ benchmark — computes the **fixed-axis** form of this inequality, and computes it for all three axis pairs rather than the optimal one:
+
+> |C_ii + C_jj| − √2  and  |C_ii − C_jj| − √2,  for (i,j) ∈ {(kk,nn), (kk,rr), (nn,rr)}
+
+Positive means violation. This is the linear statistic in the table above (√2|−C_rr + C_nn| > 2 rearranges to |C_rr − C_nn| > √2), extended to every pair. The **frame-independent** λ + λ′ form is not implemented — consistent with this page's finding that per-event axis optimisation backfires, though the code offers no rationale.
+
+Three caveats before reading anything into this:
+
+1. The results are quoted only in the **m_tt < 400 GeV** threshold region, where CHSH violation is not expected and Werner-state logic says entanglement without Bell violation is exactly what one should find. See [[quantum-entanglement-in-collider-events]].
+2. The published paper reports **none** of these CHSH numbers — only the entanglement marker D. Whether they were evaluated and found uninteresting is unrecorded *(gap)*.
+3. Uncertainties come from a one-at-a-time perturbation of C_ii and C_jj summed in quadrature, with no bias treatment of the kind this page describes for λ + λ′ — appropriate for the fixed-axis form, which has no selection bias.
+
+So the wiki now holds an implemented, public, runnable CHSH estimator for tt̄ — in the one kinematic region where it cannot fire.
+
+
+## Where the high-p_T region came from
+
+The corner this page depends on — m_t̄t ≫ m_t, Θ ≈ π/2, the only place CHSH can fire — is identified in [[afik-munoz-de-nova-tops-entanglement-2021]] before any Bell projection was attached to it. There, both production channels converge on the **maximally entangled triplet** (|↑_n↓_n⟩ + |↓_n↑_n⟩)/√2 as orbital angular momentum comes to dominate the spin contribution, so gg and q̄q give the same state and the production-channel argument that governs the threshold region drops out.
+
+That source makes **no Bell claim of its own** — it proposes entanglement detection and [[quantum-tomography]] and stops. It is therefore not a party to the Fabbrichesi-vs-Severi dispute recorded above, despite being the earliest paper in the line. It does, however, name what tomography buys that an inequality does not: with the full ρ in hand, any Bell statistic, the concurrence and the quantum discord are all functions of one measured object rather than separate measurements.
+
 ## Related
-[[quantum-entanglement-in-collider-events]] · [[spin-correlation-matrix]] · [[top-quark]] · [[unfolding]] · [[profile-likelihood-ratio]] · [[severi-quantum-tops-entanglement-2022]]
+[[quantum-entanglement-in-collider-events]] · [[spin-correlation-matrix]] · [[top-quark]] · [[unfolding]] · [[profile-likelihood-ratio]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[evenet-foundation-model-2026]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]]

@@ -3,7 +3,7 @@ title: "Hsu et al.: EveNet — A Foundation Model for Particle Collision Data An
 type: source
 tags: [ml, foundation-models, hep, pretraining, self-supervised, diffusion, anomaly-detection, entanglement, cms-open-data, methods]
 created: 2026-08-24
-updated: 2026-08-30
+updated: 2026-09-02
 author: Ting-Hsiang Hsu, Bai-Hong Zhou, Qibin Liu, Yue Xu, Shu Li, George Wei-Shu Hou, Benjamin Nachman, Shih-Chieh Hsu, Vinicius Mikuni, Yuan-Tang Chou, Yulei Zhang
 published: 2026-01-23 (arXiv v1; dated 2026-01-27)
 url: https://arxiv.org/abs/2601.17126
@@ -149,8 +149,26 @@ So pretraining buys robustness, not just accuracy. But the authors are careful: 
 - The 500M-event corpus is Delphes; Task 1 fine-tunes on full CMS simulation and works. Where does that transfer break?
 - No agent, no LLM, no memory anywhere in this paper. It is the substrate an agent would drive, not an agent. *(gap — still no source on LLM agents in scientific workflows.)*
 
+## Code release (2026-08)
+
+The downstream analysis for Benchmark 3 was subsequently released as [[evenet-tt2l-qc-study-code-2026]] (`github.com/EveNet-HEP/TT2L-QC-Study`, HEAD 2026-08-16), with its dataset on HuggingFace and a pinned Docker image. Nothing in it contradicts this paper; it makes several things checkable that were prose here:
+
+| This paper says | The code says |
+|---|---|
+| "an unfolding procedure is applied … in (0, 400) GeV" | `RooUnfoldSvd`, regularisation *k* = 5, 20 bins × 4 m_tt bins flattened to 80, single fixed configuration with no stability sweep |
+| assignment + neutrino generation | exactly those two heads `include: true`; all others off |
+| Scratch / SSL / Full ablation | one scalar ratio: body LR 5e-5 vs 5e-6, plus `pretrain_model_load_path` |
+| "scaled to ATLAS Run-2" | 140 fb⁻¹ × ~19.29 pb; leptons and b-jets p_T > 25 GeV, \|η\| < 2.47 / 2.5 |
+| D as the reported observable | full ρ, Wootters **concurrence**, and three fixed-axis **CHSH** statistics are all computed and none are reported |
+| 512 A100 pretraining | ~2 h on 16 A100 per downstream fine-tune |
+
+Three implementation defects visible in the released code (swapped off-diagonal C terms in the density matrix, A/B attached to opposite Kronecker slots in the polarisation terms, and an unreachable `RooUnfoldResponse.Miss` branch that removes the acceptance correction) are recorded on that page. None touch the diagonal C_kk, C_rr, C_nn that D is built from.
+
 ## Entities
 [[evenet]] · [[cms-open-data]] · [[spanet]] · [[nersc-perlmutter]] · [[cms-experiment]] · [[atlas-experiment]] · [[lhc]] · [[top-quark]] · [[higgs-boson]] · [[monte-carlo-generator-stack]]
 
 ## Concepts
 [[foundation-models-in-hep]] · [[exotic-higgs-decays]] · [[heavy-flavour-tagging]] · [[hybrid-pretraining-with-simulation-labels]] · [[particle-cloud-event-representation]] · [[weakly-supervised-anomaly-detection]] · [[significance-improvement-characteristic]] · [[spin-correlation-matrix]] · [[quantum-entanglement-in-collider-events]] · [[unfolding]] · [[fast-detector-simulation]] · [[systematic-uncertainty-dominance]] · [[ml-in-hep-analysis]]
+
+## Related sources
+[[evenet-tt2l-qc-study-code-2026]] — the released downstream code for Benchmark 3

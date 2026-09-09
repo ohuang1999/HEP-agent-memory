@@ -3,7 +3,7 @@ title: Synthesis
 type: meta
 tags: []
 created: 2026-08-19
-updated: 2026-08-30
+updated: 2026-09-08
 confidence: low
 ---
 
@@ -12,6 +12,41 @@ confidence: low
 The evolving thesis. Opinionated by design; revised as sources arrive.
 
 ## Current position
+
+**After six sources — the sixth read backwards, into the origin of the wiki's best-covered thread. Reading the ancestor of a literature you already hold is a different operation from reading its frontier, and it pays in a different currency: not new results, but the discovery that two of your existing pages disagree about something neither of them mentions.**
+
+[[afik-munoz-de-nova-tops-entanglement-2021]] is the 2020/2021 proposal that every t̄t quantum result in this wiki descends from — [[severi-quantum-tops-entanglement-2022]] confirms it by name, [[evenet-foundation-model-2026]] benchmarks against its observable, [[evenet-tt2l-qc-study-code-2026]] implements it. It contains no ML and no pipeline. It still moves the position four ways.
+
+**1. The wiki was holding two different observables under one symbol.** "D" here is **tr[C]/3**, entangled below **−1/3**; "D" in the 2026 sources is **|C_kk + C_rr| − C_nn**, entangled above **1**. The second is this paper's Δ, shifted by one; in the threshold sign regime they are the same statement, related by D_2021 = −D_2026/3 *(inference — arithmetic; no source states it)*. Precision figures are quoted as "ΔD" against both. Nothing in the wiki was wrong, but a synthesis across these pages — exactly the operation this wiki exists to perform — would have produced a confident wrong comparison. **Notation drift inside a single observable's literature is now a demonstrated failure mode for automated literature synthesis, with a worked example.** That is the most transferable thing this ingest produced, and it argues for a habit: when two sources share a symbol, check the definition before the number.
+
+**2. The wiki has its first real methodological contradiction between sources, and it was silent.** Every quantum-tops page here quotes C in the [[helicity-basis]]. The origin paper argues that basis is **invalid** for reconstructing the state, because it co-moves with the top direction and the state being characterised is an average over top directions; it uses the fixed **beam basis** instead. Three later sources use the helicity basis and none addresses the objection. The conflict is **harmless for entanglement markers** — tr[C] is basis-invariant, which is why everyone agrees on >5σ — and **fatal for [[quantum-tomography]]**, where the individual entries are the answer. A wiki that had only ever read forward from 2022 would never have seen it.
+
+**3. The limiting step was a selection choice, not a capability.** CMS had published D = −0.237 ± 0.011 — 4.6%, comfortably inside the 6% needed for 5σ — and it showed no entanglement, because it applied no upper mass cut and the angular average destroys the signal above M_c ≈ 446 GeV. The data, the method and the analysis all existed. The missing ingredient was one number in a selection. This is the cleanest counterexample in the wiki to the reflex that frontier results are gated by measurement precision, and it is a direct argument for what an agentic layer would actually be worth: not better estimators, better framing of what to estimate *(inference)*.
+
+**4. A second unclaimed step, next to the unfolding sweep.** The tomography protocol requires a **positivity-constrained maximum-likelihood estimation** — force ρ to be a physical operator, rather than reporting fifteen independent expectation values. The 2026 code unfolds all fifteen and skips the constraint. So the wiki now holds two specific, small, checkable things that no released pipeline does: sweep the unfolding regulariser (cheap and skipped) and constrain the density matrix (absent entirely). Both are better-defined agentic targets than "design an analysis", and unlike that phrase they can be scored.
+
+**What has not moved.** Still no agent. Six sources, zero on the AI-agent half of the stated domain — and this one is the wiki's *oldest* source and its least automated: analytic QCD, a MadGraph cross-check, and "data available upon reasonable request". The disclosure trend across the wiki's sources is now visibly non-monotone in both directions.
+
+---
+
+## After five sources (retained, still standing)
+
+
+**After five sources — the fifth being code, not a paper: the wiki's central automation hypothesis has, for the first time, a concrete and cheap experiment attached to it. And reading the implementation rather than the write-up found something the write-up could not have shown.**
+
+[[evenet-tt2l-qc-study-code-2026]] is the released analysis repository behind Benchmark 3 of [[evenet-foundation-model-2026]]. It adds no physics. What it adds is that the wiki's most-repeated inference — that the per-analysis ML decision is now an enumerable grid an agent could search ([[ml-in-hep-analysis]] surface #3) — is no longer an inference. The grid is twelve files of YAML scalars and module-level constants; parton-level ground truth ships in the same tensor as the prediction; and the paper publishes a nine-cell table of answers to score against. Three properties this wiki has been asking for since source two, in one place.
+
+**1. Reading code is a different act from reading a paper, and it pays differently.** Everything in this list was invisible in the paper: the event selection (2 opposite-sign leptons and b-jets at p_T > 25 GeV, |η| < 2.47 / 2.5, m_tt < 400 GeV); the unfolding configuration (`RooUnfoldSvd`, *k* = 5, 20×4 bins flattened to 80); that the fine-tuning recipe reduces to one learning-rate ratio; that concurrence and three CHSH statistics are computed and none reported. It also surfaced three implementation defects — two swapped off-diagonal C terms in the density matrix, polarisation vectors attached to the opposite subsystem from the correlation terms, and an unreachable `Miss` branch that silently removes the acceptance correction from the unfolding response. None of them touch the diagonal entries D is built from, and none would be visible to any reader of the paper. **The wiki should treat released code as a source class in its own right, not as an appendix to the paper it implements.**
+
+**2. The unfolding-validation gap is the sharpest agentic target the wiki has found.** [[unfolding]] records that the field's standard evidence against a regularisation artefact is a knob sweep — [[severi-quantum-tops-entanglement-2022]] varies method, iterations, bins and *k*, and cross-checks against a published CMS result. The 2026 pipeline picks one point, hard-codes it uncommented, and runs. This is not a wrong result and not a claim either paper made; it is a missing check, in public, in a released pipeline, from the methods community, on a knob that costs seconds to vary. An agent whose reflex on any unfolded number is "sweep the regulariser and see if the answer moves" would catch it immediately. That is a small, verifiable, genuinely useful behaviour — and a far better near-term target than "design an analysis." *(inference)*
+
+**3. Openness is two axes, and the second one is losing.** This is the most re-executable source in the wiki — code, dataset, pinned container — and it still does not run end-to-end for an outsider, because RooUnfold comes from CERN GitLab over SSH and wants a from-source ROOT build. The model half of reproducibility is solved; the *statistics* half is not, and it fails at install time rather than at result time, which is the worse failure. [[hepdata]]'s disclosure ladder is not totally ordered. *(inference)*
+
+**What has not moved.** No agent, still. Five sources, zero on the AI-agent half of the stated domain. And nothing here touches the calibration barrier that the four-source position identified as the real obstacle to [[foundation-models-in-hep]]: the released code calibrates nothing in data and emits no nuisance parameter.
+
+---
+
+## After four sources (retained, still standing)
 
 **After four sources: the automation thesis survives, but its target moves again — from "build the model" to "calibrate the model", and the wiki now knows why the field has not simply adopted foundation models.**
 
@@ -72,8 +107,17 @@ One negative observation deserves standing: the t̄t paper solves a hard inferen
 | Whether systematics or statistics dominate depends on the channel, not the field's maturity | **medium–high** | [[atlas-exotic-higgs-4b-6b-2025]] Table 10: ×2.0–2.5 (0ℓ) vs ×1.11–1.34 (2ℓ), one dataset, one signal model | channels differ in more than systematics; limits are not measurements |
 | The calibratability requirement, not conservatism, is what blocks end-to-end models in published results | **low — hypothesis** | inference from [[heavy-flavour-tagging]]; no source states it | no source has been asked the question |
 | Unfolding remains unchallenged even by ML practitioners | **medium** | [[evenet-foundation-model-2026]] still unfolds each C_ij despite having every tool to avoid it | absence of evidence; the paper never discusses the choice |
+| The released 2026 tt̄ pipeline performs no unfolding-regularisation stability check | **high** | [[evenet-tt2l-qc-study-code-2026]]: `RooUnfoldSvd(..., 5)` and `bin_nums = 21` are uncommented constants; no sweep anywhere in the repo | absence of a sweep in the analysis repo is not proof none was run elsewhere |
+| Reading a released implementation yields claims the paper cannot | **medium–high** | event selection, unfolding config, unreported observables and three code defects, none in [[evenet-foundation-model-2026]] | one source; code is not always released |
+| The entanglement observable D = tr[C]/3 < −1/3 is basis-independent and valid to all orders | **high** | [[afik-munoz-de-nova-tops-entanglement-2021]] derives it from Peres-Horodecki with no assumption on ρ; tr[C] is basis-invariant | — |
+| The t̄t entanglement measurement was gated by a selection choice, not by precision | **high** | CMS's published D = −0.237 ± 0.011 (4.6%) beat the 6% needed for 5σ and showed nothing, for want of an upper mass cut | — |
+| The helicity basis is the wrong basis for t̄t quantum tomography | **medium** | [[afik-munoz-de-nova-tops-entanglement-2021]]: the triad co-moves, the state is angle-averaged | three later sources use it without comment and none answers the objection; the conflict does not touch trace-level markers |
+| No published t̄t analysis has performed the tomography as specified | **medium** | [[evenet-tt2l-qc-study-code-2026]] measures 15 parameters but in the helicity basis and with no positivity constraint | absence of evidence; the wiki holds four sources in this line, not the field |
+| Reproducibility fails on the statistics dependency, not the model | **medium** | ML half in a pinned public container; RooUnfold behind CERN GitLab SSH + source ROOT build | one pipeline; RooUnfold has public mirrors the repo does not point at |
 
 ## Live tensions
+- **One symbol, two observables.** "D" means tr[C]/3 (threshold −1/3) in [[afik-munoz-de-nova-tops-entanglement-2021]] and |C_kk + C_rr| − C_nn (threshold 1) in the 2026 sources. Do not compare "ΔD" figures across them without converting. This is the wiki's first documented near-miss in cross-source synthesis.
+- **An open basis disagreement, four years old and never acknowledged.** Beam basis versus [[helicity-basis]] — see [[quantum-tomography]]. Harmless for the entanglement claims everyone quotes; unresolved for anything that needs the individual entries of C.
 - **The gap moved, it did not close.** The domain is *agentic* AI for HEP. Four sources in: three physics, one ML, **zero agents**. The wiki now has a detailed picture of the substrate an agent would drive and no picture at all of the agent.
 - **Benchmark ≠ measurement, again.** EveNet's t̄t numbers are simulation-only with systematics explicitly out of scope — the same disclaimer that made the 2022 entanglement projection the wiki's most hedged claim. Two of the three strongest-sounding quantitative claims here share that caveat.
 - **Two regimes, one wiki.** "Systematics dominate HEP precision" and "statistics dominate HEP precision" are both sourced here. Recorded on [[systematic-uncertainty-dominance]]; do not let it collapse back into a single slogan.
@@ -83,6 +127,7 @@ One negative observation deserves standing: the t̄t paper solves a hard inferen
 - **Unretrieved correction.** The 2022-12-06 Correction to the ATLAS paper has not been read; every number there carries that asterisk.
 - **The wiki is still lopsided.** Its stated domain is agentic AI *for* HEP, and it has zero sources on the AI half. Three physics sources have made the physics half genuinely useful and left the thesis untested on its own subject.
 - **A matched pair that cannot actually be compared.** [[evenet-foundation-model-2026]] and [[atlas-exotic-higgs-4b-6b-2025]] do the same final state, and report incomparable quantities — max-SIC on simulation versus a 95% CL limit on data. The wiki's most tempting cross-source claim is the one it cannot make.
+- **A source whose defects are checkable is a new situation.** The wiki now records three implementation errors in a released, peer-reviewed-adjacent pipeline. They appear minor (off-diagonal C terms, dropped polarisation subsystem, missing acceptance correction) and none is claimed to change the published ΔD — but the wiki has no way to verify that without running the code, and asserting "minor" is itself an inference. Do not let it harden into a finding.
 - **Disclosure got worse, not better.** No HEPData record, code, or dataset reference appears anywhere in the newest source's text. Verify before repeating; but if it holds, the reproducibility trend across the wiki's sources is not monotone.
 
 ## What would move this
@@ -93,3 +138,5 @@ One negative observation deserves standing: the t̄t paper solves a hard inferen
 4. The **experimental** t̄t entanglement result from ATLAS or CMS, if published — the cleanest available test of what real systematics do to a fast-sim projection.
 5. Ingest the CMS companion Higgs paper — turns single-source claims into cross-checked ones.
 6. Retrieve the 2022-12 Correction.
+7. **Do the tomography, or find out why nobody has.** The protocol is five years old, the 15 parameters are already unfolded in a public pipeline, and the two missing pieces are a basis change and a positivity constraint. Either there is a reason — reconstruction resolution, correlated uncertainties — or this is the same inertia the unfolding item below describes.
+8. **Run the sweep.** SVD *k*, bin count and m_tt edges in [[evenet-tt2l-qc-study-code-2026]] are three constants and the ground truth is in the file. This is the first item on this list the wiki could execute rather than read — modulo the RooUnfold install, which is the actual obstacle.

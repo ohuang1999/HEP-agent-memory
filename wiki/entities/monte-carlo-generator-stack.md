@@ -4,8 +4,8 @@ type: entity
 kind: framework
 tags: [hep, simulation, software, tooling, automation]
 created: 2026-08-23
-updated: 2026-08-30
-sources: [severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-08
+sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
 confidence: high
 ---
 
@@ -68,5 +68,12 @@ Two things follow:
 
 This is the gap between "a generator chain good enough for a projection" and "a generator chain good enough for a published limit" — and it is mostly made of calibration and variation samples rather than of better physics.
 
+
+## The stack as a validator, not a pipeline
+
+[[afik-munoz-de-nova-tops-entanglement-2021]] uses the least of this stack of any source here: **MadGraph + MadSpin only**, with no shower, no [[fast-detector-simulation|Delphes]], and no [[unfolding]]. Its physics is analytic LO QCD with PDF luminosity functions evaluated numerically from **NNPDF30LO** (cross-checked against CT10 and MSTW 2008 for stability); the generators appear solely to confirm that the numerically simulated D(M_t̄t) curve matches the closed-form one.
+
+That inverts the usual dependency and is worth recording as a pattern: here the simulation is checked *against* a known answer rather than being the source of the answer. Every other source in this wiki runs the chain in the other direction, where — as this page notes — a wrong configuration yields a plausible number rather than an error. A closed-form result over a restricted phase space is the one cheap oracle the stack admits *(inference)*.
+
 ## Related
-[[fast-detector-simulation]] · [[unfolding]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[severi-quantum-tops-entanglement-2022]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[hybrid-pretraining-with-simulation-labels]]
+[[fast-detector-simulation]] · [[unfolding]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[severi-quantum-tops-entanglement-2022]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[hybrid-pretraining-with-simulation-labels]] · [[afik-munoz-de-nova-tops-entanglement-2021]]

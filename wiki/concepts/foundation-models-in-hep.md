@@ -3,8 +3,8 @@ title: Foundation models in HEP
 type: concept
 tags: [ml, foundation-models, hep, pretraining, transfer-learning]
 created: 2026-08-24
-updated: 2026-08-30
-sources: [evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-02
+sources: [evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026]
 confidence: medium
 ---
 
@@ -56,5 +56,17 @@ That last row is the most interesting and least expected: the *absence* of a gai
 - **No conservation-law constraints.** Multi-head outputs are not forced to satisfy exact physical symmetries; [[evenet]]'s anomaly-detection calibration step is a post-hoc patch for exactly this.
 - **Deployment gap.** No source here shows a foundation model inside a published ATLAS or CMS collision-data measurement. [[atlas-exotic-higgs-4b-6b-2025]] is the closest thing the wiki has to the counterfactual: the same final state as EveNet's Benchmark 2, done by a collaboration in 2025 with seven bespoke trained models and no shared backbone. *(gap)*
 
+
+## What "fine-tuning" costs, concretely
+
+[[evenet-tt2l-qc-study-code-2026]] puts numbers on the economics this page argues about, from the downstream side:
+
+- **One fine-tune ≈ 2 h on 16 × A100 40GB** (~30–40 h on one A100) for the tt̄ quantum-correlation task — against a one-off ~512-GPU pretraining. The per-analysis cost really is small relative to the shared cost, which is the thesis.
+- **But the README immediately qualifies it:** "the full study reported in the paper involves multiple trainings with different configurations and systematic checks, and therefore requires substantially more total compute." The honest accounting is *n* fine-tunes, not one, and *n* is set by how much of the recipe you have to search. See [[ml-in-hep-analysis]].
+- **The recipe itself is two scalars.** Head LR 5e-5 always; body LR 5e-5 (Scratch) or 5e-6 (SSL, Full). "Fine-tuning" here means a near-frozen backbone with a fast task head — not adapters, not partial freezing, though the config exposes `freeze.type` ∈ {none, partial, full, random} and the released task uses `none`.
+- **Task specialisation is head selection in YAML.** The tt̄ task enables `Assignment` and `TruthGeneration` and disables everything else. A downstream analysis is a menu order plus a learning-rate ratio.
+
+None of this addresses the calibration barrier this page identifies — nothing in the released code calibrates the backbone in data or emits a nuisance parameter. The economics argument gets stronger and the deployability argument does not move.
+
 ## Related
-[[hybrid-pretraining-with-simulation-labels]] · [[particle-cloud-event-representation]] · [[ml-in-hep-analysis]] · [[heavy-flavour-tagging]] · [[exotic-higgs-decays]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[significance-improvement-characteristic]] · [[fast-detector-simulation]]
+[[hybrid-pretraining-with-simulation-labels]] · [[particle-cloud-event-representation]] · [[ml-in-hep-analysis]] · [[heavy-flavour-tagging]] · [[exotic-higgs-decays]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[significance-improvement-characteristic]] · [[fast-detector-simulation]] · [[evenet-tt2l-qc-study-code-2026]]
