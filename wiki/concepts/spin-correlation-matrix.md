@@ -3,7 +3,7 @@ title: Spin correlation matrix (C)
 type: concept
 tags: [hep, top-quark, quantum-information, observables]
 created: 2026-08-23
-updated: 2026-09-08
+updated: 2026-09-15
 sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, evenet-tt2l-qc-study-code-2026]
 confidence: high
 ---
@@ -64,7 +64,7 @@ So C remains the object every t̄t quantum measurement reduces to; what changed 
 - Since κ_A κ_B = −1 this *is* C_ij = −9⟨x_ij⟩ — the same estimator, and the same sign, as the 2022 phenomenology paper derives. The convention is stable across four years and two communities; only the bookkeeping differs.
 - All **15** parameters are measured and unfolded — six polarisation B_i plus nine C_ij — even though the paper reports only D and drops B as negligible for tt̄.
 
-What the code then computes goes beyond D: the full density matrix ρ = ¼(1⊗1 + ΣB_i σ_i⊗1 + ΣA_j 1⊗σ_j + ΣC_ij σ_i⊗σ_j), **concurrence** via the Wootters R-matrix (a quantitative entanglement measure, not just the Peres yes/no), and the three fixed-axis CHSH statistics |C_ii ± C_jj| − √2. None of these appear in the paper. *(gap: computed but unreported, or computed and discarded?)*
+What the code then computes goes beyond D: the full density matrix ρ = ¼(1⊗1 + ΣB_i σ_i⊗1 + ΣA_j 1⊗σ_j + ΣC_ij σ_i⊗σ_j), **concurrence** via the Wootters R-matrix (a quantitative entanglement measure, not just the Peres yes/no) — though **the released implementation's concurrence is not the Wootters concurrence**: `core.py:57-66` returns `max(0, λ₁ − λ₂ − λ₃ − λ₄)` on the eigenvalues of R = √ρ·ρ̃·√ρ where Wootters requires `max(0, √λ₁ − √λ₂ − √λ₃ − √λ₄)`. A fourth, uncatalogued defect, and the only one of the four that moves the number (per [[ep-0004-tt2l-spincorr-repro]], which ran both forms on the same eigenvalues), and the three fixed-axis CHSH statistics |C_ii ± C_jj| − √2. None of these appear in the paper. *(gap: computed but unreported, or computed and discarded?)*
 
 Uncertainties are propagated by perturbing each of the 15 parameters one at a time and summing eigenvalue shifts in quadrature — a numerical derivative that assumes the 15 are uncorrelated, which [[unfolding]] says they are not *(inference)*.
 
@@ -80,6 +80,21 @@ Because tr[C] = 2C_⊥ + C_z = C_kk + C_rr + C_nn is **basis-invariant**, this s
 Full nine-entry measurement is needed for the Bell forms, and all fifteen parameters for [[quantum-tomography]] — see that page for what the 2026 pipeline does and does not do with them.
 
 **One structural note the 2021 paper supplies** that the later sources assume: at LO the production density matrix has only **five** non-zero coefficients in the helicity basis (Ã, C̃_kk, C̃_nn, C̃_rr, C̃_kr) — polarisations vanish, and the n̂ axis is uncorrelated with the other two (C̃_nr = C̃_nk = 0). Symmetry, not measurement, is why B^± can be dropped for t̄t. After averaging over top directions in the beam basis, even C̃_kr vanishes and two numbers remain: C_⊥ and C_z.
+
+## A prose/figure tension worth knowing about
+
+[[evenet-foundation-model-2026]]'s body text reports lepton–quark pairing accuracy at its
+largest training size (150% of a typical dileptonic tt̄ dataset) as "82% for EveNet–Full vs.
+80% scratch and 79% SSL" — a "several-point advantage". **Its own Fig. 4(b) inset, which zooms
+exactly that point on an 81–83% axis, shows all three within roughly half a percentage point**
+(Full ≈ 82.3, SSL ≈ 82.0, Scratch ≈ 81.9). Either the prose numbers describe the 15% point
+instead, or they disagree with the figure.
+
+This is load-bearing: the claim at stake is whether pretraining still helps *once data is
+abundant*, which is the regime a real precision measurement lives in. In the starved regime
+(1.5%) the figure and text agree completely and the gap is large — 48% vs 24%. Read off a
+zoomed bar chart, so approximate; worth confirming against `EveNet-HEP/EveNet_Result_Plot`
+before it propagates. *(read, 2026-09-15)*
 
 ## Related
 [[quantum-entanglement-in-collider-events]] · [[chsh-bell-inequality]] · [[top-quark]] · [[unfolding]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[evenet]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]]

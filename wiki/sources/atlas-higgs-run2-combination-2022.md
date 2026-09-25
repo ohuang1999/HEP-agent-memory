@@ -3,11 +3,12 @@ title: "ATLAS: A detailed map of Higgs boson interactions (Run 2 combination, 20
 type: source
 tags: [hep, higgs, atlas, run2, combination, statistics]
 created: 2026-08-19
-updated: 2026-08-30
+updated: 2026-09-15
 author: The ATLAS Collaboration (~2,900 authors)
 published: 2022-07-04
 url: https://doi.org/10.1038/s41586-022-04893-w
 raw: raw/2022-07-atlas-higgs-boson-interactions-map.md
+assets: atlas-higgs-2022
 license: CC BY 4.0
 confidence: high
 ---
@@ -52,6 +53,35 @@ Published alongside a companion paper from [[cms-experiment]] in the same issue 
 | tH upper limit | 15 × SM observed (7 expected), −56% correlated with ttH |
 
 Figure 5 (`raw/assets/atlas-higgs-2022-fig5.png`) is the paper's central image: coupling strength versus particle mass, on the SM line across three decades from μ (0.1 GeV) to *t* (173 GeV), with *c* present only as an upper limit.
+
+## Figures
+
+This source is an **Obsidian web clip, not a PDF** — its 7 figures were captured at ingest as
+`raw/assets/atlas-higgs-2022-figN.png` and are linked inline in the raw file. It is the only
+source here that never lost its figures. **All 7 now read** (2026-09-15); before that the page
+recorded captions only. Note these are the clip's own web-resolution images, not re-renders,
+so Figs 2 and 3 in particular are small and their error bars are read coarsely.
+
+| Fig | File | Shows | Recovered |
+|---|---|---|---|
+| 1 | `atlas-higgs-2022-fig1.png` | Feynman diagrams for Higgs production and decay | Schematic |
+| 2 | `atlas-higgs-2022-fig2.png` | (a) production cross-sections, (b) branching fractions, each with a ratio-to-SM panel | Cross-sections span **~50 pb (ggF+bbH) down to ~0.08 pb (tH)**, five orders of magnitude on one log axis; branching fractions ~0.6 (bb̄) down to ~2×10⁻⁴ (μμ). Every ratio-to-SM is consistent with 1; tH has by far the loosest constraint (ratio ~3 with an error bar spanning −10 to +10 on its own axis). Systematic band drawn separately from the total — read |
+| 3 | `atlas-higgs-2022-fig3.png` | Ratio of observed to predicted SM rate for production × decay combinations | A 6×6 grid (tH, ttH, ggF+bbH, VBF, WH, ZH) × (bb, WW, ττ, ZZ, γγ, μμ). Nearly all consistent with 1; the visibly loose cells are **WH/ZH → WW (central values ~2–3)** and the γγ column for tH/ttH, which runs on a −5 to +10 axis. No cell shows a significant deviation — read |
+| 4 | `atlas-higgs-2022-fig4.png` | 68% / 95% CL contours in the (κ_V, κ_F) plane | Best fit at **(κ_V ≈ 1.035, κ_F ≈ 0.952)**, SM (1,1) comfortably inside 68%. The ellipse is visibly tilted along the diagonal — the **+39% correlation** the text quotes, drawn — read |
+| 5 | `atlas-higgs-2022-fig5.png` | Reduced coupling-strength modifiers vs particle mass, log–log, against the SM line | Six measured points on a straight SM line over three decades of mass: μ (~0.1 GeV, ~5×10⁻⁴), τ (~1.8, ~6.5×10⁻³), b (~2.7, ~10⁻²), W (~80, ~0.35), Z (~91, ~0.4), t (~172, ~0.9). Lower panel: κ ratios all consistent with 1 — μ 1.07 (largest error), τ ~0.94, b ~0.90, Z ~1.01, W ~0.99, t ~0.94. **κ_c appears only as a grey upper-limit arrow** when left free, at ~0.6 GeV — the one coupling with no measurement — read |
+| 6 | `atlas-higgs-2022-fig6.png` | Coupling modifiers with BSM loop contributions, two fit scenarios | Nine modifiers κ_Z, κ_W, κ_t, κ_b, κ_τ, κ_μ, κ_g, κ_γ, κ_Zγ, each shown for `B_inv = B_u = 0` (solid) and `B_inv` free (dashed). All consistent with 1 except **κ_Zγ, which sits high at ≈1.38** with a wide interval reaching ~1.7. κ_Z and κ_W carry a hatched "parameter value not allowed" band above 1 in the second scenario (the κ_V ≤ 1 constraint). Bottom panel: 95% limits **B_inv ≲ 0.13 and B_u ≲ 0.12** — read |
+| 7 | `atlas-higgs-2022-fig7.png` | Cross-sections in kinematic regions — the [[simplified-template-cross-sections]] grid | A full STXS tree: gg→H split by p_T^H and jet multiplicity, qq→qqH split by m_jj and p_T^H, then V(ℓℓ,ℓν)H, ttH and tH. Roughly **two dozen separate measured bins**, each with data, systematic band and SM prediction, spanning pb at low p_T down to fb in the high-p_T tails. Uncertainties grow sharply with p_T and every bin remains consistent with the SM — read |
+
+## Not extracted
+
+- Nothing locked in the images. The caveat is resolution, not coverage: these are the web
+  clip's own PNGs, so Figs 2–3 are small and their error bars are read coarsely. If a precise
+  value from either is ever load-bearing, go to the paper rather than the clip. **(caveat)**
+
+## Not extracted
+
+- Figs 2–7 present in `raw/assets/` but never read into this page; the numeric claims here all
+  come from the clip's body text. **(gap)** — a finite task, the images are already local.
 
 ## Automation surface
 

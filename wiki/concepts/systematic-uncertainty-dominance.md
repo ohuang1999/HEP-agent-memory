@@ -3,7 +3,7 @@ title: Systematic uncertainty dominance
 type: concept
 tags: [hep, statistics, methods, frontier]
 created: 2026-08-19
-updated: 2026-08-30
+updated: 2026-09-15
 sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
 confidence: medium
 ---
@@ -64,6 +64,7 @@ The better axis is therefore *what the sensitivity rests on*, not how old the me
 | A tagger operating outside its calibrated comfort zone (soft, merged, low-mass) | dominant — the tagger's own efficiency uncertainty | [[atlas-exotic-higgs-4b-6b-2025]], 0ℓ |
 | A rare final state with few events | statistical | [[atlas-exotic-higgs-4b-6b-2025]], 2ℓ; [[severi-quantum-tops-entanglement-2022]] |
 | A learned function's stability under nuisance shifts | a *robustness* property, not a quoted error | [[evenet-foundation-model-2026]] |
+| That stability, read off the plots | Full 68% band ±5–7×10⁻⁴ on ΔD vs scratch ~4–5× wider | Figs. 6–7 of [[evenet-foundation-model-2026]], read 2026-09-15 |
 
 The consequence for this wiki's automation thesis is sharp. In the 0ℓ regime, **a better classifier buys nothing** — the limit is set by how well DeXTer's efficiency can be *measured in data*, not by how well anything discriminates. Any claim that a [[foundation-models-in-hep|foundation model]] would improve a real search has to survive that observation. *(inference — the source does not draw this conclusion.)*
 
@@ -85,6 +86,17 @@ This is the strongest argument in the source for automation mattering to physics
 | Exotic Higgs → 4b | jet energy scale, 1% Gaussian prior, 100 pseudo-experiments | ΔSIC width 0.21 (68%) / 0.34 (95%) | 0.71 / 1.42 |
 | Exotic Higgs → 4b | JES → jet-pairing efficiency | 0.48 (95%) | 0.62 |
 | t̄t quantum correlations | JES + soft-MET log-normal noise | shift < 5×10⁻⁴ (68%), < 1×10⁻³ (90%) | **~5× larger** |
+
+**The robustness is not uniform across tasks, and the figures show this more clearly than the
+text does.** Reading Fig. 6 of [[evenet-foundation-model-2026]] directly (2026-09-15): for the
+*classification* metric the separation is stark — Full's 68% band ≈ [−0.06, +0.10] against
+Scratch's ≈ [−0.40, +0.30]. For *jet-pairing efficiency* in the same figure the two 68% bands are
+comparable in width (Full ≈ [−0.17, +0.15], Scratch ≈ [−0.10, +0.14]); Full's advantage there is
+confined to the 95% band and to the absence of Scratch's long positive tail out to +0.6. The
+paper's prose says only that "a similar trend is observed" for pairing — the figure is more
+equivocal than that phrasing suggests. So *which quantity* you stabilise matters: pretraining
+buys a lot for a classifier's response to JES and much less for a combinatorial assignment.
+*(read — off a plot, so approximate)*
 
 **This is not the same thing as a smaller systematic uncertainty** *(inference)*. A 5× reduction in the spread of a classifier's response to JES shifts says the learned function is flatter along that nuisance direction; it does not by itself enter a likelihood or shrink a quoted error bar. The source is explicit that EveNet "does not yet constitute a fully uncertainty-aware framework" and that explicit modelling and propagation of detector and theory uncertainties "remain essential for achieving the rigorous statistical interpretations required."
 

@@ -22,8 +22,15 @@ most valuable pages are the ones that bridge them. See [[ml-in-hep-analysis]] fo
 
 ## Directory map
 
+`CLAUDE.md` sits at the repository root, and every path below is relative to it — including
+`archive/`, which lives *inside* the tree rather than above it. (Before 2026-09-15 this repo
+was itself a `.claude/` directory, which left `archive/` one level outside the root and made
+the relative path in the Layers table above a lie that episodes worked around with absolute
+paths. Nothing here except `CLAUDE.md` was ever a Claude Code convention.)
+
 ```
-raw/                  sources, one file per source; raw/assets/ for images
+raw/                  sources, one file per source; raw/assets/<prefix>-figN.png for figures
+archive/              run artifacts, immutable — gitignored (~140 MB), cited by episodes
 wiki/
   index.md            catalog of every page (content-oriented)
   log.md              append-only chronological record
@@ -37,7 +44,7 @@ wiki/
   recipes/<task>/     scored, reusable configurations; lineage kept, never deleted
   playbook.md         procedural memory: transferable rules, read IN FULL at plan time
   _templates/         page skeletons — copy these
-tools/                wiki-search, wiki-lint, wiki-new, wiki-episode, playbook-apply (see below)
+tools/                wiki-search, wiki-lint, wiki-new, wiki-episode, wiki-ingest-pdf, playbook-apply (see below)
 ```
 
 ## Page conventions
@@ -59,6 +66,12 @@ confidence: high | medium | low     # for claims-bearing pages
 ```
 
 - **Citations**: every non-obvious claim carries its provenance inline — `(per [[source-slug]])`. If a claim has no source, mark it `(unsourced — inference)`.
+- **Figure-read numbers are a third class.** A number quoted in a source's body text and a
+  number read off one of its plots do not carry the same error bar, and the wiki must not
+  flatten them together. Mark the second kind `(per [[source-slug]], fig 4a — read)`. A value the
+  authors state in prose may be written bare; a value you took off an axis is approximate by
+  construction and every downstream page inherits that. If a figure's per-point content is
+  not recoverable at all, that is a `(gap)`, not a silent omission — see `## Figures` below.
 - **Contradictions**: never silently overwrite. Add a `## Contradictions` section naming both sides and their sources, and flag it in `log.md`.
 - **Voice**: terse, factual, high signal-per-token. No filler, no restating the question. Tables and bullets over prose where they fit.
 - **Length**: entity/concept pages stay skimmable (< ~200 lines). When one outgrows that, split and link.
@@ -81,12 +94,45 @@ This section is what makes the physics half feed the methods half instead of sit
 ### Ingest
 Trigger: "ingest raw/foo.md" or a new file appears in `raw/`.
 
-1. Read the source in full. If it references local images in `raw/assets/`, read the text first, then view images that matter.
+0. **If the source came from a PDF, it must arrive with its figures.** The human produces it
+   with `tools/wiki-ingest-pdf <file.pdf> <slug> --prefix <short-name>`, which writes the text
+   layer *and* locates each figure by its caption, crops it to the artwork, and saves it as
+   **one file per figure** — `raw/assets/<prefix>-figN.png` — linked inline above each caption.
+   The prefix is the short source name and follows the established convention:
+   `atlas-higgs-2022-fig1.png`, `evenet-2026-fig2.png`. Record it as `assets:` in the source
+   page's frontmatter; `tools/wiki-lint` uses it to check coverage. Figures are cropped, never
+   whole-page screenshots — a page render buries the plot in body text and reads far worse.
+   If you are handed a PDF-derived raw file with no figure images, **stop and say so** rather
+   than ingesting the text alone — that is how a whole figure's numeric content goes missing
+   without anyone noticing. (This happened: the 2026-01 EveNet ingest captured the text layer
+   only, so the per-mass-point sensitivities in its Fig. 2 — the benchmark's actual result —
+   exist nowhere in this wiki. Only the ratios the body text happened to quote survived.)
+1. Read the source in full, then **view every figure image it links**. Not "images that
+   matter" — you cannot know which matter before looking, and a caption promising numeric
+   panels is exactly the case where the text is least sufficient. For each figure, record
+   what is actually readable (panel structure, axis ranges, trends, values you can resolve)
+   and what is not, marking read-off values per the figure-provenance rule above.
 2. **Discuss takeaways with the human before writing** (default: one short paragraph of key points + what you plan to touch). Skip the check-in only if told to batch-ingest.
-3. Write `wiki/sources/<slug>.md` from `_templates/source.md`.
+3. Write `wiki/sources/<slug>.md` from `_templates/source.md`, including its `## Figures`
+   section: one row per figure, what it shows, what you got from it, and — where the values
+   are locked inside the image — an explicit `(gap)`. An honest recorded gap is findable
+   later; an unrecorded one reads as "the source didn't say."
 4. Propagate: update every entity/concept page the source touches; create missing ones. A real source typically touches 5–15 pages.
 5. Update `wiki/index.md`, and `wiki/synthesis.md` if the thesis moved.
 6. Append to `wiki/log.md`.
+
+**Go upstream of the PDF before settling for a figure render.** A rendered page is the last
+resort, not the first. Two cheaper routes usually exist and are worth one check each:
+
+- **The arXiv e-print tarball** (`arxiv.org/e-print/<id>`) ships the authors' original figure
+  files. Vector PDFs among them keep a text layer, so axis ticks, legend entries and panel
+  labels are extractable as text rather than read off pixels.
+- **A companion results/plot repository.** Methods papers increasingly publish one, and it
+  often contains the arrays behind the figure. For [[evenet-foundation-model-2026]] that is
+  `EveNet-HEP/EveNet_Result_Plot` — which is the difference between digitising 121 grid
+  points by eye and simply reading them. Note the repo on the source page either way.
+
+If either yields real numbers, they are text-provenance, not `— read`.
 
 ### Query
 Trigger: any question about the domain.

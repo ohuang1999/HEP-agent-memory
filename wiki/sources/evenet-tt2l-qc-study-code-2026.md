@@ -3,7 +3,7 @@ title: "EveNet-HEP/TT2L-QC-Study — released analysis code for the tt̄ quantum
 type: source
 tags: [ml, hep, top-quark, entanglement, unfolding, code, reproducibility, methods, evenet]
 created: 2026-09-02
-updated: 2026-09-02
+updated: 2026-09-15
 author: EveNet-HEP (GitHub org; authors of [[evenet-foundation-model-2026]])
 published: 2026-08-16 (HEAD commit ba0f905)
 url: https://github.com/EveNet-HEP/TT2L-QC-Study
@@ -85,7 +85,7 @@ Fuller than the paper's D alone:
 - **CHSH** as |C_ii ± C_jj| − √2 for all three axis pairs (kk,nn), (kk,rr), (nn,rr) — the fixed-axis linear form of [[chsh-bell-inequality]], evaluated for every pair rather than only the optimal one. Positive value = violation.
 - **Uncertainties** by one-at-a-time perturbation: each of the 15 parameters is moved to its ±1σ value, the eigenvalues recomputed, and the shifts summed in quadrature. A numerical-derivative propagation, not a fit — and it treats the 15 parameters as uncorrelated, which unfolding-induced bin-to-bin correlations say they are not *(inference; the paper does not discuss this either)*.
 
-## Three observations from reading the code
+## Five observations from reading the code
 
 These are not claims the source makes; they are properties of the released implementation, verified by reading it. Recorded because a wiki whose methods half is about automating analysis should record what actually shipped.
 
@@ -93,13 +93,30 @@ These are not claims the source makes; they are properties of the released imple
 2. **A/B are attached to opposite Kronecker slots in the B and C terms.** `B['Bk']` multiplies `σ_x ⊗ 1` (first subsystem) while `B['Ak']` multiplies `1 ⊗ σ_x` (second), whereas `C['kr'] = ⟨A_k B_r⟩` multiplies `σ_x ⊗ σ_y` — putting A first. So the single-particle polarisation vectors are assigned to the opposite particle from the correlation terms. Consistent with the paper's statement that the polarisation terms are negligible for tt̄ and dropped from the physics — which is presumably why it does not show up.
 3. **The response matrix has no acceptance correction.** `unfold.py:61-63` guards with `if truth_val != np.nan`, which is always true (NaN compares unequal to everything, including itself). The `response.Miss(truth_val, weight)` branch is therefore unreachable, and events reconstructed as NaN by `mask_invalid` are filled as ordinary entries rather than registered as misses. The same pattern at lines 81 and 83 makes the histogram guards no-ops. An SVD unfold without `Miss` entries corrects for migration but not for inefficiency *(inference on the consequence; the dead branch itself is plain)*.
 
+   **The inferred consequence is wrong — measured, three times.** Reproducing the defect and the correction side by side gives *bit-identical* results in every field: [[ep-0001-hsu-bench3-helicity-repro]] (measurement of ROOT's actual behaviour), [[ep-0002-tt2l-qc-entangle]] (four-variant matrix), [[ep-0003-hsu-1p5pct-repro]] (`defect` vs `accfix` keys of `analysis/stageC/results.json`). `Fill(NaN, truth, w)` sends the entry to the x-overflow of `Hresponse` while still filling `Htruth` — which is what `Miss()` would have done. The dead branch is real; the missing acceptance correction is not.
+
+4. **The released `configs_TT2L/options.yaml` silently freezes `InvisibleInputProjector` at random initialisation.** The file lists no `InvisibleInputProjector` block under `Training.Components`, where the framework's own `share/options/options.yaml:27-33` does. `scripts/engine.py:1287-1307` builds optimizer groups by iterating *config entries*, not model modules, and `engine.py:1189-1210` builds optimizers only from those groups — so the module is constructed, sits on the neutrino-generation input path (`evenet/network/evenet_model.py:322-325`), and is never updated. It is also absent from the released 20M checkpoint, so it is random *and* frozen. Verified from the run's own rank log, which prints `generation: modules: ['TruthGeneration']` under this config versus `['InvisibleInputProjector', 'TruthGeneration']` under the shared one (per [[ep-0003-hsu-1p5pct-repro]]). Nothing warns. Anyone running the released recipe verbatim inherits this.
+
+5. **The concurrence is missing its square roots.** `core.py:57-66` builds
+   R = √ρ · ρ̃ · √ρ correctly and then returns `max(0, λ₁ − λ₂ − λ₃ − λ₄)` on R's eigenvalues.
+   Wootters' concurrence is `max(0, √λ₁ − √λ₂ − √λ₃ − √λ₄)`. What the code reports is therefore
+   not the concurrence, and unlike defects 1 and 2 this one changes the number materially:
+   [[ep-0004-tt2l-spincorr-repro]] evaluated both forms on the same unfolded eigenvalues and
+   found the two off-diagonal defects contribute nothing (the eigenvalues agree to six
+   significant figures, as expected when the off-diagonal C terms are consistent with zero)
+   while the square roots move the result by tens of percent. Found by reading the code against
+   [[spin-correlation-matrix]], which had restated the code's formula rather than Wootters'.
+   Not previously catalogued here.
+
 ## Automation surface
 
 - **Already automated (per the source):** the entire downstream analysis is one command over one prediction file. Frame boosts, basis construction, histogramming, response building, SVD unfolding, density-matrix reconstruction, concurrence, CHSH and CSV output are a single non-interactive script with no human step in the middle. Fine-tuning and prediction are `sed`-templated YAML over a shared driver — the README literally ships the `sed` invocations.
 - **The knob space is now enumerable and public.** [[ml-in-hep-analysis]] listed "fine-tuning-recipe search" as candidate agentic surface #3 on the strength of the paper's hand-run ablation ladder. This repository is that ladder's control surface: `learning_rate` / `learning_rate_body`, `pretrain_model_load_path`, `dataset_limit`, which `Components` to `include`, `freeze.type` ∈ {partial, full, none, random} with `random_freeze_fraction`, plus the analysis-side knobs (`bin_nums = 21`, the m_tt edges, SVD *k*). Every one is a YAML scalar or a module-level constant. The ground truth (parton level) ships in the same file the prediction does.
 - **Described as laborious or bottlenecked:** the README's compute section — "multiple trainings with different configurations and systematic checks" — is the manual grid search, stated as a cost.
 - **Machine-accessible artefacts:** code (GitHub, MIT-unspecified), datasets (HuggingFace, split train/val/test), environment (Docker image, pinned tag `1.5`). This is the most re-executable source in the wiki.
-- **The one broken rung:** unfolding requires RooUnfold cloned from `ssh://git@gitlab.cern.ch:7999/yulei/RooUnfold.git` — **CERN GitLab over SSH**, which needs a CERN account — plus a from-source ROOT build, and `unfold.py:10` hard-codes a macOS `libRooUnfold.dylib` path relative to the working directory. So the ML half reproduces in a container and the statistics half does not. For an agent attempting end-to-end reproduction this is the exact failure point *(inference)*.
+- **The one broken rung — a documentation problem, not an access problem.** The README instructs the user to clone RooUnfold from `ssh://git@gitlab.cern.ch:7999/yulei/RooUnfold.git` — CERN GitLab over SSH, which needs a CERN account — recommends a from-source ROOT build, and `unfold.py:10` hard-codes a macOS `libRooUnfold.dylib` path relative to the working directory. All three are real as written.
+
+  **But the rung is passable without any of them**, measured in [[ep-0004-tt2l-spincorr-repro]]: the **official** `https://gitlab.cern.ch/RooUnfold/RooUnfold.git` (public HTTPS, no account) at master `f9fd812` provides every symbol `unfold.py` calls — `RooUnfoldSvd`, `RooUnfoldResponse`, `Hunfold(2)` — and the public `rootproject/root:latest` image supplies ROOT with no source build. Two non-obvious requirements make the difference between "loads" and "works": `LD_LIBRARY_PATH` must gain the install tree's `lib/` (the `.so` carries no RUNPATH), and **`ROOT_INCLUDE_PATH` must gain its `include/`** — without the second, `gSystem.Load` succeeds and instantiating `RooUnfoldResponse` then fails with a cling dictionary error. Replace the `.dylib` line with `gSystem.Load("libRooUnfold")` and it resolves by soname. What cannot be excluded is a silent private patch in the personal fork the README names. Recorded here because "needs a CERN account" was the wiki's stated reproduction wall and it is not one *(the earlier inference is superseded)*.
 - **What is *not* automated *(inference)*:** every number in the "measurement" section above — the cuts, the m_tt binning, the choice of SVD over iterative Bayesian, *k* = 5, 20 bins, which m_tt slice to quote — was chosen by a person and is a hard-coded constant with no comment justifying it. The script has no validation grid: [[severi-quantum-tops-entanglement-2022]] sweeps *k* = 3→5 and bins 6→12 and reports stability; this pipeline picks one point and runs. That is the regularisation-stability check [[unfolding]] calls the field's standard, absent.
 
 ## Contradictions / tensions
@@ -129,6 +146,13 @@ These are not claims the source makes; they are properties of the released imple
 
 ## Entities
 [[evenet]] · [[nersc-perlmutter]] · [[top-quark]] · [[atlas-experiment]] · [[lhc]] · [[root-roofit]] · [[hepdata]] · [[spanet]]
+
+## Figures
+
+**None — this source is a code repository, not a paper.** `raw:` points at a directory
+(`raw/2026-08-evenet-tt2l-qc-study/`), so there is nothing to render and no `assets:` prefix.
+`tools/wiki-lint`'s figure checks skip it for that reason. The figures for the *paper* this
+code implements are on [[evenet-foundation-model-2026]].
 
 ## Concepts
 [[spin-correlation-matrix]] · [[helicity-basis]] · [[quantum-entanglement-in-collider-events]] · [[chsh-bell-inequality]] · [[unfolding]] · [[foundation-models-in-hep]] · [[hybrid-pretraining-with-simulation-labels]] · [[particle-cloud-event-representation]] · [[ml-in-hep-analysis]]

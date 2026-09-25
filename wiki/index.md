@@ -8,7 +8,7 @@ updated: 2026-09-09
 
 Catalog of every page in the wiki. Updated on every ingest. Read this first when answering a query.
 
-**Domain:** agentic AI for high-energy physics · **Counts:** sources 6 · entities 15 · concepts 24 · questions 1 · episodes 2 · recipes 2 · playbook entries 10
+**Domain:** agentic AI for high-energy physics · **Counts:** sources 6 · entities 15 · concepts 24 · questions 1 · episodes 4 · recipes 4 · playbook entries 17
 
 ## Meta
 - [[overview]] — the map of the domain; start here
@@ -25,6 +25,8 @@ these what `raw/` is to `sources/`: immutable, cited, never edited.
 |---|---|---|---|---|---|
 | [[ep-0001-hsu-bench3-helicity-repro]] | tt2l-quantum-correlation | 2026-09-04 | success | 68.7 GPU-h | D = 1.45813 ± 0.01523, ΔD = 3.32% |
 | [[ep-0002-tt2l-qc-entangle]] | tt2l-quantum-correlation | 2026-09-06 | success | 84.6 GPU-h | same D to 10 s.f. under 4 bug treatments; ΔD = 3.291% |
+| [[ep-0003-hsu-1p5pct-repro]] | tt2l-quantum-correlation | 2026-09-09 | success | 69.2 GPU-h | same D again on 1/67th of the data; ΔD = 3.547%, pairing 80.96% |
+| [[ep-0004-tt2l-spincorr-repro]] | tt2l-quantum-correlation | 2026-09-09 | success | 73.9 GPU-h | unfolded D matches the response matrix's own truth leg to 1.4×10⁻⁷ — the pinning measured in-run; ΔD = 3.294%, pairing 82.15% |
 
 ## Recipes
 
@@ -35,6 +37,8 @@ in `warm-start` mode. Never deleted — superseded entries are kept as stepping 
 |---|---|---|---|---|
 | [[r-0001]] | tt2l-quantum-correlation | — (root) | verified | ΔD = 3.32%, 68.7 GPU-h |
 | [[r-0002]] | tt2l-quantum-correlation | r-0001 | verified | ΔD = 3.291%, pairing 82.30%, 84.6 GPU-h |
+| [[r-0003]] | tt2l-quantum-correlation | r-0002 | verified | ΔD = 3.547% at 1.5% data, pairing 80.96%, 69.2 GPU-h |
+| [[r-0004]] | tt2l-quantum-correlation | r-0002 | verified | ΔD = 3.294% at a 60-epoch budget, pairing 82.15%, 73.9 GPU-h |
 
 
 ## Sources
@@ -43,7 +47,7 @@ in `warm-start` mode. Never deleted — superseded entries are kept as stepping 
 |---|---|---|---|
 | [[atlas-higgs-run2-combination-2022]] | ATLAS, *A detailed map of Higgs boson interactions*, Nature | 2022-07 | 15 pages |
 | [[severi-quantum-tops-entanglement-2022]] | Severi, Degli Esposti Boschi, Maltoni, Sioli, *Quantum tops at the LHC: from entanglement to Bell inequalities*, EPJC (arXiv:2110.10112) | 2022-04 | 15 pages |
-| [[evenet-foundation-model-2026]] | Hsu et al., *EveNet: A Foundation Model for Particle Collision Data Analysis* (arXiv:2601.17126) — **first methods-side source** | 2026-01 | 18 pages |
+| [[evenet-foundation-model-2026]] | Hsu et al., *EveNet: A Foundation Model for Particle Collision Data Analysis* (arXiv:2601.17126) — **first methods-side source**; all 8 figures rendered and read 2026-09-15 | 2026-01 | 18 pages |
 | [[atlas-exotic-higgs-4b-6b-2025]] | ATLAS, *Search for decays of the Higgs boson into scalar particles decaying into four or six b-quarks*, PRD 112 072005 (arXiv:2507.01165) — **first null-result search**; same final state as EveNet's Benchmark 2 | 2025-07 | 24 pages |
 | [[afik-munoz-de-nova-tops-entanglement-2021]] | Afik & Muñoz de Nova, *Entanglement and quantum tomography with top quarks at the LHC*, EPJ Plus 136:907 (arXiv:2003.02280) — **the origin paper of the collider-quantum-information line**; defines D = tr[C]/3 < −1/3 | 2021-09 | 12 pages |
 | [[evenet-tt2l-qc-study-code-2026]] | `EveNet-HEP/TT2L-QC-Study` — released analysis code for EveNet's t̄t quantum-correlation benchmark. **First code source**; makes the selection, unfolding config and fine-tuning recipe literal | 2026-08 | 13 pages |

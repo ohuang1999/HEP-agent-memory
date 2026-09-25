@@ -4,7 +4,7 @@ type: entity
 kind: model
 tags: [ml, foundation-models, hep, transformer, diffusion, open-weights]
 created: 2026-08-24
-updated: 2026-09-02
+updated: 2026-09-15
 sources: [evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026]
 confidence: high
 ---
@@ -23,6 +23,7 @@ EveNet is the first model in this wiki to treat a *whole collision event* — no
 - Five heads: classification, assignment (uses [[spanet]]'s Symmetry Tensor Attention), segmentation (DETR-style, Hungarian matching), self-supervised generation, supervised generation (neutrinos).
 - Three published variants form its own ablation ladder: **Scratch / SSL (Stage I) / Full (Stage I+II)**.
 - Headline results: +50% SIC over Scratch on a 121-point mass grid; SIC 4.1 vs 1.4 for [[spanet]] on H→aa→4b; ΔD = 1.59% on tt̄ entanglement (70% better than its 5.3% benchmark); **7.6σ vs 6.4σ published** on Υ rediscovery in [[cms-open-data]].
+- Read off the source's figures 2026-09-15 (see [[evenet-foundation-model-2026]] `## Figures`): the grid scan's **absolute** max SIC runs ~2–80 across the plane, so the +50% ratio sits on a baseline varying by a factor ~40 *(read)*; **SSL is a fifth model type in that scan** and was absent from this wiki's account of Benchmark 1 until now; and the Υ scratch baseline is **1.45⁺⁰·²⁴₋₀.₂₂σ**, i.e. the pretrained model's 7.6σ is a 5× gap, not a modest one.
 - ~5× more stable than Scratch under 1% jet-energy-scale and soft-MET variations, evaluated **without retraining**.
 - **Open:** weights + datasets at `huggingface.co/datasets/Avencast/EveNet`, code at `github.com/EveNet-HEP`. Pretraining configs are "upon request". Per-task repos follow: `TT2L-QC-Study` for the tt̄ benchmark, with its own HuggingFace dataset and a pinned Docker image (per [[evenet-tt2l-qc-study-code-2026]]).
 

@@ -3,11 +3,12 @@ title: "Afik & Muñoz de Nova: Entanglement and quantum tomography with top quar
 type: source
 tags: [hep, top-quark, entanglement, quantum-information, quantum-tomography, phenomenology, theory]
 created: 2026-09-08
-updated: 2026-09-08
+updated: 2026-09-15
 author: Yoav Afik (CERN), Juan Ramón Muñoz de Nova (Universidad Complutense de Madrid)
 published: 2021-09-03, EPJ Plus 136:907 (arXiv v1 2020-03-04, v2 2021-01-27, v3 2021-09-06)
 url: https://link.springer.com/article/10.1140/epjp/s13360-021-01902-1
 raw: raw/2021-09-afik-munoz-de-nova-tops-entanglement-quantum-tomography.md
+assets: afik-2021
 confidence: high
 ---
 
@@ -42,6 +43,28 @@ Two authors, analytic LO QCD, no analysis chain: this is a theory proposal, not 
 | gg sign crossover | C_⊥^gg changes sign only at β_δ ≈ 0.970 |
 | PDF set | NNPDF30LO, cross-checked against CT10 and MSTW 2008 |
 | Top lifetime hierarchy | decay ~10⁻²⁵ s ≪ hadronisation ~10⁻²³ s ≪ spin decorrelation ~10⁻²¹ s |
+
+## Figures
+
+All 5 figures cropped from arXiv:2003.02280v3 with
+`tools/wiki-ingest-pdf --assets-only --prefix afik-2021`, one file per figure at
+`raw/assets/afik-2021-figN.png`, and **all 5 read**. Plot-read values are marked `— read`.
+
+| Fig | File | Shows | Recovered |
+|---|---|---|---|
+| 1 | `afik-2021-fig1.png` | Representative LO diagrams for tt̄ production: gg t-channel, gg s-channel, qq̄ annihilation | Schematic — the three production channels whose spin states Figs 3–4 then separate |
+| 2 | `afik-2021-fig2.png` | The two orthonormal bases in the CM frame — left: helicity {k̂, r̂, n̂}; right: beam {x̂, ŷ, ẑ} | Schematic, both drawn against the beam axis p̂ and scattering angle Θ. The basis pair [[helicity-basis]] contrasts |
+| 3 | `afik-2021-fig3.png` | Concurrence vs M_tt̄ (350–1000 GeV) and 2Θ/π (0–1), four panels, with separability/entanglement boundaries as black contours | **The two entangled regions, and why only one is usable.** (a) gg→tt̄: concurrence ≈1.0 in a narrow threshold band at M_tt̄ ≈ 350–400 across all angles, plus a weaker high-mass/large-Θ corner (~0.4–0.5), separated by a wide separable zone. (b) qq̄→tt̄: **no threshold entanglement at all** — only a gradual rise to ~0.7–0.8 at high M and large Θ. (c) LHC pp at 13 TeV, the mixture: threshold band ~0.6–0.7, corner ~0.4. (d) dσ/dM_tt̄dΘ peaks (~0.8 pb/GeV·rad) at low M_tt̄ and large Θ — i.e. **the cross-section maximum sits inside the threshold entangled region**, which is what makes threshold the statistically accessible regime — read |
+| 4 | `afik-2021-fig4.png` | Spin correlations and concurrence vs M_tt̄, four panels | (a) C_⊥ (blue) −0.85 → −0.04 and C_z (green) −0.60 → +0.24 over 350→1000 GeV, with insets for the qq̄ and gg states. (b) concurrence vanishing at M_tt̄ ≈ 422 (blue) and ≈ 447 GeV (red dashed), marked by vertical lines. (c) C_i curves against the D = −1/3 line, crossing at M_tt̄ ≈ 555 GeV. (d) concurrence falling from 0.67 at threshold to **exactly zero above ≈ 555 GeV**, with an inset showing σ rising 0 → ~430 pb and ~300 pb of it below that boundary — read |
+| 5 | `afik-2021-fig5.png` | Left: significance n_Δ vs assumed \|ΔD/D\| and M_tt̄. Right: D vs the window [2m_t, M_tt̄], LO analytic vs MadGraph+MadSpin, with the D = −1/3 line | **The origin of the D = −1/3 threshold this wiki cites.** Right panel: D rises from ≈ −0.77 (LO) / −0.73 (MG+MS) at 350 GeV to ≈ −0.26 / −0.25 at 1 TeV, crossing −1/3 at **M_tt̄ ≈ 555 GeV (LO)**, slightly lower for MG+MS — so entanglement requires the mass window to stay below ~550 GeV. Left panel: reaching 5σ needs a relative uncertainty on D better than ≈13% at 350 GeV, tightening as the window widens, with no significance available beyond ≈555 GeV — read |
+
+## Not extracted
+
+- Nothing. All 5 figures read.
+
+## Not extracted
+
+- All 5 figures cropped but unread; captions not yet transcribed into this table. **(gap)**
 
 ## Concepts
 [[quantum-entanglement-in-collider-events]] · [[quantum-tomography]] · [[spin-correlation-matrix]] · [[helicity-basis]] · [[chsh-bell-inequality]] · [[unfolding]]

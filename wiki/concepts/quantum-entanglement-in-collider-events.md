@@ -3,7 +3,7 @@ title: Quantum entanglement in collider events
 type: concept
 tags: [hep, quantum-information, entanglement, top-quark]
 created: 2026-08-23
-updated: 2026-09-08
+updated: 2026-09-15
 sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, evenet-tt2l-qc-study-code-2026]
 confidence: high
 ---
@@ -86,6 +86,21 @@ Equivalently tr[C] < −1, which the source derives from Peres-Horodecki **with 
 **The negative datum that makes the point.** CMS had already measured **D = −0.237 ± 0.011** over the full phase space — a 4.6% measurement, precise enough for 5σ, showing no entanglement because it applied no mass cut (per [[afik-munoz-de-nova-tops-entanglement-2021]], citing [[cms-experiment]]). The information was in hand and the selection was the missing step. Both later sources in this wiki select at threshold; the 2026 pipeline's m_tt < 400 GeV sits just inside the 446 GeV boundary this source derives.
 
 **Notation warning.** The "D" here (tr[C]/3, entangled below −1/3) is *not* the "D" of the 2026 benchmark (|C_kk + C_rr| − C_nn, entangled above 1). The second is this source's Δ + 1. In the threshold sign regime the two are the same statement, related by D_2021 = −D_2026/3 *(inference — arithmetic from the two definitions; no source states it)*. Precision figures quoted as "ΔD" are not interchangeable between them.
+
+## A prose/figure tension worth knowing about
+
+[[evenet-foundation-model-2026]]'s body text reports lepton–quark pairing accuracy at its
+largest training size (150% of a typical dileptonic tt̄ dataset) as "82% for EveNet–Full vs.
+80% scratch and 79% SSL" — a "several-point advantage". **Its own Fig. 4(b) inset, which zooms
+exactly that point on an 81–83% axis, shows all three within roughly half a percentage point**
+(Full ≈ 82.3, SSL ≈ 82.0, Scratch ≈ 81.9). Either the prose numbers describe the 15% point
+instead, or they disagree with the figure.
+
+This is load-bearing: the claim at stake is whether pretraining still helps *once data is
+abundant*, which is the regime a real precision measurement lives in. In the starved regime
+(1.5%) the figure and text agree completely and the gap is large — 48% vs 24%. Read off a
+zoomed bar chart, so approximate; worth confirming against `EveNet-HEP/EveNet_Result_Plot`
+before it propagates. *(read, 2026-09-15)*
 
 ## Related
 [[chsh-bell-inequality]] · [[spin-correlation-matrix]] · [[top-quark]] · [[unfolding]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[evenet]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]]

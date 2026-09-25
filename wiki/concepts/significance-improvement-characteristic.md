@@ -3,7 +3,7 @@ title: Significance Improvement Characteristic (SIC)
 type: concept
 tags: [statistics, metrics, ml, hep, evaluation]
 created: 2026-08-24
-updated: 2026-08-24
+updated: 2026-09-15
 sources: [evenet-foundation-model-2026]
 confidence: high
 ---
@@ -31,6 +31,14 @@ AUC integrates over the whole ROC curve, including working points nobody would e
 | same, 5% of data | EveNet–Full | 1.7 |
 | same, 5% of data | SPANet / Scratch | 1.3 / 1.2 |
 | X → YH mass grid | EveNet–Full vs Scratch / XGBoost / TabPFN | +50% / +20% / +10% |
+| X → YH mass grid, absolute | max SIC across the (m_X, m_Y) plane | **~2 to ~80** — read off Fig. 2(a)(i) of [[evenet-foundation-model-2026]], 2026-09-15 |
+| X → YH grid, (m_X, m_Y) = (240, 60) GeV | EveNet–Full | **~5.0** — Fig. 2(a)(i), pixel-digitised, 2026-09-15 (TabPFN ~4.3, XGBoost ~3.4, SSL ~2.9, Scratch ~2.4) |
+
+**A SIC ratio without its absolute scale is nearly uninterpretable.** On that grid the max SIC
+is ~2–6 at m_X 240–400 GeV and ~50–80 at 900–1000, falling with m_Y inside each m_X block. A
+"+50% over Scratch" at SIC 3 and at SIC 60 are different physics claims — the first is the
+difference between no sensitivity and none, the second between a discovery and a better one.
+When recording a SIC comparison, record the baseline too. *(inference)*
 
 SIC is also the axis on which that paper's **systematics-stability** study is run: ΔSIC = (SIC − μ)/σ under 1% jet-energy-scale variation, where EveNet–Full spans 0.34 at 95% vs 1.42 for scratch.
 

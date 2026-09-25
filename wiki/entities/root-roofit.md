@@ -4,7 +4,7 @@ type: entity
 kind: software
 tags: [hep, statistics, software, automation]
 created: 2026-08-19
-updated: 2026-09-02
+updated: 2026-09-09
 sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026]
 confidence: medium
 ---
@@ -30,6 +30,8 @@ This is the concrete tool surface an agentic system for HEP would have to drive:
 ## RooUnfold as a reproduction wall
 
 [[evenet-tt2l-qc-study-code-2026]] sharpens the note above that RooUnfold is "publicly reachable and cheap to iterate on". It is cheap to iterate on **once installed**, and installing it is the hard part: that repository instructs the user to clone RooUnfold from `ssh://git@gitlab.cern.ch:7999/yulei/RooUnfold.git` — CERN GitLab over SSH, requiring a CERN account — and recommends building ROOT from source, because otherwise "the unfolding script may fail". The analysis code then hard-codes a macOS `libRooUnfold.dylib` path relative to the working directory.
+
+**Amended 2026-09-09, on measurement.** The barrier is documentation, not access. [[ep-0004-tt2l-spincorr-repro]] built and ran the unfolding from the **official public** `https://gitlab.cern.ch/RooUnfold/RooUnfold.git` (HTTPS, no CERN account) inside the public `rootproject/root:latest` image, no source build: upstream `RooUnfoldSvd` + `RooUnfoldResponse` + `Hunfold(2)` cover everything the released `unfold.py` calls. The two things that are genuinely non-obvious: `libRooUnfold.so` carries no RUNPATH, so ROOT's `lib/` and the install tree's `lib/` must both be on `LD_LIBRARY_PATH`; and **`ROOT_INCLUDE_PATH` must include the install tree's `include/`**, or the library loads and then `RooUnfoldResponse` cannot be instantiated at all — cling has the class initialiser but no dictionary source. The `.dylib` line becomes `gSystem.Load("libRooUnfold")`. So RooUnfold *is* publicly reachable; what is not documented is the two environment variables and one soname.
 
 The result is a pipeline whose machine-learning half ships as a pinned public Docker image and whose *statistics* half does not install for an outsider. For the automation question this inverts the usual expectation: the ROOT stack, not the model, is the non-reproducible dependency. *(inference)*
 

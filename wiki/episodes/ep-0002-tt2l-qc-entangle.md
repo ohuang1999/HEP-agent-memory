@@ -5,7 +5,7 @@ task: tt2l-quantum-correlation
 run: tt2l_qc_entangle / tt2l_qc_entangle_full_r1
 date: 2026-09-06
 mode: independent
-artifacts: /global/cfs/cdirs/m2616/ohuang/HEP-agent-memory/archive/run/tt2l_qc_entangle/
+artifacts: archive/run/tt2l_qc_entangle/
 commits:
   pipeline: unavailable
   wiki: unrecorded
@@ -26,7 +26,7 @@ scores:
 verified_by: cross-run
 tags: [episode, evenet, unfolding, entanglement]
 created: 2026-09-08
-updated: 2026-09-08
+updated: 2026-09-15
 confidence: high
 ---
 
@@ -72,6 +72,14 @@ per-resonance 84.41% / 84.51%. Selection funnel on 8,195,408 test events: 984,23
    `return_intermediate`, `dim_decay_rate`. The run is therefore a *20M-backbone* reproduction,
    not architecture-matched — a real departure from "strictly their pipeline" that must be
    stated in any comparison to the published ΔD. → [[P-004]]
+
+   > **Superseded 2026-09-09 by [[ep-0003-hsu-1p5pct-repro]]: the load claim is wrong.** The
+   > reference file loads that checkpoint cleanly (521 keys, no body shape mismatch) because its
+   > `Body:` block is byte-identical to `network-20M.yaml`; all four differing fields live in
+   > `Assignment`, `Segmentation` and `Classification`. What survives is the *architecture*
+   > difference — the two runs really do have different Assignment heads
+   > (`encode_event_token` false here, true there) — not the inability to load. [[P-004]] has
+   > been edited accordingly.
 
 2. **The pretrained checkpoint contains no Assignment head at all.** State dict covers
    GlobalEmbedding / PET / ObjectEncoder / Classification / ReconGeneration / TruthGeneration

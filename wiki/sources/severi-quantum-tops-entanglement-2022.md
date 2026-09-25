@@ -3,11 +3,12 @@ title: "Severi et al.: Quantum tops at the LHC — from entanglement to Bell ine
 type: source
 tags: [hep, top-quark, entanglement, bell-inequalities, quantum-information, phenomenology, unfolding, simulation]
 created: 2026-08-23
-updated: 2026-08-23
+updated: 2026-09-15
 author: Claudio Severi, Cristian Degli Esposti Boschi, Fabio Maltoni, Maximiliano Sioli
 published: 2022-04 (arXiv v1 2021-10-19, v2 2022-03-25)
 url: https://arxiv.org/abs/2110.10112
 raw: raw/2021-10-severi-quantum-tops-entanglement-bell.md
+assets: severi-2022
 confidence: high
 ---
 
@@ -56,6 +57,40 @@ The t̄t spin state is written as ρ = ¼(1⊗1 + Σᵢⱼ Cᵢⱼ σᵢ⊗σⱼ
 | Parton-level CHSH values | 2.10 / 2.18 / 2.25 (weak/intermediate/strong) |
 | Space-like separation | most pairs decay inside each other's light cone at threshold; **>90% space-like separated for m_t̄t > 800 GeV** |
 | Simulated luminosities used | 35.9 fb⁻¹ (CMS cross-check), 139 fb⁻¹ (×5 experiments), 250 fb⁻¹ (NLO check), 350 fb⁻¹ (×14 experiments), 3 ab⁻¹ |
+
+## Figures
+
+All 9 figures cropped from arXiv:2110.10112v2 with
+`tools/wiki-ingest-pdf --assets-only --prefix severi-2022`, one file per figure at
+`raw/assets/severi-2022-figN.png`, and **all 9 read**. Plot-read values are marked `— read`.
+
+| Fig | File | Shows | Recovered |
+|---|---|---|---|
+| 1 | `severi-2022-fig1.png` | The {C₁₁, C₂₂, C₃₃} tetrahedron: entangled region vs CHSH-violating region, split triplet/singlet | Axes each −1 to +1. The **entanglement region is a large inscribed body; the two CHSH regions are small caps near opposite vertices of the tetrahedron** — the paper's central asymmetry drawn in one picture, and the reason entanglement is a >5σ measurement while Bell stays ~2σ. Tetrahedron vertices are the pure singlet/triplet Bell states; proximity to a vertex = more spin correlation — read |
+| 2 | `severi-2022-fig2.png` | Top spin vs emitted-lepton direction, angle φ, in the top rest frame | Schematic. The geometry behind spin-analysing power α = ±1 — the lepton direction *is* the spin proxy |
+| 3 | `severi-2022-fig3.png` | pp → tt̄ in the CM frame with the helicity basis {k̂, r̂, n̂} and scattering angle θ; n̂ into the page | Schematic, with the defining equations above it: k̂ = top direction, r̂ = (p̂ − k̂cosθ)/sinθ, n̂ = k̂ × r̂. Frames reached by a ẑ boost to the tt̄ CM then a k̂ boost to each top's rest frame. Grounds [[helicity-basis]] |
+| 4 | `severi-2022-fig4.png` | Eq. (18) `√2\|C_rr − C_nn\| > 2` vs Eq. (22) `C_rr² + C_nn² > 1` in the C_rr–C_nn plane | The two conditions coincide over the signal region 0.70 ≲ C_rr ≲ 0.90, −0.80 ≲ C_nn ≲ −0.60 — the linear Bell condition is as sensitive as the frame-independent bound — read |
+| 5 | `severi-2022-fig5.png` | Selections in m_tt̄–θ space for detecting entanglement | **Two disjoint acceptance regions**, matching the paper's two entanglement regimes: a threshold region at low m_tt̄ (a band below ~400 GeV across all θ, widening to ~900 GeV at small θ) and a high-p_T region at m_tt̄ ≳ 700 GeV with θ ≳ 0.7 rad. Weak ⊃ Intermediate ⊃ Strong, differing only by narrow fringes — read |
+| 6 | `severi-2022-fig6.png` | Selections in m_tt̄–θ plane for observing a CHSH violation | **Only the high-p_T corner survives**: θ ≳ 0.95 rad and m_tt̄ ≳ 800 GeV, a small fraction of Fig. 5's area, with the threshold region gone entirely. This is the statistics problem made visual — "sufficiently strong correlations are found only for top quarks at very high p_T, thereby drastically reducing the available statistics" — read |
+| 7 | `severi-2022-fig7.png` | C_rr–C_nn plane: CHSH-violating region + 1σ ellipses for Weak / Intermediate / Strong cuts after HL-LHC | Central value ≈ (C_rr 0.85, C_nn −0.70); stronger cuts push deeper into the non-classical region but widen the ellipse — the sensitivity trade-off, drawn. Caption: C-matrix entries differ in unfolded statistical uncertainty **by up to a relative factor ~2** — read |
+| 8 | `severi-2022-fig8.png` | Distribution of λ + λ′, Classical vs Reconstructed, weak selection | Classical peaks ≈ 1.10, Reconstructed ≈ 1.20, both spanning ≈ 0.8–1.6 with heavy overlap — the hypothesis test for λ+λ′ > 1 is separating two broad, overlapping distributions — read |
+| 9 | `severi-2022-fig9.png` | Fraction of t and t̄ decays that are space-like separated vs m_tt̄ | ≈15% at 350 GeV, ≈80% by 700 GeV, ≈98% at 2 TeV — read |
+
+The Fig. 4 page text restates the unfolding validation (iterations 3→6, bins 6→12, degradation
+above ~10 iterations, SVD cross-check in RooUnfold) — **already on [[unfolding]]** from the
+original text ingest, so nothing new there.
+
+## Not extracted
+
+- Nothing. All 9 figures read; no panel's content is locked in the image.
+- `raw/2021-10-severi-quantum-tops-entanglement-bell.md` carries control characters; plain
+  `grep` returns zero matches on it. Use `tools/wiki-search` (passes `-a`) or `grep -a`.
+
+## Not extracted
+
+- Figs 1–3, 5–6 cropped but unread. **(gap)**
+- `raw/2021-10-severi-quantum-tops-entanglement-bell.md` carries control characters; plain
+  `grep` returns zero matches on it. Use `tools/wiki-search` (passes `-a`) or `grep -a`.
 
 ## The analysis chain
 

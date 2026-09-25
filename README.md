@@ -3,9 +3,17 @@
 A personal knowledge base built on the [LLM Wiki](./llm-wiki.md) pattern: you curate sources
 and ask questions; the agent reads, files, cross-references, and keeps everything consistent.
 
-> **Clone this as `.claude/`.** The schema in `CLAUDE.md` is only picked up when this repo sits
-> at `<your-project>/.claude/`, so clone with an explicit target:
-> `git clone <url> your-project/.claude`
+> **Clone it as a normal repository and open the agent at its root.** `CLAUDE.md` sits at the
+> root and is picked up from there — nothing here needs to live in a `.claude/` directory:
+> `git clone <url> agentic-wiki && cd agentic-wiki`
+>
+> This repo was re-rooted on 2026-09-15. It previously *was* a `.claude/` directory, which put
+> the corpus inside the agent's own config namespace and left `archive/` — a declared layer —
+> stranded one level above the repo root, so `CLAUDE.md` referred to it by a relative path that
+> did not resolve. Only `CLAUDE.md` was ever a Claude Code convention; `wiki/`, `raw/` and
+> `tools/` are plain data and shell scripts, and the pattern this repo implements is
+> deliberately agent-agnostic (see [llm-wiki.md](./llm-wiki.md), which names `AGENTS.md` for
+> Codex as an equivalent entry point).
 
 ## Layout
 

@@ -3,11 +3,12 @@ title: "Hsu et al.: EveNet — A Foundation Model for Particle Collision Data An
 type: source
 tags: [ml, foundation-models, hep, pretraining, self-supervised, diffusion, anomaly-detection, entanglement, cms-open-data, methods]
 created: 2026-08-24
-updated: 2026-09-02
+updated: 2026-09-15
 author: Ting-Hsiang Hsu, Bai-Hong Zhou, Qibin Liu, Yue Xu, Shu Li, George Wei-Shu Hou, Benjamin Nachman, Shih-Chieh Hsu, Vinicius Mikuni, Yuan-Tang Chou, Yulei Zhang
 published: 2026-01-23 (arXiv v1; dated 2026-01-27)
 url: https://arxiv.org/abs/2601.17126
 raw: raw/2026-01-hsu-evenet-foundation-model.md
+assets: evenet-2026
 confidence: high
 ---
 
@@ -141,6 +142,117 @@ So pretraining buys robustness, not just accuracy. But the authors are careful: 
 - **vs [[systematic-uncertainty-dominance]].** That page scopes systematics-dominance to mature measurements. EveNet is a third regime again: systematics enter as a *robustness* property of a learned function, tested by pseudo-experiments, not as nuisance parameters in a [[profile-likelihood-ratio]]. A 5× reduction in JES-response spread is not the same as a 5× reduction in a quoted systematic uncertainty *(inference)*.
 - **vs [[atlas-exotic-higgs-4b-6b-2025]] on the exotic-Higgs benchmark.** That ATLAS search is Benchmark 2's final state (H → aa → bb̄bb̄) done on real data with a full systematic budget. Three points of contact: (i) its **assignment** network is mass-parameterised while its **classifier** is trained per mass point — a refinement of this paper's negative result on parameterised training, arrived at independently; (ii) its low-mass limit is a factor 2 worse than the statistical limit because of *tagger-calibration* and *background-modelling* uncertainty, neither of which a better discriminant improves — so the max-SIC gains reported here do not obviously translate into a better limit *(inference)*; (iii) every learned component in that analysis is calibrated in data and enters the fit as nuisance parameters, and this paper describes no analogous procedure for a backbone. Recorded on [[foundation-models-in-hep]] and [[heavy-flavour-tagging]].
 - **vs [[ml-in-hep-analysis]]'s "negative datapoint".** That page recorded Severi's total absence of ML as notable. EveNet is the counter-example arriving four years later, on the same physics, from the methods community rather than the phenomenology one.
+
+## Notable data
+
+Figure-level values. `— read` means taken off a plot and approximate; everything else is
+stated in the body text.
+
+| Figure | Value | Context |
+|---|---|---|
+| 2(a)(i) | Max SIC ≈ 2–80 across the grid — read | Absolute scale behind the "+50%" ratio; ~2–6 at m_X 240–400 GeV, ~50–80 at 900–1000 |
+| 2(a)(iii) | Full ~1K steps, Scratch ~2–4K, SSL ~2–3.5K — read | Convergence; confirms the "factor of three" prose directly |
+| 2(a)(iv) | ~0.5K–10K signal events per mass point — read | The statistical starvation that motivates the benchmark |
+| 2(a)(v) | Scratch ≈0.4–0.5, XGBoost/TabPFN ≈0.6–0.9, SSL ≈0.5–0.8 — read | Ratio to Full, per mass point |
+| 3(a) | Max SIC 4.1 (Full) / 1.6 (Scratch) / 1.4 (SPANet) | Exotic Higgs, full data |
+| 3 | 5 / 15 / 50 / 150% of a **200K-event** reference | Dataset-size axis, four points not two |
+| 4(a) | ΔD 1.85 / 1.61 / 1.59% (Full), 2.96→1.69% (SSL), 2.68→1.64% (Scratch) | vs 5.3% reference, drawn as a line on the plot |
+| 4(b) | Pairing 48% (Full) / 45% (SSL) / 24% (Scratch) at 1.5% | The starved regime, where pretraining roughly doubles scratch |
+| 4(b) inset | All three within ~0.5 pp at 150% — read | **Tension with the prose's "several-point advantage"** — see `## Figures` |
+| 5(a) | 7.6⁺⁰·⁴₋₀.₄σ (Full), 7.4⁺⁰·⁴₋₀.₅σ (SSL), **1.45⁺⁰·²⁴₋₀.₂₂σ (Scratch)** | Υ rediscovery, OS→OS; vs 6.4σ published |
+| 5(b) | Calibration magnitude ~11.5% / ~16% / ~75% — read | Full / SSL / Scratch; the "diagnostic for genuine physics understanding" |
+| 5 | 8 independently trained models × 200 resamplings | What the uncertainty bands represent |
+| 6(a) | Δ_SIC width 0.21 (68%) / 0.34 (95%) vs 0.71 / 1.42 | Full vs Scratch under 1% JES prior |
+| 7 | Full 68% ≈ ±5–7×10⁻⁴, Scratch ~4–5× wider — read | ΔD under JES and soft MET |
+| 8 | Val-loss floors: 0.87 / 0.408 / 2.31 (Full) — read | Quantum correlation / exotic Higgs Cls / Cls+Asn |
+
+## Figures
+
+All 8 figures cropped from arXiv:2601.17126v1 on 2026-09-15 with
+`tools/wiki-ingest-pdf --assets-only --prefix evenet-2026`, and **read**. One file per
+figure at `raw/assets/evenet-2026-figN.png` — the artwork itself, not a page screenshot.
+The original raw text layer is unchanged. Values below taken off a plot are marked `— read`
+and are approximate by construction; values the body text states are exact and unmarked.
+
+| Fig | File | Shows | Recovered |
+|---|---|---|---|
+| 1 | `evenet-2026-fig1.png` | Architecture schematic — PET backbone, diffusion-time conditioning, five heads | Structural only, no numbers |
+| 2 | `evenet-2026-fig2.png` | **The grid-study result.** (a) individual training, 5 panels; (b) parameterized training, 3 panels | See below — the gap is closed |
+| 3 | `evenet-2026-fig3.png` | Exotic Higgs OOD: (a) max SIC, (b) pairing efficiency, both vs train size | Four model types **incl. SSL**; head types Cls / Cls+Asn / Cls+Seg; sizes 5/15/50/150% of a 200K-event reference |
+| 4 | `evenet-2026-fig4.png` | Quantum correlations: (a) precision on D, (b) pairing accuracy vs train size | Confirms the prose numbers; 5.3% reference drawn as a line; insets zoom the 150% point |
+| 5 | `evenet-2026-fig5.png` | Υ anomaly detection, 4 train→test configs + calibration magnitude | Full 7.6⁺⁰·⁴₋₀.₄σ, SSL 7.4⁺⁰·⁴₋₀.₅σ, **Scratch 1.45⁺⁰·²⁴₋₀.₂₂σ**; cal. magnitude OS: ~11.5% / ~16% / ~75% — read |
+| 6 | `evenet-2026-fig6.png` | JES impact on exotic-Higgs SIC and jet pairing | Bands corroborate the prose widths; see below |
+| 7 | `evenet-2026-fig7.png` | JES + soft-MET impact on ΔD | Full's 68% band ≈ ±5–7×10⁻⁴; scratch ≈ 4–5× wider — read |
+| 8 | `evenet-2026-fig8.png` | Training dynamics: val loss vs effective steps, 3 tasks | See below |
+
+### Figure 2 — what the grid scan actually shows *(read)*
+
+The per-point values are not tabulated anywhere, but the scan's shape and scale are now recorded.
+
+- **Five model types in (a), not three: Full, SSL, Scratch, XGBoost, TabPFN.** The prose ratios
+  name only Scratch/XGBoost/TabPFN, so **SSL was missing from this wiki's account of Benchmark 1
+  entirely**. In panel (i) SSL tracks between Full and Scratch.
+- **Max SIC spans roughly 2 to 80 across the grid** (log axis, ~10⁰·³–10¹·⁹), rising steeply with
+  m_X: ~2–6 at m_X 240–400 GeV, ~10–20 at 500–650, up to ~50–80 at 900–1000. Within each m_X
+  block SIC falls as m_Y rises, giving the sawtooth. So the "+50%" ratio sits on top of a
+  baseline that varies by a factor ~40 across the plane — a fact no ratio conveys.
+- **Winner map (ii): Full wins nearly every bin.** A handful of olive/brown bins (XGBoost/TabPFN)
+  scattered mid-grid and two pink (SSL) bins at the far right edge.
+- **Steps panel (iii) confirms the convergence claim directly:** Full sits flat at **~1K effective
+  steps** across the whole grid; Scratch ~2–4K, SSL ~2–3.5K. The "~1k" figure this wiki carried
+  was an inference from the "factor of three" prose — it is now read off the plot.
+- **Signal statistics (iv): ~0.5K to ~10K events per point**, sawtooth, rising with m_X.
+- **First grid point, (m_X, m_Y) = (240, 60) GeV — pixel-digitised from Fig. 2(a)(i)**, 2026-09-15:
+  Full **≈ 5.0**, TabPFN ≈ 4.3, XGBoost ≈ 3.4, SSL ≈ 2.9, Scratch ≈ 2.4. Calibration: log axis,
+  10² at y=181.5 px, 10¹ at y=356.5 px; first x-tick (x=222.5 px) is the first of 121 grid ticks.
+  Still figure-provenance — `— read`, ±~5% — but digitised rather than eyeballed. The Full/Scratch
+  ratio here (~2.1) is far above the grid-average "+50%", consistent with the ratio panel's
+  Scratch ≈ 0.4–0.5.
+- **Ratio panel (v):** Scratch ~0.4–0.5 throughout; XGBoost and TabPFN ~0.6–0.9, occasionally
+  crossing 1.0; SSL ~0.5–0.8.
+- **(b) parameterized:** model types Full, Full (param), Scratch (param), XGBoost (param). Ratio
+  to Full spans ~0.4–1.5 and the winner map stays overwhelmingly Full — the parameterized
+  variants beat per-point fine-tuning only in a few isolated bins. Corroborates the negative result.
+
+### Figures 6–8 — bands and dynamics *(read)*
+
+- **Fig 6(a)** Δ_SIC: Scratch 68% ≈ [−0.40, +0.30], 95% ≈ [−0.85, +0.45], median ≈ +0.15.
+  Full 68% ≈ [−0.06, +0.10], 95% ≈ [−0.13, +0.17], median ≈ +0.02. Widths agree with the
+  prose (0.21 / 0.34 vs 0.71 / 1.42).
+- **Fig 6(b)** Δ_ε^pair: the two are **comparable**, not cleanly separated — Full's 68% band is
+  about as wide as Scratch's (Full ≈ [−0.17, +0.15], Scratch ≈ [−0.10, +0.14]); Full's advantage
+  is in the 95% band and the absence of Scratch's long positive tail out to +0.6. So
+  pretraining's stabilising effect is strong for classification and weak for jet pairing. The
+  prose says only "a similar trend is observed" — the figure is more equivocal than that. *(read)*
+- **Fig 7(a)** Δ_D under JES: Full 68% ≈ [−0.0005, +0.0007] vs Scratch ≈ [−0.0030, +0.0023].
+  **(b)** soft MET: Full ≈ [−0.0006, +0.0006] vs Scratch ≈ [−0.0023, +0.0022]. Factor ~4–5.
+- **Fig 8** val loss vs effective steps, three tasks: (a) quantum correlation — Full 1.11→0.87,
+  Scratch 1.86→0.90, SSL 1.45→0.91; (b) exotic Higgs Cls-only — Full 0.533→0.408, Scratch
+  0.62→0.533, SSL 0.625→0.434; (c) exotic Higgs Cls+Asn — Full 3.14→2.31, Scratch 4.00→2.28,
+  SSL 3.38→2.32. Full starts lower *and* ends lower in (a) and (b); in (c) all three converge. *(read)*
+
+### Tension: Figure 4(b)'s inset vs the prose *(read — flagged for checking)*
+
+The body text says pairing accuracy at the largest training size is "82% for EveNet–Full vs.
+80% scratch and 79% SSL", a "several-point advantage". **Figure 4(b)'s inset, which zooms
+exactly that 150% point on an 81–83% axis, shows all three within about half a percentage
+point** — Full ≈ 82.3, SSL ≈ 82.0, Scratch ≈ 81.9. Either the prose numbers refer to the 15%
+point rather than 150%, or they disagree with the figure. This matters because "several-point
+advantage at 150%" is the claim that pretraining still helps once data is abundant, and the
+figure does not support it. Read off a zoomed bar chart, so approximate — worth confirming
+against `EveNet_Result_Plot` before it propagates further. Recorded on
+[[spin-correlation-matrix]] and [[quantum-entanglement-in-collider-events]].
+
+## Not extracted
+
+- **Per-mass-point values behind Fig. 2 remain untabulated.** The scan is now described
+  quantitatively (ranges, panel-by-panel) but the 121 individual max-SIC numbers are not
+  recoverable from a page render. For those, go to the companion plot repo
+  `EveNet-HEP/EveNet_Result_Plot`, or the arXiv e-print tarball (`arxiv.org/e-print/2601.17126`)
+  whose vector figure files may retain extractable tick/series data. **(gap)**
+- `raw/2026-01-hsu-evenet-foundation-model.md` contains control characters, so plain `grep`
+  reports **zero** matches on it. `tools/wiki-search` passes `-a` and is unaffected; an ad-hoc
+  `grep` is not. `raw/` is immutable, so this stands as a property of the file, not a defect to fix.
 
 ## Open questions
 

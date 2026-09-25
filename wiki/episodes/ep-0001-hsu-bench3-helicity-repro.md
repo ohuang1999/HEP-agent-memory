@@ -5,7 +5,7 @@ task: tt2l-quantum-correlation
 run: hsu_bench3_helicity_repro / evenet_full_a4_ep300
 date: 2026-09-04
 mode: independent
-artifacts: /global/cfs/cdirs/m2616/ohuang/HEP-agent-memory/archive/run/hsu_bench3_helicity_repro/
+artifacts: archive/run/hsu_bench3_helicity_repro/
 commits:
   pipeline: unavailable
   wiki: 8ae4f72
@@ -24,7 +24,7 @@ scores:
 verified_by: cross-run
 tags: [episode, evenet, unfolding, entanglement]
 created: 2026-09-08
-updated: 2026-09-08
+updated: 2026-09-15
 confidence: high
 ---
 
