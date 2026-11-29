@@ -3,8 +3,8 @@ title: Profile likelihood ratio
 type: concept
 tags: [hep, statistics, methods]
 created: 2026-08-19
-updated: 2026-09-28
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021]
+updated: 2026-11-29
+sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-resonant-wz-lvll-2023]
 confidence: high
 ---
 
@@ -59,5 +59,9 @@ For turning q̃_μ into a published exclusion, see [[cls-limit-setting]]; for th
 
 [[cms-charged-higgs-vbf-vv-2021]] fits one likelihood over 58 bins: m_T^VV × m_jj in 2D for each of two signal regions (W±W±: 8 × 4; WZ: 7 × 2) plus three 4-bin m_jj control regions. m_T separates resonance from continuum; m_jj separates VBF from everything else, so the 2D binning does both jobs in one fit instead of a cut. Normalisation uncertainties are log-normal and shape uncertainties Gaussian-constrained. The tZq and ZZ normalisations float freely, and the SM VBS processes are held to prediction within uncertainty. JES, JER and b-tagging nuisances are **decorrelated across the three data-taking years**, while lepton momentum scale is correlated.
 
+## SR and CRs fitted together, with the CR/SR ratio as a nuisance (2023)
+
+[[atlas-resonant-wz-lvll-2023]] runs separate Drell–Yan and VBF fits. Each has one SR and two dedicated CRs (WZ-QCD, ZZ) built to match that SR's jet topology. The WZ-QCD and ZZ normalisations float freely, and **the ratio of the fitted contribution in CR and SR may vary within theory uncertainties**. Those theory uncertainties are **uncorrelated across regions**, while experimental ones are correlated. All lepton flavours are fitted together ("no significant gain in splitting"). The same data are then fitted again with a cut-based VBF SR and its own WZ-QCD CR (inverted |Δy_jj|). This gives two likelihoods for one physics question, published side by side.
+
 ## Related
-[[signal-strength]] · [[kappa-framework]] · [[systematic-uncertainty-dominance]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] · [[trexfitter]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[chsh-bell-inequality]] · [[spin-correlation-matrix]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-same-sign-ww-jj-2024]] · [[effective-field-theory]] · [[cms-charged-higgs-vbf-vv-2021]]
+[[signal-strength]] · [[kappa-framework]] · [[systematic-uncertainty-dominance]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] · [[trexfitter]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[chsh-bell-inequality]] · [[spin-correlation-matrix]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-same-sign-ww-jj-2024]] · [[effective-field-theory]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-resonant-wz-lvll-2023]]

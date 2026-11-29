@@ -4,8 +4,8 @@ type: entity
 kind: infrastructure
 tags: [hep, data, reproducibility, automation]
 created: 2026-08-19
-updated: 2026-09-30
-sources: [atlas-higgs-run2-combination-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024]
+updated: 2026-11-29
+sources: [atlas-higgs-run2-combination-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024, atlas-resonant-wz-lvll-2023]
 confidence: medium
 ---
 
@@ -112,9 +112,17 @@ No likelihood, no covariance, and not the m_jj-sliced m_T distributions actually
 
 Per-channel curves published next to the combination are a ready-made check for any method that approximates a combination from public limits *(inference)*.
 
+## A ninth: the WZ input, with a unit trap and extra tables (2023)
+
+[[atlas-resonant-wz-lvll-2023]] deposits HEPData **129151 v2** (INSPIRE 2107940), 18 tables: post-fit m_WZ per process for three SRs, limits for five interpretations, sin θ_H for two selections, A×ε per lepton channel, and **three cutflows that are not in the paper** (their captions cite "Tables 6–8", which the arXiv text does not have). Notes from 2026-11-29:
+- **Units differ from its own combination's record.** Yields are in **events / 50 GeV** for variable-width bins, while 153847 uses events/GeV. A bin 200–230 GeV holding 7 events is stored as 11.67. Multiply by width/50, not width. Checked by integrating: 66 observed, 61.1 background, matching the paper's Table 3. Two records from the same collaboration for the same channel use different conventions, so the y-axis header has to be read every time.
+- **Access:** the whole-submission archive (`/download/submission/ins2107940/2/yaml`) worked with curl's default client, and again returned a tar.gz. **Setting a custom User-Agent triggered a Cloudflare "Just a moment…" challenge page** (HTML, HTTP 200). A downloader that does not check the content type will save the HTML as the archive.
+- Two selections' limits (ANN and cut-based) on the same data are both deposited, which is what makes the ML-cost comparison on [[ml-in-hep-analysis]] possible.
+
 | Source | Numbers | Events | Code / weights | Environment | Reinterpretation |
 |---|---|---|---|---|---|
+| [[atlas-resonant-wz-lvll-2023]] | HEPData 129151 (18 tables) | no | **no (ANN not released)** | no | cut-based SR + its limits published *for* reinterpretation; no likelihood |
 | [[atlas-charged-higgs-vbf-combination-2024]] | HEPData 153847 (5 tables) | no | no | no | per-channel + combined limits; no likelihood |
 
 ## Related
-[[root-roofit]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[ml-in-hep-analysis]] · [[atlas-experiment]] · [[cern]] · [[cms-open-data]] · [[evenet-foundation-model-2026]] · [[evenet-tt2l-qc-study-code-2026]] · [[atlas-same-sign-ww-jj-2024]]
+[[root-roofit]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[ml-in-hep-analysis]] · [[atlas-experiment]] · [[cern]] · [[cms-open-data]] · [[evenet-foundation-model-2026]] · [[evenet-tt2l-qc-study-code-2026]] · [[atlas-same-sign-ww-jj-2024]] · [[atlas-resonant-wz-lvll-2023]]

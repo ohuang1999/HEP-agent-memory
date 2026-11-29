@@ -3,8 +3,8 @@ title: Systematic uncertainty dominance
 type: concept
 tags: [hep, statistics, methods, frontier]
 created: 2026-08-19
-updated: 2026-09-28
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021]
+updated: 2026-11-29
+sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-resonant-wz-lvll-2023]
 confidence: medium
 ---
 
@@ -127,5 +127,17 @@ This fits the "what the sensitivity rests on" row for rare final states, but it 
 
 The same analysis is **statistics-limited for exclusion and systematics-limited for measuring a discovered signal**, and the systematic that takes over is the signal's own cross-section prediction. Background-side systematics partly cancel between signal and control regions; signal-side ones do not. So "is this analysis systematics-dominated?" is ill-posed without naming the hypothesis (inference).
 
+## A search at its expected limit is statistics-limited, and the jets lead the systematics (2023)
+
+[[atlas-resonant-wz-lvll-2023]] (Table 4) gives Δμ/μ with the injected signal set to the expected limit:
+
+| | Drell–Yan, W′ 1100 GeV | VBF, H5± 375 GeV |
+|---|---|---|
+| Data statistics | 54% | 55% |
+| Total systematic | 16% | 22% |
+| Largest terms | MC stat 10%, WZ shower 6%, e-ID 6% | **jets 16%**, WZ-QCD+ZZ norm 11%, WZ scale/PDF 8%, lumi 8%, pile-up 8% |
+
+This is the "background-only" row of the CMS table above made explicit for a search: at exclusion-level signal sizes, statistics dominate by about 2.5–3.5×. The leading systematic depends on the signal region's topology (jets in VBF, MC statistics in Drell–Yan) *(inference)*.
+
 ## Related
-[[profile-likelihood-ratio]] · [[ml-in-hep-analysis]] · [[lhc]] · [[simplified-template-cross-sections]] · [[unfolding]] · [[fast-detector-simulation]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[foundation-models-in-hep]] · [[heavy-flavour-tagging]] · [[cls-limit-setting]] · [[significance-improvement-characteristic]] · [[atlas-same-sign-ww-jj-2024]] · [[cms-charged-higgs-vbf-vv-2021]]
+[[profile-likelihood-ratio]] · [[ml-in-hep-analysis]] · [[lhc]] · [[simplified-template-cross-sections]] · [[unfolding]] · [[fast-detector-simulation]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[foundation-models-in-hep]] · [[heavy-flavour-tagging]] · [[cls-limit-setting]] · [[significance-improvement-characteristic]] · [[atlas-same-sign-ww-jj-2024]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-resonant-wz-lvll-2023]]

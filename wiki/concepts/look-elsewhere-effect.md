@@ -3,8 +3,8 @@ title: Look-elsewhere effect
 type: concept
 tags: [statistics, searches, multiple-testing]
 created: 2026-08-30
-updated: 2026-09-30
-sources: [atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024]
+updated: 2026-11-29
+sources: [atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024, atlas-resonant-wz-lvll-2023]
 confidence: high
 ---
 
@@ -78,5 +78,11 @@ A second experiment is the field's real look-elsewhere correction: an excess fou
 - This is the consistency test the model allows: a real degenerate H5 must appear in both channels at one mass. A combination is what makes that test quantitative, and here it came out neutral at best.
 - The W±W± local significance in this combination setup (3.2σ) differs from the standalone paper's 3.3σ. A 0.1σ shift from a control-region swap and luminosity update is a reminder that the third digit of a local significance is not robust.
 
+## One excess, two benchmark spins (2023)
+
+[[atlas-resonant-wz-lvll-2023]], the WZ-alone row above, quotes its 375 GeV excess twice: **2.8σ local / 1.6σ global for a scalar H5±** and **2.5σ / 1.7σ for a vector W′**, from the same VBF events. The trials factor is evaluated up to 1.2 TeV. The global significance is higher for the W′ even though its local significance is lower. The trials factor depends on the signal template (width and mass range), not only on the data *(inference)*.
+
+The same paper also shows that the **selection is part of the trials factor**. Its cut-based VBF selection, published alongside the ANN one, sees no excess in the corresponding bin (38 observed vs 37.5 expected at 350–400 GeV, against 12 vs 4.6 at 350–390 GeV for the ANN; HEPData 129151). A search that can choose between two selections after unblinding has an extra look it is not counting. Here both were fixed in advance and both are published, which is the right procedure *(inference)*.
+
 ## Related
-[[cls-limit-setting]] · [[profile-likelihood-ratio]] · [[significance-improvement-characteristic]] · [[ml-in-hep-analysis]] · [[atlas-same-sign-ww-jj-2024]] · [[georgi-machacek-model]] · [[effective-field-theory]] · [[cms-charged-higgs-vbf-vv-2021]]
+[[cls-limit-setting]] · [[profile-likelihood-ratio]] · [[significance-improvement-characteristic]] · [[ml-in-hep-analysis]] · [[atlas-same-sign-ww-jj-2024]] · [[georgi-machacek-model]] · [[effective-field-theory]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-resonant-wz-lvll-2023]]

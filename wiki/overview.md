@@ -3,7 +3,7 @@ title: Overview
 type: meta
 tags: []
 created: 2026-08-19
-updated: 2026-09-30
+updated: 2026-11-29
 confidence: low
 ---
 
@@ -23,6 +23,7 @@ The map of the domain: **agentic AI for high-energy physics**. Two halves, one b
 - **The electroweak measurement, three times interpreted.** [[vector-boson-scattering]] in same-sign W±W±jj ([[atlas-same-sign-ww-jj-2024]]): fiducial and differential cross sections unfolded by likelihood, then dimension-8 [[effective-field-theory]] limits and a [[georgi-machacek-model]] H±± search from the same fit machinery. Statistics-limited; the richest [[hepdata]] record in the wiki (with Rivet); one fluctuation that answers to all three interpretations ([[look-elsewhere-effect]]).
 - **The competing search.** [[cms-charged-higgs-vbf-vv-2021]] — CMS's VBF H±± → W±W± and H± → WZ search, the wiki's first CMS-authored source. Read against the ATLAS record at matched masses, it neither confirms nor excludes the 450 GeV excess. Its [[hepdata]] record has a covariance matrix and three documented traps.
 - **The combination.** [[atlas-charged-higgs-vbf-combination-2024]] is ATLAS's joint fit of H±± → W±W± and H± → WZ, with the strongest GM limits to date. The excess moves to 375 GeV and stays at 2.5σ global: the two channels peak 75 GeV apart, so adding the second channel did not raise the significance.
+- **The WZ input, with an ML/cut-based pair.** [[atlas-resonant-wz-lvll-2023]] is the standalone H± → WZ search, also interpreted for a [[heavy-vector-triplet]] W′. It publishes its VBF search twice, once with an ANN and once cut-based for reinterpretability. That puts a number on what an unreleased ML selection costs outsiders (1.5–1.9× in expected σ×B). The 375 GeV excess appears only in the ANN selection.
 
 **Methods half** — ML and agentic systems applied to that workflow. **Open, but only halfway.** [[evenet-foundation-model-2026]] is the wiki's first dedicated methods source: [[evenet]], an event-level [[foundation-models-in-hep|foundation model]] pretrained on 500M simulated events with [[hybrid-pretraining-with-simulation-labels]], which replaces the per-analysis model-building layer with one fine-tunable backbone and validates on **real** collision data ([[cms-open-data]]). It lands directly on the physics half — same t̄t observable D as [[severi-quantum-tops-entanglement-2022]] — which makes it the first source that genuinely bridges rather than sits in one half. It now has a second point of contact: its exotic-Higgs benchmark is the same final state as [[atlas-exotic-higgs-4b-6b-2025]], so the wiki holds one matched pair of *foundation-model benchmark* and *real collaboration search*.
 
@@ -42,7 +43,7 @@ The **agent** half is still empty. Nothing here describes an LLM agent, a memory
 | **ML for collider analysis** | **newly opened — one strong source, open weights and code** | [[foundation-models-in-hep]] · [[evenet]] · [[hybrid-pretraining-with-simulation-labels]] · [[particle-cloud-event-representation]] · [[spanet]] |
 | Model-independent searches | one source, real collision data | [[weakly-supervised-anomaly-detection]] · [[cms-open-data]] |
 | ML evaluation metrics | one source | [[significance-improvement-characteristic]] |
-| Electroweak / VBS measurements + EFT | three sources: one ATLAS measurement with three result types, one CMS resonance search on the same final states, one ATLAS two-channel combination | [[vector-boson-scattering]] · [[effective-field-theory]] · [[georgi-machacek-model]] · [[atlas-same-sign-ww-jj-2024]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-charged-higgs-vbf-combination-2024]] |
+| Electroweak / VBS measurements + EFT | four sources: one ATLAS measurement with three result types, one CMS resonance search on the same final states, the ATLAS WZ resonance search, one ATLAS two-channel combination | [[vector-boson-scattering]] · [[effective-field-theory]] · [[georgi-machacek-model]] · [[heavy-vector-triplet]] · [[atlas-resonant-wz-lvll-2023]] · [[atlas-same-sign-ww-jj-2024]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-charged-higgs-vbf-combination-2024]] |
 | Kinematic / BSM searches | one full source; null result, hidden-sector scalars | [[exotic-higgs-decays]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] |
 | Reconstruction and calibrated ML components | **new — the rule ML must satisfy to enter a published result** | [[heavy-flavour-tagging]] · [[dexter]] · [[particle-cloud-event-representation]] |
 | The precision bottleneck | now known to be regime-dependent, not universal | [[systematic-uncertainty-dominance]] |

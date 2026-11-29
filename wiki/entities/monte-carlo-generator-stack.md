@@ -4,8 +4,8 @@ type: entity
 kind: framework
 tags: [hep, simulation, software, tooling, automation]
 created: 2026-08-23
-updated: 2026-09-28
-sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021]
+updated: 2026-11-29
+sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-resonant-wz-lvll-2023]
 confidence: high
 ---
 
@@ -101,5 +101,11 @@ Signal: MG5_aMC 2.4.2 at LO, normalised to NNLO GM cross sections. EW W±W±/WZ:
 
 *(inference)* The per-year configuration table is exactly the kind of state an automated pipeline must track explicitly. A sample generated with the wrong year's tune is not an error; it is a plausible, slightly wrong number.
 
+## One sample, several models: rescaling under the narrow-width assumption (2023)
+
+[[atlas-resonant-wz-lvll-2023]] simulates [[heavy-vector-triplet]] **Model A only** (MG5 2.6.5 LO + Pythia 8.186) and gets Model B by scaling the cross-section. This is justified because the width stays below resolution and the angular distributions are the same. The GM signal (MG5 2.7.2, NLO, dipole recoil again) is generated at sin θ_H = 0.5 up to 800 GeV and 0.25 above, to stay inside existing constraints, then scaled. Background modelling uses a nominal and an alternative generator for each major process: WZ-QCD Sherpa 2.2.2 vs MG5 FxFx; WZ-EWK Pythia vs Herwig 7.2.1 shower. The difference is the modelling uncertainty.
+
+*(inference)* "Generate once, rescale per model" is a validity claim (narrow width, same kinematics) that an automated pipeline should check rather than assume. The paper checks it in prose; a pipeline would need a Γ/resolution test per mass point.
+
 ## Related
-[[fast-detector-simulation]] · [[unfolding]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[severi-quantum-tops-entanglement-2022]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[hybrid-pretraining-with-simulation-labels]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[atlas-same-sign-ww-jj-2024]] · [[vector-boson-scattering]] · [[cms-charged-higgs-vbf-vv-2021]]
+[[fast-detector-simulation]] · [[unfolding]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[severi-quantum-tops-entanglement-2022]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[hybrid-pretraining-with-simulation-labels]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[atlas-same-sign-ww-jj-2024]] · [[vector-boson-scattering]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-resonant-wz-lvll-2023]] · [[heavy-vector-triplet]]

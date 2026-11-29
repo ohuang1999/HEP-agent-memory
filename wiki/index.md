@@ -1,7 +1,7 @@
 ---
 title: Index
 type: meta
-updated: 2026-09-30
+updated: 2026-11-29
 ---
 
 # Index
@@ -54,6 +54,7 @@ in `warm-start` mode. Never deleted — superseded entries are kept as stepping 
 | [[atlas-same-sign-ww-jj-2024]] | ATLAS, *Measurement and interpretation of same-sign W boson pair production in association with two jets*, JHEP 04 (2024) 026 (arXiv:2312.00420) — **first electroweak / VBS measurement**; one likelihood → fiducial + differential σ, D-8 aQGC limits, H±± search (2.5σ global at 450 GeV); HEPData 141650 + Rivet | 2024-04 | 16 pages |
 | [[cms-charged-higgs-vbf-vv-2021]] | CMS, *Search for charged Higgs bosons produced in vector boson fusion processes and decaying into vector boson pairs*, EPJC 81 (2021) 723 (arXiv:2104.04762) — **first CMS-authored source**; VBF H±± → W±W± + H± → WZ, no significant excess, s_H > 0.20–0.35 excluded; the "less sensitive" search ATLAS cites. Matched-mass comparison: it does not exclude the ATLAS 450 GeV best fit. HEPData 102461 (covariance; 3 traps) | 2021-08 | 12 pages |
 | [[atlas-charged-higgs-vbf-combination-2024]] | ATLAS, *Combination of searches for singly and doubly charged Higgs bosons produced via vector-boson fusion*, PLB 860 (2025) 139137 (arXiv:2407.10798) — H±± → W±W± + H± → WZ joint fit, 140 fb⁻¹; sin θ_H > 0.10–0.36 excluded (strongest to date); excess moves to **375 GeV, 3.3σ local / 2.5σ global**, the two channels peak 75 GeV apart. HEPData 153847 (per-channel + combined limits, no likelihood) | 2024-12 | 12 pages |
+| [[atlas-resonant-wz-lvll-2023]] | ATLAS, *Search for resonant WZ production in the fully leptonic final state*, EPJC 83 (2023) 633 (arXiv:2207.03925) — the **WZ input to the combination**; DY HVT W′ excluded < 2.4/2.5 TeV; VBF H5± and W′ via an ANN, 2.8σ local / 1.6σ global at 375 GeV; **cut-based VBF selection published for reinterpretation costs 1.45–1.93× in expected σ×B**, and shows no 375 GeV excess. HEPData 129151 (18 tables, events/50 GeV, 3 cutflows not in the paper) | 2023-08 | 15 pages |
 
 ## Entities
 
@@ -61,13 +62,13 @@ in `warm-start` mode. Never deleted — superseded entries are kept as stepping 
 |---|---|---|---|
 | [[higgs-boson]] | particle | Spinless excitation of the Higgs field; couplings fixed by mass; the ≤12% headroom is now partly searched | 4 |
 | [[top-quark]] | particle | The collider's qubit, the bulk of EveNet's corpus — and the sample every b-tagger is calibrated in | 3 |
-| [[atlas-experiment]] | experiment | General-purpose LHC detector; co-discovered the Higgs; a Delphes card; and, in detail, a tracking-and-trigger machine | 5 |
+| [[atlas-experiment]] | experiment | General-purpose LHC detector; co-discovered the Higgs; a Delphes card; and, in detail, a tracking-and-trigger machine | 6 |
 | [[cms-experiment]] | experiment | The other LHC general-purpose detector; reference measurement, data provider, competing search — and now an author | 7 |
 | [[lhc]] | facility | Proton–proton collider; Run 2 = 139/140 fb⁻¹ at 13 TeV; HL-LHC = 3 ab⁻¹ | 7 |
 | [[cern]] | org | Host laboratory — thin stub | 1 |
-| [[hepdata]] | infrastructure | Machine-readable published results — a disclosure ladder that is not totally ordered, and records with their own errors | 7 |
+| [[hepdata]] | infrastructure | Machine-readable published results — a disclosure ladder that is not totally ordered, and records with their own errors | 8 |
 | [[root-roofit]] | software | The C++ statistics stack HEP combinations are built in; RooUnfold is the reproduction wall | 4 |
-| [[monte-carlo-generator-stack]] | framework | MadGraph → Pythia → Delphes → RooUnfold; and the collaboration version, where every generator choice becomes a systematic | 6 |
+| [[monte-carlo-generator-stack]] | framework | MadGraph → Pythia → Delphes → RooUnfold; and the collaboration version, where every generator choice becomes a systematic | 7 |
 | [[evenet]] | model | Event-level foundation model; open weights; 500M pretraining events; a downstream fine-tune is one LR ratio and ~2 h × 16 A100 | 2 |
 | [[cms-open-data]] | infrastructure | Real CMS collision data + full-sim MC, per-sample DOIs — the outsider's route to genuine LHC events | 1 |
 | [[spanet]] | model | Symmetry-preserving assignment network; ATLAS built the same thing independently and did not cite it | 2 |
@@ -83,8 +84,8 @@ in `warm-start` mode. Never deleted — superseded entries are kept as stepping 
 | [[signal-strength]] | μ = observed rate / SM prediction; the ladder of assumptions; the same parameter in a search | 4 |
 | [[kappa-framework]] | Coupling modifiers κ; why the total width couples all channels | 1 |
 | [[simplified-template-cross-sections]] | Kinematic-region measurement; the complement to κ fits | 1 |
-| [[profile-likelihood-ratio]] | The test statistic, how systematics enter, the resampling alternative — and what pruning quietly approximates away | 5 |
-| [[systematic-uncertainty-dominance]] | Four regimes, and the axis is the channel, not the field's maturity — one source now holds two of them | 6 |
+| [[profile-likelihood-ratio]] | The test statistic, how systematics enter, the resampling alternative — and what pruning quietly approximates away | 6 |
+| [[systematic-uncertainty-dominance]] | Four regimes, and the axis is the channel, not the field's maturity — one source now holds two of them | 7 |
 | [[higgs-self-coupling]] | The unmeasured property; the real frontier | 1 |
 | [[spin-correlation-matrix]] | C_ij = −9⟨cos θ_i cos θ̄_j⟩; the one object both quantum tests reduce to — and its basis-invariant trace is all entanglement needs | 4 |
 | [[quantum-entanglement-in-collider-events]] | Peres criterion on C; D = tr[C]/3 < −1/3 from one angular distribution; >5σ available in Run 2 data; the mass cut *is* the measurement | 4 |
@@ -100,12 +101,13 @@ in `warm-start` mode. Never deleted — superseded entries are kept as stepping 
 | [[significance-improvement-characteristic]] | SIC = ε_S/√ε_B — the metric HEP actually wants, and why not AUC | 1 |
 | [[heavy-flavour-tagging]] | b-tagging as the most ML-saturated step — and the calibratability rule that governs all HEP ML | 3 |
 | [[exotic-higgs-decays]] | The hidden-sector portal in the ≲12% branching-fraction window; soft, hadronic, hard | 3 |
-| [[cls-limit-setting]] | How "we found nothing" becomes a number; deliberately conservative by construction | 4 |
-| [[look-elsewhere-effect]] | Local vs global significance — and the multiple-comparisons hazard for any searching agent | 4 |
-| [[vector-boson-scattering]] | VV → VV with two forward tagging jets; the gauge sector's unitarity test; W±W±jj has the best EW/QCD ratio | 3 |
+| [[cls-limit-setting]] | How "we found nothing" becomes a number; deliberately conservative by construction | 5 |
+| [[look-elsewhere-effect]] | Local vs global significance — and the multiple-comparisons hazard for any searching agent | 5 |
+| [[vector-boson-scattering]] | VV → VV with two forward tagging jets; the gauge sector's unitarity test; W±W±jj has the best EW/QCD ratio | 4 |
 | [[effective-field-theory]] | Dimension-8 aQGC operators; amplitude decomposition; clipping costs ~20× and can fake excluded-zero islands | 1 |
-| [[georgi-machacek-model]] | Custodial-triplet Higgs extension; H5±± → W±W± and H5± → WZ in VBF; sin θ_H excluded > 0.10–0.36 (ATLAS combination) / 0.20–0.35 (CMS); ATLAS excess (375 GeV combined, 2.5σ global) vs CMS, at matched masses | 3 |
-| [[ml-in-hep-analysis]] | **Bridge page** — where ML/agents touch the HEP workflow; surface #3 now has a runnable target | 8 |
+| [[georgi-machacek-model]] | Custodial-triplet Higgs extension; H5±± → W±W± and H5± → WZ in VBF; sin θ_H excluded > 0.10–0.36 (ATLAS combination) / 0.20–0.35 (CMS); ATLAS excess (375 GeV combined, 2.5σ global) vs CMS, at matched masses; the WZ leg's excess is absent from a cut-based selection | 4 |
+| [[heavy-vector-triplet]] | Simplified W′/Z′ Lagrangian (g_V, c_H, c_F); Models A/B for Drell–Yan, c_F = 0 for VBF; the vector benchmark for diboson searches | 1 |
+| [[ml-in-hep-analysis]] | **Bridge page** — where ML/agents touch the HEP workflow; surface #3 now has a runnable target | 9 |
 
 ## Questions
 

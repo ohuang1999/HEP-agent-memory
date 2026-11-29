@@ -3,8 +3,8 @@ title: Georgi–Machacek model
 type: concept
 tags: [bsm, extended-higgs-sector, doubly-charged-higgs, charged-higgs, search]
 created: 2026-09-28
-updated: 2026-09-30
-sources: [atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024]
+updated: 2026-11-29
+sources: [atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024, atlas-resonant-wz-lvll-2023]
 confidence: medium
 ---
 
@@ -25,6 +25,7 @@ It is the standard benchmark for the SM-forbidden s-channel slot in same-sign [[
 ## Where it shows up
 - [[atlas-same-sign-ww-jj-2024]] — H±± only. Observed exclusion sin θ_H > 0.11–0.42 for m_H5 = 200–1500 GeV. Local 3.3σ / **global 2.5σ** excess at 450 GeV; σ×B = 72 ± 25 fb at best fit.
 - [[atlas-charged-higgs-vbf-combination-2024]] — ATLAS H±± + H± combination, 140 fb⁻¹; the strongest limits to date. Observed exclusion sin θ_H > 0.10–0.36 for 200–1500 GeV (the combined curve stops at 1000 GeV; 0.36 is W±W± alone at 1500). Largest excess **375 GeV, 3.3σ local / 2.5σ global**. Per channel: WZ 2.8/1.6σ at 375 GeV, W±W± 3.2/2.5σ at 450 GeV.
+- [[atlas-resonant-wz-lvll-2023]] — ATLAS **H± → WZ alone**, 139 fb⁻¹, the WZ input to the combination. ANN VBF selection: observed sin θ_H limit 0.18–0.30 for 200–1000 GeV, **2.8σ local / 1.6σ global at 375 GeV**. A cut-based VBF selection on the same data is published for reinterpretation; its expected limits are 1.20–1.39× weaker in sin θ_H.
 - [[cms-charged-higgs-vbf-vv-2021]] — H±± and H± together, 137 fb⁻¹. Observed exclusion s_H > 0.20–0.35 for 200–1500 GeV. No significant excess, and no significance quoted. Observed limit above expected +1σ for H±± at 500–600 GeV and for H± at 300–400 GeV.
 
 ## ATLAS vs CMS on the 450 GeV excess (H±± only)
@@ -65,7 +66,8 @@ Now that both have an H± + H±± fit, they can be compared like-for-like. Value
 - **Excess vs mismodelling.** The same m_T region is where the SM differential measurement fails (p = 0.043). Adding H±± pulls μ_EW from 1.15 to 0.79, so the "signal" and a generator shape defect are not separable in this fit ([[atlas-same-sign-ww-jj-2024]]; see [[look-elsewhere-effect]]).
 - **No joint likelihood.** Neither record publishes a likelihood, so an ATLAS+CMS statement at 400–500 GeV can only be approximate. The CMS record does have a 58-bin covariance matrix ([[hepdata]]).
 - **H± should follow H±±.** A real degenerate H5 would show up in both W±W± and WZ at the same mass. CMS's WZ fluctuation is at 300–400 GeV and its W±W± fluctuation at 500–600 GeV, which does not look like one state *(inference)*. **ATLAS shows the same split:** WZ obs/exp peaks at 350–375 GeV, W±W± at 425–450 GeV ([[atlas-charged-higgs-vbf-combination-2024]]). Combining the two moved the best point to 375 GeV but left the global significance at 2.5σ, the same as W±W± alone. Both experiments' WZ channels fluctuate up near 300–400 GeV, which is a weak coincidence worth tracking *(inference)*.
-- **The ATLAS WZ excess is one bin.** m_WZ 350–390 GeV: 12 observed vs 4.7 background, in a 66-event SR ([[atlas-charged-higgs-vbf-combination-2024]]).
+- **The ATLAS WZ excess is one bin, and one selection.** m_WZ 350–390 GeV: 12 observed vs 4.7 background, in a 66-event SR ([[atlas-charged-higgs-vbf-combination-2024]]). The standalone paper's **cut-based** VBF SR (381 events) sees **38 vs 37.5** in its 350–400 GeV bin. Its observed/expected sin θ_H is 1.06 at 375 GeV, against 1.52 for the ANN. It shows only a broad, mild 1.11–1.17 excess from 400 to 600 GeV ([[atlas-resonant-wz-lvll-2023]], HEPData 129151). The event overlap between the two selections is not published, so whether this dilutes the excess or contradicts it cannot be decided from public data *(inference)*.
+- **Spin is untested.** The same 375 GeV WZ excess is quoted as 2.5σ local for a vector [[heavy-vector-triplet]] W′. Only m_WZ is fitted, so a scalar H5± and a vector W′ are not distinguished ([[atlas-resonant-wz-lvll-2023]]).
 
 ## Related
-[[vector-boson-scattering]] · [[atlas-charged-higgs-vbf-combination-2024]] · [[exotic-higgs-decays]] · [[higgs-boson]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] · [[cms-experiment]]
+[[vector-boson-scattering]] · [[atlas-charged-higgs-vbf-combination-2024]] · [[atlas-resonant-wz-lvll-2023]] · [[heavy-vector-triplet]] · [[exotic-higgs-decays]] · [[higgs-boson]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] · [[cms-experiment]]

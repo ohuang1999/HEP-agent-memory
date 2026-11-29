@@ -3,7 +3,7 @@ title: Synthesis
 type: meta
 tags: []
 created: 2026-08-19
-updated: 2026-09-30
+updated: 2026-11-29
 confidence: low
 ---
 
@@ -13,7 +13,19 @@ The evolving thesis. Opinionated by design; revised as sources arrive.
 
 ## Current position
 
-**After nine sources — the ninth is ATLAS's own combination of the H±± search with its H± → WZ search. Its lesson: a combination is the model's internal consistency test, and this one came out neutral.**
+**After ten sources — the tenth is the WZ half of that combination, and it brings the first published measurement of what an ML selection costs the people who cannot run it.**
+
+[[atlas-resonant-wz-lvll-2023]] runs its VBF search twice on the same data: once with an ANN and once with a cut-based selection, published "to facilitate reinterpretations". HEPData has both sets of limits. Two things move.
+
+**1. The ML-vs-reinterpretability trade now has a price.** The cut-based selection's expected σ×B limits are 1.45–1.93× weaker for H5± and 1.20–1.51× for a VBF W′ *(inference, HEPData 129151)*. In a statistics-limited search that is roughly 2–3× the luminosity. The cost to outsiders is that the ANN is not released, so nobody else can apply it. ATLAS paid for a second analysis to bridge that gap. A released model would make it unnecessary. This sharpens the calibratability rule: an ML component can enter a published result, but it does not enter the *reusable* result unless it ships with it ([[ml-in-hep-analysis]], [[hepdata]]).
+
+**2. The 375 GeV WZ excess is selection-dependent.** ANN SR: 12 observed vs 4.6 at 350–390 GeV. Cut-based SR: 38 vs 37.5 at 350–400 GeV. The overlap between the two is not published, so this is not a refutation. It does lower the weight of the WZ leg of the H5 excess. The claim row is updated.
+
+**What has not moved.** Ten sources: eight physics, two methods, zero agents. The new agentic target is concrete: given the cut-based definition and public MC, reproduce Fig. 13 of [[atlas-resonant-wz-lvll-2023]] within tolerance. The known answer is on HEPData.
+
+---
+
+**After nine sources (retained) — the ninth is ATLAS's own combination of the H±± search with its H± → WZ search. Its lesson: a combination is the model's internal consistency test, and this one came out neutral.**
 
 [[atlas-charged-higgs-vbf-combination-2024]] fits both ATLAS VBF charged-Higgs channels together. The best point moves from 450 to **375 GeV**, the local significance stays at 3.3σ, and the **global stays at 2.5σ**, the same as W±W± alone. The WZ channel peaks at 350–375 GeV (one m_WZ bin: 12 vs 4.7), W±W± at 425–450 GeV. The [[georgi-machacek-model]] needs one mass, so a second channel with its own 2.8σ local excess added nothing to the global significance. Two things move.
 
@@ -158,7 +170,8 @@ One negative observation deserves standing: the t̄t paper solves a hard inferen
 | The helicity basis is the wrong basis for t̄t quantum tomography | **medium** | [[afik-munoz-de-nova-tops-entanglement-2021]]: the triad co-moves, the state is angle-averaged | three later sources use it without comment and none answers the objection; the conflict does not touch trace-level markers |
 | No published t̄t analysis has performed the tomography as specified | **medium** | [[evenet-tt2l-qc-study-code-2026]] measures 15 parameters but in the helicity basis and with no positivity constraint | absence of evidence; the wiki holds four sources in this line, not the field |
 | Same-sign W±W±jj EW production agrees with the SM within uncertainty, but sits above every prediction | **medium–high** | [[atlas-same-sign-ww-jj-2024]]: 2.92 ± 0.29 fb vs 2.10–2.64 fb across generators | CMS 137 fb⁻¹ measurement not ingested |
-| The ATLAS H5 excess (450 GeV in H±± alone, 375 GeV combined) is a fluctuation, not a signal | **medium** | 2.5σ global; the same region is where the SM m_T distribution is mismodelled ([[atlas-same-sign-ww-jj-2024]]); CMS reports no significant excess ([[cms-charged-higgs-vbf-vv-2021]]); **adding the WZ channel leaves the global at 2.5σ, and the two channels peak 75 GeV apart** ([[atlas-charged-higgs-vbf-combination-2024]]) | the mismodelling and the excess cannot be separated in the published fit; **the CMS limit does not exclude the ATLAS best-fit σ×B, and CMS also fluctuates up at 500 GeV** — the CMS non-observation is weaker evidence than its prose suggests |
+| The ATLAS H5 excess (450 GeV in H±± alone, 375 GeV combined) is a fluctuation, not a signal | **medium** | 2.5σ global; the same region is where the SM m_T distribution is mismodelled ([[atlas-same-sign-ww-jj-2024]]); CMS reports no significant excess ([[cms-charged-higgs-vbf-vv-2021]]); **adding the WZ channel leaves the global at 2.5σ, and the two channels peak 75 GeV apart** ([[atlas-charged-higgs-vbf-combination-2024]]); **the WZ leg's 350–390 GeV excess (12 vs 4.6) is absent from the cut-based selection of the same paper (38 vs 37.5 at 350–400)** ([[atlas-resonant-wz-lvll-2023]]) | the mismodelling and the excess cannot be separated in the published fit; **the CMS limit does not exclude the ATLAS best-fit σ×B, and CMS also fluctuates up at 500 GeV** — the CMS non-observation is weaker evidence than its prose suggests |
+| An unreleased ML selection costs reinterpreters ~1.5–1.9× in reach; shipping the model would remove the trade | **medium–low** | [[atlas-resonant-wz-lvll-2023]]: cut-based vs ANN expected σ×B 1.45–1.93 (GM), 1.20–1.51 (W′), same data, both on HEPData 129151 | one analysis; the cut-based selection was not optimised as hard as the ANN, so the ratio may overstate the ML gain; no source has released a selection model to test the second half |
 | A measurement's reusable core is selection + background model + nuisances; the "science" is the observable choice | **medium** | one analysis, three result types from one likelihood ([[atlas-same-sign-ww-jj-2024]]) | one source; other analyses may not factor this cleanly |
 | Reproducibility fails on the statistics dependency, not the model | ~~medium~~ → **low** | ML half in a pinned public container; the README points at CERN GitLab SSH + a source ROOT build — but the public route works ([[ep-0004-tt2l-spincorr-repro]]) | the caveat recorded here was the correct one: RooUnfold does have a public remote the repo does not point at, and it is sufficient. The barrier is a bad install doc |
 

@@ -3,7 +3,7 @@ title: "ATLAS: VBF H5± → WZ + H5±± → W±W± combination, full Run 2 (2024
 type: source
 tags: [hep, atlas, bsm-search, georgi-machacek, charged-higgs, vector-boson-scattering, combination, cls, hepdata, look-elsewhere]
 created: 2026-09-30
-updated: 2026-09-30
+updated: 2026-11-29
 author: The ATLAS Collaboration
 published: 2024-07-15 (arXiv v1); v2 2024-12-10; Phys. Lett. B 860 (2025) 139137
 url: https://arxiv.org/abs/2407.10798
@@ -15,7 +15,7 @@ confidence: high
 
 # ATLAS, combination of VBF H5± → WZ and H5±± → W±W± searches at 13 TeV (2024)
 
-**One-line:** ATLAS fits its two full-Run-2 (140 fb⁻¹) VBF charged-Higgs searches in one simultaneous likelihood: H5± → WZ (arXiv 2207.03925, not ingested) and H5±± → W±W± ([[atlas-same-sign-ww-jj-2024]]). It sets the strongest [[georgi-machacek-model]] limits to date, excluding sin θ_H > 0.10–0.36 for m_H5 = 200–1500 GeV. The largest excess is at **375 GeV: 3.3σ local, 2.5σ global**.
+**One-line:** ATLAS fits its two full-Run-2 (140 fb⁻¹) VBF charged-Higgs searches in one simultaneous likelihood: H5± → WZ ([[atlas-resonant-wz-lvll-2023]]) and H5±± → W±W± ([[atlas-same-sign-ww-jj-2024]]). It sets the strongest [[georgi-machacek-model]] limits to date, excluding sin θ_H > 0.10–0.36 for m_H5 = 200–1500 GeV. The largest excess is at **375 GeV: 3.3σ local, 2.5σ global**.
 
 ## Why this source matters to this wiki
 
@@ -147,7 +147,7 @@ What the tables say *(inference, from HEPData 153847)*:
 | 5 | `atlas-hpm-vbf-2024-fig5.png` | Limits: (a) σ×B H± → WZ 200–1000 GeV; (b) σ×B H±± → W±W± 200–3000 GeV; (c) sin θ_H 200–1500 GeV, combined with ±1σ/±2σ, per-channel obs/exp, Γ/m > 0.1 hatched | **Full values from HEPData** (tables above). Γ/m > 0.1 boundary: sin θ_H ≈ 1 at 600 GeV → ≈ 0.57 at 1000 → ≈ 0.38 at 1500 GeV — read | (gap) the Γ/m contour is not on HEPData |
 
 ## Not extracted
-- The two input papers' full selection tables and systematic lists. The W±W± one is on [[atlas-same-sign-ww-jj-2024]]; the WZ paper (arXiv 2207.03925, Eur. Phys. J. C 83 (2023) 633) is **not ingested**. TODO.
+- The two input papers' full selection tables and systematic lists are on [[atlas-same-sign-ww-jj-2024]] and [[atlas-resonant-wz-lvll-2023]] (ingested 2026-11-29).
 - The ATL-PHYS-PUB-2022-008 GM summary plot (ref. [27]), which adds neutral-H5 searches. Not ingested.
 - ATLAS auxiliary figures on the HDBS-2023-19 page. Not examined.
 - Local p-value vs m_H5 curve: not in the paper or HEPData (gap). Only the minima are quoted.
@@ -156,15 +156,16 @@ What the tables say *(inference, from HEPData 153847)*:
 - **W±W± local significance: 3.2σ here vs 3.3σ in [[atlas-same-sign-ww-jj-2024]]** (local p 5.5 × 10⁻⁴ there), both at 450 GeV and both 2.5σ global. The H±± σ×B limits also differ slightly: 125.1 vs 124.5 fb observed at 425 GeV, 116.95 vs 116.1 fb at 450 GeV. Likely causes: the QCD WZjj CR is swapped for the WZ paper's, and the luminosity is 140.1 vs 139 fb⁻¹ *(inference; the paper does not explain the difference)*.
 - **QCD WZjj normalisation 0.73 ± 0.06 here vs μ_WZ^QCD = 0.67 ± 0.07** in [[atlas-same-sign-ww-jj-2024]]. They come from different CRs, so they are not strictly the same parameter. The paper says they are "consistent with" the inputs.
 - **Headline range 0.10–0.36 vs the combined curve.** The combined curve ends at 1000 GeV (0.226). The upper end of the headline range is W±W± alone at 1500 GeV. This is the same kind of prose-vs-HEPData slippage as the CMS s_H range on [[cms-charged-higgs-vbf-vv-2021]].
+- **WZ-only limits here vs the standalone paper.** At 375 GeV the WZ-only curve here gives σ×B 104.4 / 44.7 fb and sin θ_H 0.308 / 0.201 (obs/exp). [[atlas-resonant-wz-lvll-2023]] gives 99.8 / 43.3 fb and 0.302 / 0.199 (HEPData 129151). The curve here is 3–5% weaker. The post-fit SR background is 60.6 here vs 61.1 there. Likely causes are luminosity (140.1 vs 139 fb⁻¹) and the harmonised CR/systematic set *(inference)*.
 - **ATLAS vs CMS.** CMS saw no significant excess in either channel. Its H± → WZ observed limit is above expected at 300–400 GeV, which is near ATLAS's 375 GeV WZ excess. The CMS W±W± fluctuation is at 500–600 GeV. See [[georgi-machacek-model]].
 
 ## Open questions
-- Is the WZ excess (one 40 GeV bin, 12 vs 4.7) and the W±W± excess (m_T 280–350 GeV, where the SM measurement's m_T shape is also off) one state or two unrelated effects? The model requires one mass, but the channels peak at 375 and 425–450 GeV. The m_WZ resolution at 375 GeV is not quoted (gap), so whether 75 GeV apart is compatible cannot be judged from this paper.
+- Is the WZ excess (one 40 GeV bin, 12 vs 4.7) and the W±W± excess (m_T 280–350 GeV, where the SM measurement's m_T shape is also off) one state or two unrelated effects? The model requires one mass, but the channels peak at 375 and 425–450 GeV. The m_WZ resolution at 375 GeV is not quoted (gap), so whether 75 GeV apart is compatible cannot be judged from this paper. Partial answer from [[atlas-resonant-wz-lvll-2023]]: its 375 GeV signal template puts about half its events in the one 40 GeV bin 350–390 (Fig. 6c, read), so 75 GeV is about two bins.
 - Would adding ATLAS's VBF H5⁰ → WW/ZZ searches (ref. [27]) push the global significance up or down? The paper puts that out of scope.
 - An ATLAS+CMS GM combination at 350–450 GeV. Neither record publishes a likelihood.
 
 ## Entities
-[[atlas-experiment]], [[lhc]], [[hepdata]], [[monte-carlo-generator-stack]], [[higgs-boson]]
+[[atlas-experiment]], [[lhc]], [[hepdata]], [[atlas-resonant-wz-lvll-2023]], [[monte-carlo-generator-stack]], [[higgs-boson]]
 
 ## Concepts
 [[georgi-machacek-model]], [[vector-boson-scattering]], [[cls-limit-setting]], [[profile-likelihood-ratio]], [[look-elsewhere-effect]], [[ml-in-hep-analysis]], [[signal-strength]]

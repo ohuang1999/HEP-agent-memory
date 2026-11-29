@@ -4,8 +4,8 @@ type: entity
 kind: experiment
 tags: [hep, detector, atlas]
 created: 2026-08-19
-updated: 2026-09-30
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, atlas-charged-higgs-vbf-combination-2024]
+updated: 2026-11-29
+sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, atlas-charged-higgs-vbf-combination-2024, atlas-resonant-wz-lvll-2023]
 confidence: high
 ---
 
@@ -58,5 +58,7 @@ Run 2 as used here is **140 fb⁻¹** (2015–2018), the number quoted by the ne
 
 [[atlas-charged-higgs-vbf-combination-2024]] (2024) re-fits that search together with the H± → WZ search at the recalibrated **140.1 ± 1.2 fb⁻¹**. Its H±± numbers shift slightly from the standalone paper (see its Contradictions).
 
+[[atlas-resonant-wz-lvll-2023]] is the standalone H± → WZ input to that combination, at 139 fb⁻¹. It is three leptons (e/μ) + E_T^miss, with Tight W / Tight Z lepton categories, DL1r b-veto at 85% efficiency, and PFlow anti-k_t 0.4 jets to |η| = 4.5. Its WZ-only limits come out 3–5% stronger than the same channel inside the combination (see its Contradictions).
+
 ## Related
-[[lhc]] · [[cern]] · [[cms-experiment]] · [[higgs-boson]] · [[hepdata]] · [[root-roofit]] · [[dexter]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[fast-detector-simulation]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-same-sign-ww-jj-2024]] · [[atlas-charged-higgs-vbf-combination-2024]] · [[vector-boson-scattering]]
+[[lhc]] · [[cern]] · [[cms-experiment]] · [[higgs-boson]] · [[hepdata]] · [[root-roofit]] · [[dexter]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[fast-detector-simulation]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-same-sign-ww-jj-2024]] · [[atlas-charged-higgs-vbf-combination-2024]] · [[vector-boson-scattering]] · [[atlas-resonant-wz-lvll-2023]]

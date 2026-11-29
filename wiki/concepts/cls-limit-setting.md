@@ -3,8 +3,8 @@ title: CLs limit setting
 type: concept
 tags: [statistics, limits, searches]
 created: 2026-08-30
-updated: 2026-09-30
-sources: [atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024]
+updated: 2026-11-29
+sources: [atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024, atlas-resonant-wz-lvll-2023]
 confidence: high
 ---
 
@@ -60,5 +60,9 @@ The two answers differ in what they assume, not in the data. A consumer comparin
 
 **Rule for a consumer:** before quoting a limit range from an abstract, check which curve each endpoint comes from.
 
+## Asymptotics checked, and a rounded headline (2023)
+
+[[atlas-resonant-wz-lvll-2023]] states its asymptotic-vs-pseudo-experiment check in numbers: the limits agree below 500 GeV and differ by up to 6–10% above, where yields are small. [[atlas-exotic-higgs-4b-6b-2025]] gives one overall figure ("better than 10%"). This paper adds where the disagreement sits: at high mass, where yields are low, as expected for a large-sample approximation. The same paper's "sin θ_H > 0.3 excluded for 200 GeV–1 TeV" is true only after rounding, since HEPData has 0.3027 at 350 GeV. It also publishes the same limits from two selections (ANN and cut-based). This allows a direct comparison of what a selection does to the expected limit: 1.45–1.93× in σ×B (inference, HEPData 129151; see [[ml-in-hep-analysis]]).
+
 ## Related
-[[profile-likelihood-ratio]] · [[look-elsewhere-effect]] · [[signal-strength]] · [[systematic-uncertainty-dominance]] · [[atlas-same-sign-ww-jj-2024]] · [[georgi-machacek-model]] · [[cms-charged-higgs-vbf-vv-2021]]
+[[profile-likelihood-ratio]] · [[look-elsewhere-effect]] · [[signal-strength]] · [[systematic-uncertainty-dominance]] · [[atlas-same-sign-ww-jj-2024]] · [[georgi-machacek-model]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-resonant-wz-lvll-2023]] · [[heavy-vector-triplet]]

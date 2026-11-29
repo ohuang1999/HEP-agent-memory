@@ -3,8 +3,8 @@ title: ML and agents in HEP analysis
 type: concept
 tags: [bridge, ml, agents, hep, automation]
 created: 2026-08-19
-updated: 2026-09-30
-sources: [afik-munoz-de-nova-tops-entanglement-2021, atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026, atlas-same-sign-ww-jj-2024, atlas-charged-higgs-vbf-combination-2024]
+updated: 2026-11-29
+sources: [afik-munoz-de-nova-tops-entanglement-2021, atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026, atlas-same-sign-ww-jj-2024, atlas-charged-higgs-vbf-combination-2024, atlas-resonant-wz-lvll-2023]
 confidence: low
 ---
 
@@ -179,5 +179,22 @@ And it exposes a *specific* thing an agent should catch that the humans did not:
 - **A small ANN as a region definer.** A binary classifier (H± signal vs QCD+EW WZjj) with a score cut at 0.82 defines the H± SR, and the events below the cut become the QCD WZjj CR (per the source). Here the classifier sets the region boundaries rather than supplying the fit observable. The fit observable is still the physics variable m_WZ.
 - **Combination as an agent task.** The new work beyond the two input papers is region orthogonality (one CR dropped for overlapping an SR), deciding which uncertainties are correlated, and one joint fit. The inputs are fixed, the checks are mechanical, and the published per-channel curves give a known answer to compare against. This is a narrower and safer target than analysis design.
 
+## The price of an ML selection, measured (2023)
+
+[[atlas-resonant-wz-lvll-2023]] is the WZ-side input to the combination above. It publishes the same VBF search twice: once with the ANN SR and once with a cut-based SR (m_jj > 500 GeV, |Δy_jj| > 3.5). The cut-based version is described as existing "to facilitate reinterpretations of our results outside the ATLAS Collaboration" (per the source). Both sets of limits are on HEPData 129151, so the trade-off can be read off directly *(numbers from HEPData; reading is inference)*:
+
+| | ANN SR | cut-based SR |
+|---|---|---|
+| GM A×ε at 375 GeV | 4.64% | 7.0% |
+| Background (post-fit) | 61 | 382 |
+| Expected σ×B, cut-based / ANN | 1 | **1.45–1.93** (GM), 1.20–1.51 (VBF W′) |
+| Expected sin θ_H, cut-based / ANN | 1 | 1.20–1.39 |
+| Reinterpretable without the collaboration | no | yes |
+
+- **What the network buys:** about 1.5–1.9× in cross-section reach, equivalent to roughly 2–3× the luminosity in a statistics-limited search *(inference, from L ∝ (limit ratio)²)*. It does this by keeping about two-thirds of the signal at about one-sixth of the background.
+- **What it costs:** the ANN is not released, so nobody outside ATLAS can apply this selection to a new model. The collaboration paid for a whole second analysis (CR, fit, limits, four figures) to restore that. A released network (ONNX, or a [[hepdata]]-attached model) would make the second analysis unnecessary. This is a concrete argument for shipping models with results.
+- **The two selections do not tell the same story about the excess.** The ANN SR has 12 events vs 4.6 background at m_WZ 350–390 GeV. The cut-based bin 350–400 GeV has 38 vs 37.5. A more powerful selection is also a different selection, so a feature that appears in only one of them needs the overlap between the two to interpret. That overlap is not published. See [[georgi-machacek-model]].
+- **Training choices worth copying.** One network trained on all signal masses pooled, one cut tuned at the hardest (lowest) mass point, and a check that per-mass trainings do not help. The network is reused for a second signal model (HVT W′) on the grounds of similar kinematics. This minimises the number of decisions to audit.
+
 ## Related
-[[benchmarking-agent-memory-in-hep]] · [[systematic-uncertainty-dominance]] · [[hepdata]] · [[root-roofit]] · [[trexfitter]] · [[atlas-experiment]] · [[atlas-higgs-run2-combination-2022]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[heavy-flavour-tagging]] · [[dexter]] · [[exotic-higgs-decays]] · [[look-elsewhere-effect]] · [[cls-limit-setting]] · [[unfolding]] · [[fast-detector-simulation]] · [[monte-carlo-generator-stack]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet]] · [[hybrid-pretraining-with-simulation-labels]] · [[weakly-supervised-anomaly-detection]] · [[significance-improvement-characteristic]] · [[cms-open-data]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]] · [[atlas-same-sign-ww-jj-2024]] · [[vector-boson-scattering]] · [[effective-field-theory]]
+[[benchmarking-agent-memory-in-hep]] · [[systematic-uncertainty-dominance]] · [[hepdata]] · [[root-roofit]] · [[trexfitter]] · [[atlas-experiment]] · [[atlas-higgs-run2-combination-2022]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[heavy-flavour-tagging]] · [[dexter]] · [[exotic-higgs-decays]] · [[look-elsewhere-effect]] · [[cls-limit-setting]] · [[unfolding]] · [[fast-detector-simulation]] · [[monte-carlo-generator-stack]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet]] · [[hybrid-pretraining-with-simulation-labels]] · [[weakly-supervised-anomaly-detection]] · [[significance-improvement-characteristic]] · [[cms-open-data]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]] · [[atlas-same-sign-ww-jj-2024]] · [[vector-boson-scattering]] · [[effective-field-theory]] · [[atlas-resonant-wz-lvll-2023]] · [[heavy-vector-triplet]]
