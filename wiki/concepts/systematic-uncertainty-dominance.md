@@ -3,8 +3,8 @@ title: Systematic uncertainty dominance
 type: concept
 tags: [hep, statistics, methods, frontier]
 created: 2026-08-19
-updated: 2026-09-15
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-28
+sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021]
 confidence: medium
 ---
 
@@ -102,5 +102,30 @@ buys a lot for a classifier's response to JES and much less for a combinatorial 
 
 Still, the direction matters for this page's central claim. If precision is limited by systematics rather than data, then *methods that reduce a measurement's sensitivity to nuisance directions* are a route past the wall that more luminosity cannot buy — and pretraining is now a demonstrated instance of one. See [[foundation-models-in-hep]].
 
+## A fourth regime: a mature measurement that is still statistics-limited (2024)
+
+[[atlas-same-sign-ww-jj-2024]] is a full-Run-2 ATLAS measurement with a complete systematic model, and it is **statistics-dominated**: data stat 7.4% vs experimental ⊕ modelling 6.4% on σ_EW (Table 4, 9.8% total). The largest systematic terms are data-driven backgrounds, not calibration:
+
+| Term | Impact |
+|---|---|
+| Non-prompt leptons (fake factors) | 3.4% |
+| QCD W±W±jj shower/scale/PDF | 2.6% |
+| JES/JER, luminosity, EW QCD-corrections | 1.9% each |
+| MC statistics ("model statistical") | 1.8% |
+| WZ m_jj reweighting | 1.5% |
+
+This fits the "what the sensitivity rests on" row for rare final states, but it is also a *mature* analysis (second full iteration). So it confirms the correction above: maturity is not the axis. Its next bottleneck is a **data-driven background method** (fake factors), a fourth kind after calibration, taggers and robustness *(inference)*.
+
+## The regime depends on the hypothesis, not only the analysis (2021)
+
+[[cms-charged-higgs-vbf-vv-2021]] (Table 2) gives the uncertainty on μ from one fit under two Asimov hypotheses:
+
+| Hypothesis | Stat | Syst | Largest syst term |
+|---|---|---|---|
+| Background only (μ = 0) | 0.021 | 0.016 | W±W±/WZ rate 0.014 |
+| GM signal, s_H = 1, m = 500 GeV (μ = 1) | 0.044 | **0.078** | **signal-rate theory 0.064**, lepton measurement 0.033 |
+
+The same analysis is **statistics-limited for exclusion and systematics-limited for measuring a discovered signal**, and the systematic that takes over is the signal's own cross-section prediction. Background-side systematics partly cancel between signal and control regions; signal-side ones do not. So "is this analysis systematics-dominated?" is ill-posed without naming the hypothesis (inference).
+
 ## Related
-[[profile-likelihood-ratio]] · [[ml-in-hep-analysis]] · [[lhc]] · [[simplified-template-cross-sections]] · [[unfolding]] · [[fast-detector-simulation]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[foundation-models-in-hep]] · [[heavy-flavour-tagging]] · [[cls-limit-setting]] · [[significance-improvement-characteristic]]
+[[profile-likelihood-ratio]] · [[ml-in-hep-analysis]] · [[lhc]] · [[simplified-template-cross-sections]] · [[unfolding]] · [[fast-detector-simulation]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[foundation-models-in-hep]] · [[heavy-flavour-tagging]] · [[cls-limit-setting]] · [[significance-improvement-characteristic]] · [[atlas-same-sign-ww-jj-2024]] · [[cms-charged-higgs-vbf-vv-2021]]

@@ -51,6 +51,11 @@ tools/wiki-episode episode ep-0003-foo "Title"   # new episode page
 tools/wiki-episode recipe  <task> r-0003 "Title" # new recipe page
 tools/playbook-apply upvote P-014 ep-0003        # vote arithmetic + decay rule
 tools/playbook-apply audit                       # firewall + dead-entry check
+
+tools/wiki-context --mode independent --task tt2l-quantum-correlation --budget 100000
+                                                 # the retrieval protocol for *consuming*
+                                                 # agents; see RETRIEVAL.md. Exit 3 = the
+                                                 # wiki is unusable and the consumer must stop
 ```
 
 ## Getting started

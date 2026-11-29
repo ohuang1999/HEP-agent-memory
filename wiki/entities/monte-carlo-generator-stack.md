@@ -4,8 +4,8 @@ type: entity
 kind: framework
 tags: [hep, simulation, software, tooling, automation]
 created: 2026-08-23
-updated: 2026-09-08
-sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-28
+sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021]
 confidence: high
 ---
 
@@ -75,5 +75,31 @@ This is the gap between "a generator chain good enough for a projection" and "a 
 
 That inverts the usual dependency and is worth recording as a pattern: here the simulation is checked *against* a known answer rather than being the source of the answer. Every other source in this wiki runs the chain in the other direction, where — as this page notes — a wrong configuration yields a plausible number rather than an error. A closed-form result over a restricted phase space is the one cheap oracle the stack admits *(inference)*.
 
+## Parton-shower recoil as a physics choice (VBS, 2024)
+
+[[atlas-same-sign-ww-jj-2024]] shows a generator setting that is not a default and changes the physics:
+- Pythia's default p_T-ordered ISR hands the recoil to the whole final state. That puts **too much radiation in the central rapidity region** for VBS, exactly where the rapidity-gap observables (N_gap-jets, ξ_j3) live. The fix is the **dipole-recoil** scheme. Herwig 7 is run in dipole-shower mode as the nominal choice.
+- The signal is generated as **separate coupling orders** (EW O(α⁶), Int O(α⁵α_s), QCD O(α⁴α_s²)) with MG5_aMC 2.6.7 at LO. EFT samples are separate SM/interference/quadratic/cross-term samples.
+- **Scale choice is a ~20% systematic.** Two MG5 samples of the same EW process, differing only in μ_R/μ_F (√(p_T^j1 p_T^j2) vs ½Σm_T), differ by ~20% in SR yield and by 40% in the top m_ℓℓ bin. The difference is assigned as an uncertainty.
+- LO EW has **zero μ_R variation**, because there is no α_s at matrix-element level. A generator comparison (Sherpa vs MG5) stands in for the missing scale uncertainty.
+
+Automation note *(inference)*: each of these is a config line with a physics consequence that someone had to know about. That is the case for encoding generator lore as checkable rules rather than folklore.
+
+## Three years, three configurations (CMS, 2021)
+
+[[cms-charged-higgs-vbf-vv-2021]] needs **three sets of every sample**, one per data-taking year, and the stack differs by year:
+
+| | 2016 | 2017–2018 |
+|---|---|---|
+| Pythia | 8.226 | 8.230 |
+| UE tune | CUETP8M1 | CP5 |
+| PDF (signal) | NNPDF 2.3 LO | NNPDF 3.1 NNLO |
+| PDF (background) | NNPDF 3.0 NLO | NNPDF 3.1 NNLO |
+| MG5_aMC for ttV/VVV | 2.2.2 | 2.4.2 |
+
+Signal: MG5_aMC 2.4.2 at LO, normalised to NNLO GM cross sections. EW W±W±/WZ: LO O(α⁶), then normalised with NLO QCD+EW corrections (−10 to −15%). QCD WZ: MLM-merged up to 3 partons, normalised to NNLO. tZq in the four-flavour scheme; b-initiated EW WZ is removed to avoid double counting it. Detector simulation is Geant4, not Delphes.
+
+*(inference)* The per-year configuration table is exactly the kind of state an automated pipeline must track explicitly. A sample generated with the wrong year's tune is not an error; it is a plausible, slightly wrong number.
+
 ## Related
-[[fast-detector-simulation]] · [[unfolding]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[severi-quantum-tops-entanglement-2022]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[hybrid-pretraining-with-simulation-labels]] · [[afik-munoz-de-nova-tops-entanglement-2021]]
+[[fast-detector-simulation]] · [[unfolding]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[severi-quantum-tops-entanglement-2022]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[hybrid-pretraining-with-simulation-labels]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[atlas-same-sign-ww-jj-2024]] · [[vector-boson-scattering]] · [[cms-charged-higgs-vbf-vv-2021]]

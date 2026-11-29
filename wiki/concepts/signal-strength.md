@@ -3,8 +3,8 @@ title: Signal strength (μ)
 type: concept
 tags: [hep, statistics, measurement]
 created: 2026-08-19
-updated: 2026-08-30
-sources: [atlas-higgs-run2-combination-2022, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-28
+sources: [atlas-higgs-run2-combination-2022, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021]
 confidence: high
 ---
 
@@ -36,5 +36,11 @@ Two habits from that source are worth noting because they are invisible in a quo
 - **Free-floating normalisations** for the dominant backgrounds (Z+jets 1.04–1.18; tt̄ 0.96–1.03; tt̄+≥1b 0.87–1.17; tt̄+≥1B 1.08–1.39) are μ-like parameters too, constrained by control regions rather than by theory. A limit is quoted against a background whose rate was measured, not predicted.
 - Those tt̄ heavy-flavour normalisations carry **65–80% uncertainties** — the single largest admission in that paper about how poorly the theory rate is known.
 
+## μ is not robust to what else floats (2024)
+
+In [[atlas-same-sign-ww-jj-2024]], μ_EW(W±W±jj) = **1.15 ± 0.11** (quadrature of the quoted components) in the SM fit. The same data fitted with an H±± at 450 GeV added give **0.79 ± 0.15**. The fitted background normaliser μ_WZ^QCD = 0.67 is also far from 1. A signal strength is conditional on the full fit model; quoting it without the model is quoting half a result.
+
+The CMS counterpart ([[cms-charged-higgs-vbf-vv-2021]]) makes the opposite choice: the SM W±W± and WZ processes are **held to their predictions** and vary only within their uncertainties, with μ reserved for the H5 signal. That removes the ATLAS degeneracy by assumption rather than by data. A signal can no longer be absorbed by a floating μ_EW, but a mismodelled SM shape can no longer be absorbed either, and it goes straight into the signal (inference).
+
 ## Related
-[[kappa-framework]] · [[profile-likelihood-ratio]] · [[cls-limit-setting]] · [[simplified-template-cross-sections]] · [[atlas-higgs-run2-combination-2022]] · [[atlas-exotic-higgs-4b-6b-2025]]
+[[kappa-framework]] · [[profile-likelihood-ratio]] · [[cls-limit-setting]] · [[simplified-template-cross-sections]] · [[atlas-higgs-run2-combination-2022]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[atlas-same-sign-ww-jj-2024]]

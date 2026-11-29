@@ -236,6 +236,9 @@ b
 b
 Z
 (c)
+
+![Figure 1](assets/atlas-exotic-higgs-2025-fig1.png)
+
 Figure 1: Representative Feynman diagrams for 𝑍𝐻production with the (a) 𝐻→2𝑎→4𝑏, (b) 𝐻→𝑎1𝑎2 →4𝑏,
 and (c) 𝐻→𝑎1𝑎2 →3𝑎1 →6𝑏processes considered in this search.
 case of high-mass and high-𝑝T jets. The merged 𝑎→𝑏¯𝑏jet from the decay products of a Higgs boson have
@@ -703,6 +706,9 @@ light jet
 (1 b-object)
 (1 b-object)
 (not a b-object)
+
+![Figure 2](assets/atlas-exotic-higgs-2025-fig2.png)
+
 Figure 2: Schematic overview summarizing the heavy-flavor algorithms used and the criteria used to define the
 𝑏-objects.
 4.8 Missing transverse momentum
@@ -924,6 +930,9 @@ pred
 1-object 3
 1-object 4
 / boson
+
+![Figure 3](assets/atlas-exotic-higgs-2025-fig3.png)
+
 Figure 3: Diagram of the NN used for an example of a quadruplet selection showing the case of a hypothesis with
 𝐵-jets, 𝑏-jets, and soft-v. All filled blocks are dense multi-layer perceptrons (MLP) that share common weights
 between MLPs of the same color. The 𝑎-boson MLPs are parameterized as a function of the mass hypothesis 𝑚𝑎.
@@ -1020,6 +1029,9 @@ v
 v
 1-jet
 1-jet
+
+![Figure 4](assets/atlas-exotic-higgs-2025-fig4.png)
+
 Figure 4: Diagram depicting an example of how the NN selects a quadruplet. Each 𝑏-object is represented as an
 MLP (𝑏-object MLP). The 𝑎-boson is represented as a pairing between 𝑏-objects, which also corresponds to an
 MLP (𝑎-boson MLP). All physically motivated pairings are considered, including loop pairings representing merged
@@ -1173,6 +1185,9 @@ tt
 Other
 Uncertainty
 (b)
+
+![Figure 5](assets/atlas-exotic-higgs-2025-fig5.png)
+
 Figure 5: The quadruplet selection score ˆ𝑦𝑚𝑎
 pred distribution assuming the signal hypothesis 𝑚𝑎= 25 GeV for the
 𝑏-object categories (a) 2𝐵and (b) 1𝐵2𝑏. Signal events for the 𝑚𝑎= 25 GeV mass hypothesis are also shown,
@@ -1706,6 +1721,9 @@ tt
 Other
 Uncertainty
 (c)
+
+![Figure 6](assets/atlas-exotic-higgs-2025-fig6.png)
+
 Figure 6: The kinematic distributions for events in the 1𝐵2𝑏signal region assuming the 𝑎-boson signal mass
 hypothesis 𝑚𝑎= 25 GeV: (a) the reduced mass of the reconstructed Higgs boson, (b) the reduced mass of the
 reconstructed 𝑎1-boson, and (c) the reduced mass of the reconstructed 𝑎2-boson. The SM background is compared
@@ -1906,6 +1924,9 @@ Sum of the pseudo-continuous b-tagging scores
 1.0
 1.1
 Data / Pred.
+
+![Figure 7](assets/atlas-exotic-higgs-2025-fig7.png)
+
 Figure 7: Comparison of data and simulation for the sum of the PC 𝑏-tagging score of all jets per event, after applying
 a correction to account for the different fractions of 𝑡¯𝑡components with additional heavy-flavor jets. The lower panel
 shows the ratio of the observed to the estimated SM background. The shaded area represents the combination of
@@ -2078,6 +2099,9 @@ p
 1.4
 Data / Pred.
 (b)
+
+![Figure 8](assets/atlas-exotic-higgs-2025-fig8.png)
+
 Figure 8: Comparison of data and simulation for (a) 𝐻T distribution used for the modeling of the 𝑡¯𝑡background and
 (b) 𝑝𝑍
 T distribution used for the modeling of the 𝑍+jets background, after applying corrections. The lower panels
@@ -2147,6 +2171,9 @@ C
 min Δq(⇢miss
 T
 , 0)
+
+![Figure 9](assets/atlas-exotic-higgs-2025-fig9.png)
+
 Figure 9: Diagram of the four regions used in the “ABCD” method to estimate the QCD multijet background for the
 0ℓchannel. The regions A* and B* are used to validate the estimate and derive uncertainties.
 dominant background predictions to data. The 2ℓCR is used to normalize the 𝑍+ HF background that has
@@ -2496,6 +2523,9 @@ single-top
 diboson
 QCD
 Uncertainty
+
+![Figure 10](assets/atlas-exotic-higgs-2025-fig10.png)
+
 Figure 10: Observed yields for the signal and control regions in the 0ℓchannel after the background-only fit to
 data. The signal for the 𝑚𝑎= 12 GeV and 25 GeV mass hypotheses are overlaid (dashed line) assuming a branching
 fraction B(𝐻→2𝑎→4𝑏) = 1 and the SM rate of production of Higgs bosons. The lower panels show the ratio of
@@ -2629,6 +2659,9 @@ tt
 Other
 Uncertainty
 (b)
+
+![Figure 11](assets/atlas-exotic-higgs-2025-fig11.png)
+
 Figure 11: Observed yields for the signal and control regions in the 2ℓchannel for the (a) 𝑚𝑎= 12 GeV mass
 hypothesis and the (b) 𝑚𝑎= 25 GeV mass hypothesis after the background-only fit to data. The signal is overlaid
 (dashed line) assuming a branching fraction B(𝐻→2𝑎→4𝑏) = 1 and the SM rate of production of Higgs bosons.
@@ -2878,6 +2911,9 @@ tt
 Other
 Uncertainty
 (e)
+
+![Figure 12](assets/atlas-exotic-higgs-2025-fig12.png)
+
 Figure 12: Observed yields for the signal regions in the 2ℓchannel for the 𝑚𝑎= 25 GeV mass hypothesis after the
 background-only fit to data in the (a) 2𝐵, (b) 1𝐵2𝑏, (c) 1𝐵1𝑏1v, (d) 4𝑏, and (e) 3𝑏1v regions. The signal is overlaid
 (dashed line) assuming a branching fraction B(𝐻→2𝑎→4𝑏) = 1 and the SM rate of production of Higgs bosons.
@@ -3034,6 +3070,9 @@ tt
 Other
 Uncertainty
 (b)
+
+![Figure 13](assets/atlas-exotic-higgs-2025-fig13.png)
+
 Figure 13: Observed yields for the signal and control regions in the 2ℓchannel after the background-only fit to data
 for signals with two new particles for the case (a) (𝑚𝑎1, 𝑚𝑎2) = (20, 30) GeV, which gives rise to a signal with 4𝑏in
 the final state, and (b) (𝑚𝑎1, 𝑚𝑎2) = (30, 80) GeV, which gives rise to a signal with 6𝑏in the final state. The signal
@@ -3220,6 +3259,9 @@ Expected ± 1σ
 Expected ± 2σ
 Resolved, 36.1 f −1
 Me−ged, 36.1 f −1
+
+![Figure 14](assets/atlas-exotic-higgs-2025-fig14.png)
+
 Figure 14: The observed (solid) 95% CL upper limits on 𝜎(𝑍𝐻)/𝜎SM(𝑍𝐻) × B(𝐻→2𝑎→4𝑏) as a function of
 𝑚𝑎and the expected (dashed) limits under the background-only hypothesis showing the 0ℓand 2ℓseparately and
 their combination. The vertical dashed line at 30 GeV indicates the transition point and for higher masses only the 2ℓ
@@ -3283,6 +3325,9 @@ ATLAS
  = 13 TeV, 140 fb
 s
 (b)
+
+![Figure 15](assets/atlas-exotic-higgs-2025-fig15.png)
+
 Figure 15: The observed (solid) 95% CL upper limits on (a) 𝜎(𝑍𝐻)/𝜎SM(𝑍𝐻) × B(𝐻→𝑎1𝑎2 →4𝑏) and (b)
 𝜎(𝑍𝐻)/𝜎SM(𝑍𝐻) × B(𝐻→𝑎1𝑎2 →6𝑏) for different signal mass hypotheses (𝑚𝑎1, 𝑚𝑎2). The inner and outer
 shaded bands show the ±1𝜎and ±2𝜎uncertainties of the expected limits.

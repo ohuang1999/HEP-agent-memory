@@ -4,8 +4,8 @@ type: entity
 kind: experiment
 tags: [hep, detector, atlas]
 created: 2026-08-19
-updated: 2026-08-30
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-30
+sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, atlas-charged-higgs-vbf-combination-2024]
 confidence: high
 ---
 
@@ -49,5 +49,14 @@ Outside phenomenology treats ATLAS as a **parameterised response function**: [[s
 
 Run 2 as used here is **140 fb⁻¹** (2015–2018), the number quoted by the newer source; older pages here say 139 fb⁻¹ — the difference is the luminosity re-calibration, not a different dataset.
 
+## As an electroweak measurement machine (2024)
+
+[[atlas-same-sign-ww-jj-2024]] is the first ATLAS source in the wiki that *measures* an SM process differentially, not a Higgs coupling fit and not a search. Detector points it leans on:
+- **Electron charge identification** is a limiting factor for same-sign dilepton final states. A BDT charge selector on shower-shape and track–cluster variables keeps 99.4% (95%) of correct-charge electrons and rejects 83% (92%) of wrong-charge ones in the barrel (endcap). The ee channel is also restricted to |η| < 1.37, where there is less material and fewer conversions.
+- **Forward jets to |η| = 4.5.** The two VBS tagging jets are the signature, so forward calorimetry is essential ([[vector-boson-scattering]]).
+- Luminosity uncertainty 1.7% (LUCID-2) for the 139 fb⁻¹ Run-2 dataset; mean pile-up 33.7.
+
+[[atlas-charged-higgs-vbf-combination-2024]] (2024) re-fits that search together with the H± → WZ search at the recalibrated **140.1 ± 1.2 fb⁻¹**. Its H±± numbers shift slightly from the standalone paper (see its Contradictions).
+
 ## Related
-[[lhc]] · [[cern]] · [[cms-experiment]] · [[higgs-boson]] · [[hepdata]] · [[root-roofit]] · [[dexter]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[fast-detector-simulation]] · [[severi-quantum-tops-entanglement-2022]]
+[[lhc]] · [[cern]] · [[cms-experiment]] · [[higgs-boson]] · [[hepdata]] · [[root-roofit]] · [[dexter]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[fast-detector-simulation]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-same-sign-ww-jj-2024]] · [[atlas-charged-higgs-vbf-combination-2024]] · [[vector-boson-scattering]]

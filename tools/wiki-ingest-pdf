@@ -71,6 +71,8 @@ doc = fitz.open(pdf_path)
 
 # Caption forms seen in HEP PDFs: "Figure 2:", "FIG. 2.", "Fig. 2:"
 CAPTION = re.compile(r'^\s*(?:Figure|FIG\.?|Fig\.?)\s*(\d+)\s*[.:]')
+# Same pattern for scanning a whole page's text: ^ must anchor at every line, not just the page start.
+CAPTION_ML = re.compile(CAPTION.pattern, re.M)
 
 
 def clean(text):
@@ -83,6 +85,20 @@ def clean(text):
         ch for ch in text
         if ch in "\n\t" or not unicodedata.category(ch).startswith("C")
     )
+
+
+SETEXT = re.compile(r'^( {0,3})([=-]+[ \t]*)$', re.M)
+
+
+def escape_setext(text):
+    """Escape lines that are only '=' or '-' so Markdown does not read them as
+    setext heading underlines.
+
+    A display equation split by the text layer leaves a lone '=' on its own
+    line, which turns the whole preceding paragraph into an H1 (page 19 of
+    raw/2024-04-atlas-same-sign-ww-jj.md rendered that way).
+    """
+    return SETEXT.sub(r'\1\\\2', text)
 
 
 def caption_rects(page):
@@ -161,10 +177,47 @@ def artwork(page):
             and e.width < pr.width * 1.01 and e.height < pr.height * 1.01]
 
 
+_BODY = {}
+def body_font(doc):
+    """(font, size) carrying the most characters in the document — the body text."""
+    key = id(doc)
+    if key not in _BODY:
+        c = {}
+        for pg in doc:
+            for b in pg.get_text("dict")["blocks"]:
+                for l in b.get("lines", []):
+                    for sp in l["spans"]:
+                        k = (sp["font"], round(sp["size"], 1))
+                        c[k] = c.get(k, 0) + len(sp["text"])
+        _BODY[key] = max(c, key=c.get) if c else (None, 0)
+    return _BODY[key]
+
+
+def is_prose(block, body):
+    spans = [sp for l in block.get("lines", []) for sp in l["spans"]]
+    text = " ".join(sp["text"] for sp in spans)
+    if len(text.split()) < 20:
+        return False
+    chars = sum(len(sp["text"]) for sp in spans) or 1
+    in_body = sum(len(sp["text"]) for sp in spans
+                  if sp["font"] == body[0] and abs(sp["size"] - body[1]) <= 0.5)
+    lines = [" ".join(sp["text"] for sp in l["spans"]) for l in block.get("lines", [])]
+    long_lines = sum(map(len, lines)) / max(len(lines), 1) >= 70
+    return in_body / chars >= 0.6 or long_lines
+
+
+
 def figure_rect(page, cap_rect, all_caps, gap=26):
     """Grow a cluster of artwork upward from just above the caption."""
     pr = page.rect
-    full_width = cap_rect.width > 0.62 * pr.width
+    # A short caption is not evidence of a single-column figure: on a single-column page
+    # a one-line caption ("Figure 1: ... (a) X and (b) Y states.") is narrower than its
+    # artwork, and clipping to it cut panel (b) off atlas-hpm-vbf-2024-fig1. The column
+    # restriction only means something when the page's prose actually runs in two columns.
+    prose_w = [fitz.Rect(b["bbox"]).width for b in page.get_text("dict")["blocks"]
+               if b.get("type") == 0 and is_prose(b, body_font(page.parent))]
+    one_column_page = any(w > 0.55 * pr.width for w in prose_w)
+    full_width = one_column_page or cap_rect.width > 0.62 * pr.width
     col = (cap_rect.x0, cap_rect.x1)
     cands = []
     for e in elements(page):
@@ -182,9 +235,21 @@ def figure_rect(page, cap_rect, all_caps, gap=26):
     if not cands:
         return None
     cands.sort(key=lambda r: r.y1, reverse=True)
+    # Body prose directly above a figure can sit inside `gap` of its topmost label
+    # (Feynman-diagram vertex labels are text blocks), and the crop then swallows
+    # the paragraph — this happened to atlas-ssww-2024-fig1. A block of prose is
+    # the figure's upper boundary, whatever the gap.
+    # Prose = set in the document's body font, not merely many words: a plot legend
+    # has 20+ words too. Line length alone fails in two-column papers (~50 chars/line
+    # in severi-2022, below any cutoff that also spares ATLAS legends), so the primary
+    # test is font name + size against the body font; long lines remain a fallback.
+    prose = [fitz.Rect(b["bbox"]) for b in page.get_text("dict")["blocks"]
+             if b.get("type") == 0 and is_prose(b, body_font(page.parent))]
     box = fitz.Rect(cands[0])
     for e in cands[1:]:
         if box.y0 - e.y1 > gap:                          # vertical break -> top of figure
+            break
+        if any((e & r).get_area() >= 0.8 * e.get_area() for r in prose if e.intersects(r)):
             break
         box |= e
     if not full_width:
@@ -193,7 +258,7 @@ def figure_rect(page, cap_rect, all_caps, gap=26):
     return box
 
 
-pages = [clean(p.get_text()) for p in doc]
+pages = [escape_setext(clean(p.get_text())) for p in doc]
 
 # figure number -> page index of the page carrying its caption
 fig_page, fig_file, failed, suspect = {}, {}, [], []
@@ -245,7 +310,7 @@ body = []
 for i, text in enumerate(pages):
     body.append(f"\n===== PAGE {i + 1} =====")
     marks = []
-    for m in CAPTION.finditer(text):
+    for m in CAPTION_ML.finditer(text):
         fig = int(m.group(1))
         if fig in fig_file and fig_page[fig] == i:
             marks.append((m.start(), fig))
@@ -274,7 +339,8 @@ data:
 assets: {prefix}
 extraction: |
   Text layer of the PDF ({len(doc)} pages), extracted with PyMuPDF via
-  tools/wiki-ingest-pdf at {dpi} dpi. Control characters stripped.
+  tools/wiki-ingest-pdf at {dpi} dpi. Control characters stripped; lines of
+  only "=" or "-" backslash-escaped so they do not render as headings.
   Figures {figs or '(none detected)'} located by caption and cropped to the
   artwork itself, one file per figure, in raw/assets/{prefix}-figN.png, linked
   inline above each caption. Read them during ingest and record what you got

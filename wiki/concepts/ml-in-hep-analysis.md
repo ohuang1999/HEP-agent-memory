@@ -3,8 +3,8 @@ title: ML and agents in HEP analysis
 type: concept
 tags: [bridge, ml, agents, hep, automation]
 created: 2026-08-19
-updated: 2026-09-08
-sources: [afik-munoz-de-nova-tops-entanglement-2021, atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026]
+updated: 2026-09-30
+sources: [afik-munoz-de-nova-tops-entanglement-2021, atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026, atlas-same-sign-ww-jj-2024, atlas-charged-higgs-vbf-combination-2024]
 confidence: low
 ---
 
@@ -164,5 +164,20 @@ And it exposes a *specific* thing an agent should catch that the humans did not:
 
 **3. A caution for any agent reading across this literature.** The symbol **D** means two different things four years apart — tr[C]/3 with threshold −1/3 here, |C_kk + C_rr| − C_nn with threshold 1 in the 2026 papers — and "ΔD" figures are quoted against both. An agent synthesising precision claims across these sources without checking the definition would produce a confident, wrong comparison. Notation drift within a single observable's literature is a concrete failure mode for automated literature synthesis, and this is the wiki's first worked example of it *(inference)*.
 
+## A measurement with a reinterpretation layer attached (2024)
+
+[[atlas-same-sign-ww-jj-2024]] adds two things to this page *(all inference unless cited)*:
+
+- **ML where it is least visible.** The only ML in the analysis is a BDT electron charge selector (plus standard DL1r b-tagging). It is small, but its *calibration* uncertainty then sets the charge-misID background uncertainty (40%). This is a second instance of the calibratability rule from [[heavy-flavour-tagging]].
+- **Surface #2 becomes checkable in the other direction.** HEPData 141650 ships unfolded spectra, correlations and a Rivet routine, so a *reinterpretation* agent (new EFT basis, new resonance model) has everything it needs without the collaboration. Reproducing the measurement itself is still blocked (no code, no likelihood).
+- **A new candidate surface: data-driven background modules.** Four side-analyses (fake factors, charge-misID weighting, WZ m_jj reweighting, conversion normalisation) share one shape: define a region, derive a factor, propagate variations. The fake-factor estimate is the largest experimental uncertainty (3.4%). This is repetitive, rule-shaped and physics-critical, the same trade-off as surface #1.
+- **The multi-interpretation hazard.** One dataset yields an SM fit, an EFT fit and a resonance search, and all three respond to the same fluctuation ([[look-elsewhere-effect]]). An agent that tries interpretations until one is significant reproduces this at scale. The procedural lesson is to fix the set of interpretations before unblinding.
+
+## A combination is mostly bookkeeping (2024)
+
+[[atlas-charged-higgs-vbf-combination-2024]] shows two things *(inference unless cited)*:
+- **A small ANN as a region definer.** A binary classifier (H± signal vs QCD+EW WZjj) with a score cut at 0.82 defines the H± SR, and the events below the cut become the QCD WZjj CR (per the source). Here the classifier sets the region boundaries rather than supplying the fit observable. The fit observable is still the physics variable m_WZ.
+- **Combination as an agent task.** The new work beyond the two input papers is region orthogonality (one CR dropped for overlapping an SR), deciding which uncertainties are correlated, and one joint fit. The inputs are fixed, the checks are mechanical, and the published per-channel curves give a known answer to compare against. This is a narrower and safer target than analysis design.
+
 ## Related
-[[benchmarking-agent-memory-in-hep]] · [[systematic-uncertainty-dominance]] · [[hepdata]] · [[root-roofit]] · [[trexfitter]] · [[atlas-experiment]] · [[atlas-higgs-run2-combination-2022]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[heavy-flavour-tagging]] · [[dexter]] · [[exotic-higgs-decays]] · [[look-elsewhere-effect]] · [[cls-limit-setting]] · [[unfolding]] · [[fast-detector-simulation]] · [[monte-carlo-generator-stack]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet]] · [[hybrid-pretraining-with-simulation-labels]] · [[weakly-supervised-anomaly-detection]] · [[significance-improvement-characteristic]] · [[cms-open-data]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]]
+[[benchmarking-agent-memory-in-hep]] · [[systematic-uncertainty-dominance]] · [[hepdata]] · [[root-roofit]] · [[trexfitter]] · [[atlas-experiment]] · [[atlas-higgs-run2-combination-2022]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[heavy-flavour-tagging]] · [[dexter]] · [[exotic-higgs-decays]] · [[look-elsewhere-effect]] · [[cls-limit-setting]] · [[unfolding]] · [[fast-detector-simulation]] · [[monte-carlo-generator-stack]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet]] · [[hybrid-pretraining-with-simulation-labels]] · [[weakly-supervised-anomaly-detection]] · [[significance-improvement-characteristic]] · [[cms-open-data]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]] · [[atlas-same-sign-ww-jj-2024]] · [[vector-boson-scattering]] · [[effective-field-theory]]

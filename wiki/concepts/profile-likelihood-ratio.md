@@ -3,8 +3,8 @@ title: Profile likelihood ratio
 type: concept
 tags: [hep, statistics, methods]
 created: 2026-08-19
-updated: 2026-08-30
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-28
+sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021]
 confidence: high
 ---
 
@@ -49,5 +49,15 @@ Two things are worth noting. The null is a **hand-picked adversarial point** rat
 
 For turning q̃_μ into a published exclusion, see [[cls-limit-setting]]; for the multiplicity correction on the discovery side, [[look-elsewhere-effect]].
 
+## One likelihood, three observables (2024)
+
+[[atlas-same-sign-ww-jj-2024]] builds a single nuisance model (SR split by lepton flavour ee/eμ/μe/μμ, low-m_jj CR, one-bin WZ CR, and free μ_sig and μ_WZ^QCD) and reuses it with three different fit observables: **m_jj** for the cross section, **m_ℓℓ** for the EFT, and **m_T** for the H±± search. Two practical points:
+- **Interference scaling.** The EW–QCD interference template is scaled by √μ_EW, not μ, because it is linear in the EW amplitude.
+- **Wilks can fail.** The EFT test statistic develops a double minimum at low clipping scale, so a χ² assumption is least trustworthy exactly where zero looks excluded. The source cross-checks with pseudo-experiments and reports agreement ([[effective-field-theory]]).
+
+## Two-dimensional templates across two signal regions (2021)
+
+[[cms-charged-higgs-vbf-vv-2021]] fits one likelihood over 58 bins: m_T^VV × m_jj in 2D for each of two signal regions (W±W±: 8 × 4; WZ: 7 × 2) plus three 4-bin m_jj control regions. m_T separates resonance from continuum; m_jj separates VBF from everything else, so the 2D binning does both jobs in one fit instead of a cut. Normalisation uncertainties are log-normal and shape uncertainties Gaussian-constrained. The tZq and ZZ normalisations float freely, and the SM VBS processes are held to prediction within uncertainty. JES, JER and b-tagging nuisances are **decorrelated across the three data-taking years**, while lepton momentum scale is correlated.
+
 ## Related
-[[signal-strength]] · [[kappa-framework]] · [[systematic-uncertainty-dominance]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] · [[trexfitter]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[chsh-bell-inequality]] · [[spin-correlation-matrix]] · [[severi-quantum-tops-entanglement-2022]]
+[[signal-strength]] · [[kappa-framework]] · [[systematic-uncertainty-dominance]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] · [[trexfitter]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[chsh-bell-inequality]] · [[spin-correlation-matrix]] · [[severi-quantum-tops-entanglement-2022]] · [[atlas-same-sign-ww-jj-2024]] · [[effective-field-theory]] · [[cms-charged-higgs-vbf-vv-2021]]

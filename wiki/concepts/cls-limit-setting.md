@@ -3,8 +3,8 @@ title: CLs limit setting
 type: concept
 tags: [statistics, limits, searches]
 created: 2026-08-30
-updated: 2026-08-30
-sources: [atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-30
+sources: [atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024]
 confidence: high
 ---
 
@@ -42,5 +42,23 @@ Practical points from [[atlas-exotic-higgs-4b-6b-2025]]:
 
 Limit setting is the most fully automated step of a HEP analysis — [[trexfitter]] takes a configuration and emits limits, pulls, ranking plots, and impact tables without further human input. It is also, for that reason, the step least worth automating further. The human decisions upstream of it (region definition, which uncertainties to de-correlate, whether the asymptotic check passed) are where the judgement lives. See [[ml-in-hep-analysis]].
 
+## Limits on a model parameter, not only a cross section (2024)
+
+[[atlas-same-sign-ww-jj-2024]] quotes two limit curves from one fit: σ_VBF × B(H5±± → W±W±) in fb, and the **model parameter sin θ_H** of the [[georgi-machacek-model]], because the signal rate ∝ sin²θ_H. The second curve is only drawn to 1500 GeV, and a hatched region marks where Γ/m > 10% makes the model inconsistent, so part of the "allowed" plane is theoretically excluded independently of the data. Its EFT intervals are also profile-likelihood intervals via Wilks' theorem, not CLs, which shows the wiki's sources do not use one convention.
+
+## Two states, two ways to set the other to zero (2021)
+
+[[cms-charged-higgs-vbf-vv-2021]] fits H±± → W±W± and H± → WZ together, then quotes two kinds of limit from the same likelihood:
+- **Model-independent σ×B per state:** the other state's signal is set to zero.
+- **Model parameter s_H:** both states enter at once with their [[georgi-machacek-model]]-predicted NNLO rates.
+
+The two answers differ in what they assume, not in the data. A consumer comparing limits across experiments has to match not just the observable but *which other signals were allowed*. Case in point: ATLAS's H±±-only s_H limit and CMS's H±+H±± s_H limit have identical expected sensitivity at 500 GeV (0.239), with very different H±± σ×B sensitivity (inference, from both HEPData records). This source reports no pseudo-experiment check of the asymptotic approximation.
+
+## Headline ranges splice curves (2024)
+
+[[atlas-charged-higgs-vbf-combination-2024]] quotes "sin θ_H > 0.10–0.36 for 200–1500 GeV". Its HEPData record shows the **combined** curve ends at 1000 GeV (0.226), because the WZ channel stops there. The 0.36 is the **W±W±-only** limit at 1500 GeV. The combined observed range is 0.097–0.275 *(inference, from HEPData 153847)*. The same record publishes per-channel sin θ_H curves next to the combined one, so the gain from combining (6–18% over the better single channel in expected limit) can be read off directly. The asymptotic approximation was checked against pseudo-experiments.
+
+**Rule for a consumer:** before quoting a limit range from an abstract, check which curve each endpoint comes from.
+
 ## Related
-[[profile-likelihood-ratio]] · [[look-elsewhere-effect]] · [[signal-strength]] · [[systematic-uncertainty-dominance]]
+[[profile-likelihood-ratio]] · [[look-elsewhere-effect]] · [[signal-strength]] · [[systematic-uncertainty-dominance]] · [[atlas-same-sign-ww-jj-2024]] · [[georgi-machacek-model]] · [[cms-charged-higgs-vbf-vv-2021]]

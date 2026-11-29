@@ -3,8 +3,8 @@ title: Standard Model
 type: concept
 tags: [hep, theory]
 created: 2026-08-19
-updated: 2026-08-30
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-28
+sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024]
 confidence: high
 ---
 
@@ -31,5 +31,9 @@ Collider measurements are usually framed as tests of the SM against BSM alternat
 - [[higgs-self-coupling]] — untested
 - **[[exotic-higgs-decays]] into light hidden-sector scalars** — the direct search for what fills the B_u ≲ 12% gap. Constrained but not closed: [[atlas-exotic-higgs-4b-6b-2025]] sets 95% CL limits of 4–25% on σ(ZH)/σ_SM × B(H→2a→4b) with no excess, leaving 2.0–2.6σ global deviations that are consistent with the SM
 
+## The gauge sector at high energy
+
+The SM fixes the WWWW quartic coupling and requires Higgs exchange to keep longitudinal VV scattering unitary. [[vector-boson-scattering]] tests this directly. [[atlas-same-sign-ww-jj-2024]] measures EW W±W±jj at 2.92 ± 0.29 fb against 2.53 fb predicted (MG5_aMC+Herwig7, LO). The measurement is above every prediction but within uncertainty, and it constrains dimension-8 deviations ([[effective-field-theory]]).
+
 ## Related
-[[higgs-boson]] · [[kappa-framework]] · [[signal-strength]] · [[exotic-higgs-decays]] · [[top-quark]] · [[chsh-bell-inequality]] · [[quantum-entanglement-in-collider-events]]
+[[higgs-boson]] · [[kappa-framework]] · [[signal-strength]] · [[exotic-higgs-decays]] · [[top-quark]] · [[chsh-bell-inequality]] · [[quantum-entanglement-in-collider-events]] · [[atlas-same-sign-ww-jj-2024]] · [[vector-boson-scattering]] · [[effective-field-theory]]

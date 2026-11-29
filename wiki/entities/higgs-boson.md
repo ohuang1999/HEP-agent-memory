@@ -4,8 +4,8 @@ type: entity
 kind: particle
 tags: [hep, higgs, standard-model]
 created: 2026-08-19
-updated: 2026-08-30
-sources: [atlas-higgs-run2-combination-2022, evenet-foundation-model-2026]
+updated: 2026-09-28
+sources: [atlas-higgs-run2-combination-2022, evenet-foundation-model-2026, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021]
 confidence: high
 ---
 
@@ -65,5 +65,9 @@ A useful contrast with [[kappa-framework]] and [[simplified-template-cross-secti
 
 The physical reason the Higgs is such a good hidden-sector portal is its **width**: Γ_H ≈ 4 MeV, so a coupling far too small to appear anywhere else still buys a percent-level branching fraction (per [[atlas-exotic-higgs-4b-6b-2025]]). This is the same small width that makes the [[kappa-framework]]'s total-width degeneracy unavoidable — one fact, two consequences.
 
+## The Higgs as unitariser, and its extended siblings
+
+Beyond its own couplings, the Higgs enters [[vector-boson-scattering]] through s/t-channel exchange that cancels the high-energy growth of longitudinal VV amplitudes. In same-sign WW the s-channel Higgs diagram is SM-forbidden, so that slot is free for a doubly charged partner from an extended sector ([[georgi-machacek-model]]). [[atlas-same-sign-ww-jj-2024]] searched for one and found a 2.5σ-global excess at 450 GeV. The CMS search ([[cms-charged-higgs-vbf-vv-2021]]) sees no significant excess, but its limit does not exclude the ATLAS signal size. CMS also searches the singly charged partner H± → WZ.
+
 ## Related
-[[standard-model]] · [[kappa-framework]] · [[exotic-higgs-decays]] · [[higgs-self-coupling]] · [[signal-strength]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[top-quark]] — the fermion it couples to most strongly (*ttH*), and independently the collider's quantum-information substrate · [[evenet-foundation-model-2026]] · [[significance-improvement-characteristic]]
+[[standard-model]] · [[kappa-framework]] · [[exotic-higgs-decays]] · [[higgs-self-coupling]] · [[signal-strength]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[top-quark]] — the fermion it couples to most strongly (*ttH*), and independently the collider's quantum-information substrate · [[evenet-foundation-model-2026]] · [[significance-improvement-characteristic]] · [[atlas-same-sign-ww-jj-2024]] · [[vector-boson-scattering]] · [[georgi-machacek-model]]

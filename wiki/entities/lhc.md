@@ -4,8 +4,8 @@ type: entity
 kind: facility
 tags: [hep, accelerator]
 created: 2026-08-19
-updated: 2026-09-08
-sources: [afik-munoz-de-nova-tops-entanglement-2021, atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-28
+sources: [afik-munoz-de-nova-tops-entanglement-2021, atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021]
 confidence: medium
 ---
 
@@ -51,5 +51,11 @@ That the LHC is a *proton–proton* machine is not incidental to the quantum-inf
 
 The same source quotes **~5 × 10⁴** dilepton events surviving M_t̄t ∈ [2m_t, 450 GeV] at **139 fb⁻¹** including efficiency and acceptance — the yield estimate the >5σ claim rests on, borrowed from an existing ATLAS measurement rather than simulated.
 
+## Two Run-2 luminosity numbers in one wiki
+
+[[atlas-same-sign-ww-jj-2024]] uses **139 fb⁻¹ with a 1.7% uncertainty** (LUCID-2), from 2015–2018, mean pile-up 33.7 and single-lepton trigger thresholds of 20–26 GeV. [[atlas-exotic-higgs-4b-6b-2025]] uses 140 fb⁻¹, after the later luminosity recalibration. Same data, different vintage; do not combine them naively.
+
+CMS quotes its Run 2 as **137 fb⁻¹** (137 ± 2 in the text; 1.8% on the total after a later recalibration), per [[cms-charged-higgs-vbf-vv-2021]]. It differs from ATLAS's 139/140 fb⁻¹ (unsourced — inference: each detector recorded a different amount of good-quality data).
+
 ## Related
-[[cern]] · [[atlas-experiment]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[higgs-boson]] · [[higgs-self-coupling]] · [[top-quark]] · [[quantum-entanglement-in-collider-events]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]]
+[[cern]] · [[atlas-experiment]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[higgs-boson]] · [[higgs-self-coupling]] · [[top-quark]] · [[quantum-entanglement-in-collider-events]] · [[severi-quantum-tops-entanglement-2022]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[quantum-tomography]] · [[atlas-same-sign-ww-jj-2024]]

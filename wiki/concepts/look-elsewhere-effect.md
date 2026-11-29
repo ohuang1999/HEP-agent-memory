@@ -3,8 +3,8 @@ title: Look-elsewhere effect
 type: concept
 tags: [statistics, searches, multiple-testing]
 created: 2026-08-30
-updated: 2026-08-30
-sources: [atlas-exotic-higgs-4b-6b-2025]
+updated: 2026-09-30
+sources: [atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024]
 confidence: high
 ---
 
@@ -43,5 +43,40 @@ That defence is directly relevant to any agent proposed for analysis design *(in
 - [[cls-limit-setting]] — the exclusion-side companion; a limit scan has the same multiplicity but does not need a trials factor
 - [[profile-likelihood-ratio]] — supplies the local significance being corrected
 
+## A second case: one fluctuation, three interpretations (2024)
+
+[[atlas-same-sign-ww-jj-2024]] reports an H±± excess at 450 GeV of **3.3σ local → 2.5σ global** (p = 5.5×10⁻⁴ → 5.4×10⁻³), a 0.8σ correction across 23 mass points from 200 to 3000 GeV. CMS reports no significant excess ([[cms-charged-higgs-vbf-vv-2021]]), but its observed limit does not exclude the ATLAS best fit and it also fluctuates up at 500 GeV.
+
+This case adds something the first one did not. What is plausibly the same upward fluctuation, seen at m_T ≈ 300–400 GeV and m_ℓℓ ≈ 400 GeV, also appears as:
+1. the worst-modelled differential distribution (m_T, p = 0.043 EW / 0.012 inclusive), and
+2. four EFT coefficients whose zero value is "excluded" at clipping scales ≤ 0.7 TeV, because the clipped template happens to peak there.
+
+The trials factor covers the mass scan only. It does not cover the analysis choosing **three different interpretations** (SM shape, EFT, resonance) of one dataset, each of which can "find" the same bump. That is the multiplicity-beyond-mass point above, now with a published example *(inference: the paper ties the H±± excess to the m_T distribution, and the EFT islands to the m_ℓℓ ≈ 400 GeV fluctuation, but never links all three to each other or to a single set of events, and applies no cross-interpretation correction)*.
+
+Also: the observed limit peaks at 425 GeV (124.5 fb), while the local-p minimum is at 450 GeV (per HEPData Table 29). "Where the excess is" depends on which curve is read.
+
+## The cross-experiment trials factor (2021)
+
+A second experiment is the field's real look-elsewhere correction: an excess found by scanning in one dataset is tested at a fixed mass in another. [[cms-charged-higgs-vbf-vv-2021]] is that test for the ATLAS 450 GeV H±±, with two limits on how well it works here:
+- **Grid mismatch.** CMS has mass points at 400 and 500 GeV, not 450, so the "fixed-mass" test is an interpolation.
+- **Silence is not a number.** CMS quotes no local significance at any mass. A null search that shows only limit curves lets a reader see an upward fluctuation (obs above expected +1σ at 500 GeV) but not size it.
+
+*(inference)* For an agent, "the other experiment doesn't see it" should mean checking whether the other experiment's observed limit excludes the claimed signal size, not reading the prose. Here it does not.
+
+## Combining channels does not add significance by itself (2024)
+
+[[atlas-charged-higgs-vbf-combination-2024]] adds ATLAS's H± → WZ channel to the H±± → W±W± fit above. In the [[georgi-machacek-model]] the two signals must share a mass.
+
+| Fit | Best mass | Local | Global |
+|---|---|---|---|
+| WZ alone | 375 GeV | 2.8σ | 1.6σ |
+| W±W± alone (in the combination setup) | 450 GeV | 3.2σ | 2.5σ |
+| Combined | 375 GeV | 3.3σ | **2.5σ** |
+
+*(inference)*
+- Adding a second, independent channel with its own local 2.8σ moved the best mass and **did not raise the global significance**. The channels peak 75 GeV apart, so neither mass point gets both excesses at full strength.
+- This is the consistency test the model allows: a real degenerate H5 must appear in both channels at one mass. A combination is what makes that test quantitative, and here it came out neutral at best.
+- The W±W± local significance in this combination setup (3.2σ) differs from the standalone paper's 3.3σ. A 0.1σ shift from a control-region swap and luminosity update is a reminder that the third digit of a local significance is not robust.
+
 ## Related
-[[cls-limit-setting]] · [[profile-likelihood-ratio]] · [[significance-improvement-characteristic]] · [[ml-in-hep-analysis]]
+[[cls-limit-setting]] · [[profile-likelihood-ratio]] · [[significance-improvement-characteristic]] · [[ml-in-hep-analysis]] · [[atlas-same-sign-ww-jj-2024]] · [[georgi-machacek-model]] · [[effective-field-theory]] · [[cms-charged-higgs-vbf-vv-2021]]

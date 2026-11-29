@@ -45,6 +45,9 @@ wiki/
   playbook.md         procedural memory: transferable rules, read IN FULL at plan time
   _templates/         page skeletons — copy these
 tools/                wiki-search, wiki-lint, wiki-new, wiki-episode, wiki-ingest-pdf, playbook-apply (see below)
+  wiki-context        the retrieval entry point for *consuming* agents — see `## Consumers`
+  retrieval-slots.tsv the query vocabulary wiki-context hands consumers; curated here
+RETRIEVAL.md          the contract for agents that read this wiki (CLAUDE.md is for the one that writes it)
 ```
 
 ## Page conventions
@@ -207,6 +210,41 @@ Run `tools/wiki-lint`, then reason over what it can't see:
 - **gaps**: what should we read next? propose 3–5 concrete sources/questions.
 
 Report findings; fix the mechanical ones directly, ask before restructuring.
+
+## Consumers
+
+Other agents read this wiki — today `evenet-agent`'s `physics-planner`, which consults it
+before writing an analysis plan. **The retrieval mechanism they use is defined here, not in
+their prompts**: `RETRIEVAL.md` is the contract and `tools/wiki-context` is the entry point
+that enforces it. A consumer runs `wiki-context`, follows the protocol block it prints, and
+composes no search strategy of its own. When retrieval here improves, every consumer
+inherits it without being edited.
+
+This is the read side of the same firewall `### Reflect` builds on the write side. The mode
+gate (`independent` / `warm-start`, `## Failures`-only transfer) is **enforced by
+`wiki-context`**, which emits a scoped manifest — a prose instruction not to read a
+directory you have also told an agent to read entirely does not hold. Before this existed,
+the planner's own prompt said "read all of `wiki/` — every page", which swept in every
+episode and recipe: the write-side firewall was airtight and the read side was open.
+
+Maintaining this layer is part of maintaining the wiki:
+
+- **A new layer or a renamed directory changes `wiki-context`'s scope lists.** A layer the
+  tool does not name is a layer consumers cannot see, or one the mode gate does not cover.
+- **`tools/retrieval-slots.tsv` is curated here.** Add a slot when a consumer's output
+  schema grows a field this wiki can speak to; add terms when a real search missed
+  something the wiki held. Consumers report their empty slots; those reports are the
+  highest-yield maintenance signal this repo gets.
+- **Re-calibrate the chars/token constant in `wiki-context`** if the corpus changes
+  character (much more code, much more LaTeX). It was 3.65 on 2026-09-27.
+- **Every page must open with a real lead sentence** — `**Definition:** …`, `**What it is:**
+  …` — immediately after the `# H1`. `wiki-context --digest` extracts that line into the
+  one-line-per-page index consumers use to decide what to open, so a page without one is
+  invisible at choosing time even though it is present in the corpus. This is checked by
+  `wiki-lint`.
+- **A consumer's citation record is gold-label data.** When a plan says a page changed a
+  decision, that is evidence retrieval worked; when a decisive fact turns out to have been
+  reachable only in `raw/`, the summarising page is too thin and that is a lint finding.
 
 ## Logging
 

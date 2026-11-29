@@ -3,7 +3,7 @@ title: Synthesis
 type: meta
 tags: []
 created: 2026-08-19
-updated: 2026-09-09
+updated: 2026-09-30
 confidence: low
 ---
 
@@ -12,6 +12,50 @@ confidence: low
 The evolving thesis. Opinionated by design; revised as sources arrive.
 
 ## Current position
+
+**After nine sources — the ninth is ATLAS's own combination of the H±± search with its H± → WZ search. Its lesson: a combination is the model's internal consistency test, and this one came out neutral.**
+
+[[atlas-charged-higgs-vbf-combination-2024]] fits both ATLAS VBF charged-Higgs channels together. The best point moves from 450 to **375 GeV**, the local significance stays at 3.3σ, and the **global stays at 2.5σ**, the same as W±W± alone. The WZ channel peaks at 350–375 GeV (one m_WZ bin: 12 vs 4.7), W±W± at 425–450 GeV. The [[georgi-machacek-model]] needs one mass, so a second channel with its own 2.8σ local excess added nothing to the global significance. Two things move.
+
+**1. The 450 GeV H±± excess is now a 375 GeV H5 excess, and not stronger for it.** The claim row below is updated. Both experiments' WZ channels fluctuate up somewhere in 300–400 GeV. That is worth recording, not worth weight *(inference)*.
+
+**2. Headline numbers splice curves.** "0.10–0.36 for 200–1500 GeV" takes its upper end from the single-channel W±W± curve, because the combined curve stops at 1000 GeV. The CMS s_H range had the same kind of slippage. Checking which curve each endpoint comes from belongs in every ingest of a limit ([[cls-limit-setting]]).
+
+**What has not moved.** Still no agent source. Nine sources: seven physics, two methods, zero agents. The methods half gained one concrete target: combining published analyses, which is bookkeeping with a known answer ([[ml-in-hep-analysis]]).
+
+---
+
+**After eight sources (retained) — the eighth is the wiki's first CMS-authored paper, and the first time two collaborations' results can be compared number for number. Its lesson: "the other experiment doesn't see it" is a prose claim, and the numbers say something weaker.**
+
+[[cms-charged-higgs-vbf-vv-2021]] is the CMS search ATLAS cites as not confirming its 450 GeV H±± excess. Reading both [[hepdata]] records at matched masses: ATLAS is ≈ 25–35% more sensitive; the CMS observed limit (78.7–87.2 fb at 400–500 GeV) does **not** exclude the ATLAS best fit (72 ± 25 fb); and CMS fluctuates upward in the same place (obs/exp 1.6 at 500 GeV). "No significant excess" and "consistent with the ATLAS signal" are both true. Two things move.
+
+**1. Cross-experiment checks need numbers, not citations.** An agent that takes a paper's summary of a competitor at face value, as this wiki did for one ingest, inherits that framing. The check is mechanical: does the other experiment's observed limit exclude the claimed signal size at a matched mass? *(inference)*
+
+**2. HEPData records have their own errors.** This one has a "background" column that omits the largest SM process in one region, figure numbers shifted by two, and a 10-event per-bin discrepancy against the paper's own table. The ingest rule to go upstream of the PDF stands, and it now needs a companion: cross-check one total from the record against the paper before trusting per-bin data.
+
+Also: [[systematic-uncertainty-dominance]] gains a hypothesis-dependent case (stat-limited for exclusion, signal-theory-limited under a signal), and [[signal-strength]] a design contrast: CMS holds the SM VBS rate to prediction where ATLAS floats it.
+
+**What has not moved.** Still no agent source. Eight sources: six physics, two methods, zero agents.
+
+---
+
+**After seven sources — the seventh is the wiki's first electroweak measurement, and its lesson is about *interpretation multiplicity*: one dataset read three ways, with one fluctuation answering to all three.**
+
+[[atlas-same-sign-ww-jj-2024]] measures same-sign W±W±jj ([[vector-boson-scattering]]) on full Run 2, then reuses the same selection and likelihood for dimension-8 [[effective-field-theory]] limits and a [[georgi-machacek-model]] H±± search. Three things move.
+
+**1. An analysis is a reusable core plus a choice of observable.** Measurement, EFT and search differ only in the fitted variable (m_jj, m_ℓℓ, m_T) and the signal template. The background model, nuisance set and control regions are shared. That is the most concrete statement yet of what an analysis-automation layer would reuse and what it would have to decide *(inference)*.
+
+**2. Multiplicity is not only in mass.** A plausibly single upward fluctuation near m_T ≈ 300–400 / m_ℓℓ ≈ 400 GeV shows up as the worst-modelled differential distribution (p = 0.043), as excluded-zero islands in four EFT coefficients at low clipping, and as a 2.5σ-global H±± excess that CMS does not see. The [[look-elsewhere-effect]] correction covers the mass scan, not the choice among interpretations. An agent free to try interpretations until one fires would industrialise exactly this *(inference)*.
+
+**3. The disclosure ladder gains its best rung, and a lesson for ingest.** [[hepdata]] record 141650 carries unfolded spectra, correlations, EFT scans with the inner limits, H±± limits and a Rivet routine. A table column hidden in the typeset PDF is present in both the LaTeX and HEPData. For numbers, the PDF is the *least* complete of the three artefacts, which confirms the ingest rule to go upstream of the PDF.
+
+Also: the fourth regime on [[systematic-uncertainty-dominance]] is a mature measurement that is still statistics-limited, whose largest systematic is a data-driven background (fake factors). [[unfolding]] gains a regulariser-free, likelihood-based method, which removes the knob that the sweep hypothesis was about.
+
+**What has not moved.** Still no agent source. Seven sources: five physics, two methods, zero agents.
+
+---
+
+## After six sources (retained, still standing)
 
 **After six sources — the sixth read backwards, into the origin of the wiki's best-covered thread. Reading the ancestor of a literature you already hold is a different operation from reading its frontier, and it pays in a different currency: not new results, but the discovery that two of your existing pages disagree about something neither of them mentions.**
 
@@ -113,6 +157,9 @@ One negative observation deserves standing: the t̄t paper solves a hard inferen
 | The t̄t entanglement measurement was gated by a selection choice, not by precision | **high** | CMS's published D = −0.237 ± 0.011 (4.6%) beat the 6% needed for 5σ and showed nothing, for want of an upper mass cut | — |
 | The helicity basis is the wrong basis for t̄t quantum tomography | **medium** | [[afik-munoz-de-nova-tops-entanglement-2021]]: the triad co-moves, the state is angle-averaged | three later sources use it without comment and none answers the objection; the conflict does not touch trace-level markers |
 | No published t̄t analysis has performed the tomography as specified | **medium** | [[evenet-tt2l-qc-study-code-2026]] measures 15 parameters but in the helicity basis and with no positivity constraint | absence of evidence; the wiki holds four sources in this line, not the field |
+| Same-sign W±W±jj EW production agrees with the SM within uncertainty, but sits above every prediction | **medium–high** | [[atlas-same-sign-ww-jj-2024]]: 2.92 ± 0.29 fb vs 2.10–2.64 fb across generators | CMS 137 fb⁻¹ measurement not ingested |
+| The ATLAS H5 excess (450 GeV in H±± alone, 375 GeV combined) is a fluctuation, not a signal | **medium** | 2.5σ global; the same region is where the SM m_T distribution is mismodelled ([[atlas-same-sign-ww-jj-2024]]); CMS reports no significant excess ([[cms-charged-higgs-vbf-vv-2021]]); **adding the WZ channel leaves the global at 2.5σ, and the two channels peak 75 GeV apart** ([[atlas-charged-higgs-vbf-combination-2024]]) | the mismodelling and the excess cannot be separated in the published fit; **the CMS limit does not exclude the ATLAS best-fit σ×B, and CMS also fluctuates up at 500 GeV** — the CMS non-observation is weaker evidence than its prose suggests |
+| A measurement's reusable core is selection + background model + nuisances; the "science" is the observable choice | **medium** | one analysis, three result types from one likelihood ([[atlas-same-sign-ww-jj-2024]]) | one source; other analyses may not factor this cleanly |
 | Reproducibility fails on the statistics dependency, not the model | ~~medium~~ → **low** | ML half in a pinned public container; the README points at CERN GitLab SSH + a source ROOT build — but the public route works ([[ep-0004-tt2l-spincorr-repro]]) | the caveat recorded here was the correct one: RooUnfold does have a public remote the repo does not point at, and it is sufficient. The barrier is a bad install doc |
 
 ## Live tensions
@@ -129,6 +176,9 @@ One negative observation deserves standing: the t̄t paper solves a hard inferen
 - **A matched pair that cannot actually be compared.** [[evenet-foundation-model-2026]] and [[atlas-exotic-higgs-4b-6b-2025]] do the same final state, and report incomparable quantities — max-SIC on simulation versus a 95% CL limit on data. The wiki's most tempting cross-source claim is the one it cannot make.
 - **A source whose defects are checkable is a new situation.** The wiki now records three implementation errors in a released, peer-reviewed-adjacent pipeline. They appear minor (off-diagonal C terms, dropped polarisation subsystem, missing acceptance correction) and none is claimed to change the published ΔD — but the wiki has no way to verify that without running the code, and asserting "minor" is itself an inference. Do not let it harden into a finding.
 - **Disclosure got worse, not better.** No HEPData record, code, or dataset reference appears anywhere in the newest source's text. Verify before repeating; but if it holds, the reproducibility trend across the wiki's sources is not monotone.
+
+- **ATLAS vs CMS on H±± at 450 GeV.** ATLAS reports 2.5σ global; CMS (cited, not ingested) sees no significant excess. The wiki holds only ATLAS's account.
+- **One fluctuation, three readings.** The m_T mismodelling, the EFT excluded-zero islands and the H±± excess plausibly share events. No source quantifies the overlap.
 
 ## What would move this
 0. **A source on how a learned component is calibrated for a published result** (a DL1r or DeXTer calibration paper). Newly the load-bearing methods gap: it is the rule that decides whether a foundation model can enter a real search at all, and every claim in the current position above rests on inference about it.

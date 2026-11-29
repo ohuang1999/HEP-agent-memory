@@ -314,6 +314,9 @@ Transformers
 a
 b
 c
+
+![Figure 1](assets/evenet-2026-fig1.png)
+
 Figure 1: Overview of the EveNet model architecture and tasks. (a): Collision events are reconstructed as
 sets of physics objects and global observables, which form the input to a point–edge transformer encoder.
 Task-specific decoders extend this shared representation to both generative and discriminative objectives. (b):
@@ -1532,6 +1535,9 @@ Full (param)
 Scratch (param)
 XGBoost (param)
 (b) Individual training (EveNet–Full) and parameterized training across the full mass grid.
+
+![Figure 2](assets/evenet-2026-fig2.png)
+
 Figure 2: Sensitivity across the (mX, mY ) grid for X →Y HSM with Y →b¯b and HSM →WW ∗. For the
 individual training configuration, the figure shows five panels: (i) the maximum SIC, evaluated with a minimum
 background yield of 10 events, as a function of mX (with mY indicated by the top axis); (ii) a per-bin “winner” map
@@ -1603,6 +1609,9 @@ effectively to previously unseen particle decay patterns.
 
 
 
+
+![Figure 3](assets/evenet-2026-fig3.png)
+
 Figure 3: Out-of-distribution generalisation to exotic Higgs-boson decays. (a) Maximum
 Significance-Improvement Characteristic and (b) pairing efficiency as a function of training sample size, expressed
 relative to a typical search for new physics dataset of 200 K events. Blue markers denote EveNet–Full, yellow
@@ -1710,6 +1719,9 @@ between the top and antitop and constitute the primary
 
 
 
+
+![Figure 4](assets/evenet-2026-fig4.png)
+
 Figure 4: Precision measurement of quantum correlations in top-quark pairs. (a) Precision on the
 entanglement-sensitive observable D. (b) lepton–quark pairing accuracy as a function of training sample size, shown
 as a fraction of a typical dileptonic t¯t analysis dataset, and Blue markers denote EveNet–Full, yellow markers
@@ -2058,6 +2070,9 @@ In the
 
 (a)
 (b)
+
+![Figure 5](assets/evenet-2026-fig5.png)
+
 Figure 5: Collision-data anomaly detection using dimuon point-cloud generation. (a) Median
 ℓ-reweighted anomaly significance for four train→test configurations: OS→OS, SS→OS, OS→SS, and SS→SS. Blue
 markers denote EveNet–Full, yellow denote models trained from scratch, pink correspond to EveNet–SSL. The
@@ -2312,6 +2327,9 @@ kinematic regimes.
 
 
 (b)
+
+![Figure 6](assets/evenet-2026-fig6.png)
+
 Figure 6: Impact of JES variations on classification and jet-pairing performance for the exotic
 Higgs-decay benchmark. (a) Normalised shift in maximum SIC score, ∆SIC = (SIC −µSIC)/σSIC, and (b)
 normalised shift in jet-pairing efficiency, ∆pair
@@ -2357,6 +2375,9 @@ $  	 % 	
 
 	
 (b)
+
+![Figure 7](assets/evenet-2026-fig7.png)
+
 Figure 7: Impact of JES variations and soft MET fluctuations on the precision of the
 quantum-correlation observable D in the quantum-correlation benchmark. (a) Shift in the measured
 precision of D under systematic JES variations, where the JES nuisance parameter is sampled from a Gaussian prior
@@ -2416,6 +2437,9 @@ criminative power of resonance topology. However, with
 (a)
 (b)
 (c)
+
+![Figure 8](assets/evenet-2026-fig8.png)
+
 Figure 8: Training dynamics and convergence speed. Validation loss as a function of effective training steps
 for three downstream tasks. Panel (a) shows the quantum-correlation task, while Panels (b,c) correspond to the
 exotic Higgs benchmark using classification-only and classification+assignment objectives. Each panel shows three

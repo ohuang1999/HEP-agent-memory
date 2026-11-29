@@ -3,8 +3,8 @@ title: Unfolding
 type: concept
 tags: [hep, statistics, methods, inverse-problems, automation]
 created: 2026-08-23
-updated: 2026-09-02
-sources: [severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, evenet-tt2l-qc-study-code-2026]
+updated: 2026-09-28
+sources: [severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, evenet-tt2l-qc-study-code-2026, atlas-same-sign-ww-jj-2024]
 confidence: high
 ---
 
@@ -78,5 +78,20 @@ A third detail, from [[ep-0004-tt2l-spincorr-repro]]: **an unfolded uncertainty 
 
 The automation reading is unchanged and strengthened: SVD *k*, bin count, m_tt edges and method are four scalars in one file, parton truth ships in the same prediction tensor, and nobody has swept them. That is the cheapest well-posed agentic task the wiki has identified. See [[ml-in-hep-analysis]].
 
+## A third data point: likelihood unfolding, no regulariser (2024)
+
+[[atlas-same-sign-ww-jj-2024]] unfolds five differential distributions by **maximum-likelihood fit**. Each particle-level bin gets its own signal-strength parameter, the detector-level templates are split by true bin, and the fitted μ's scale the MC particle-level cross sections. Backgrounds and systematics are profiled in the same fit. **No regularisation is applied.**
+
+| | Iterative / SVD (RooUnfold) | Likelihood unfolding |
+|---|---|---|
+| Wiki sources | [[severi-quantum-tops-entanglement-2022]], [[evenet-tt2l-qc-study-code-2026]] | [[atlas-same-sign-ww-jj-2024]] |
+| Regularisation knob | iterations / *k* | none |
+| Systematics | propagated after | nuisance parameters inside the fit |
+| Output | unfolded spectrum + covariance | same, plus full correlation matrices on [[hepdata]] |
+
+Why it can skip regularisation here: bins were chosen for roughly equal expected signal significance, and the analysis is statistics-dominated with 6 bins, so the inversion is well-conditioned *(inference)*. The knob-sweep validation grid this page describes as an automation target therefore does not exist for this method. What remains is a **binning** choice.
+
+Also: signal events that pass reconstruction but fail the fiducial cuts (31% of EW SR signal) are scaled by the same μ as the bin they reconstruct in. That is a modelling assumption, not a correction.
+
 ## Related
-[[spin-correlation-matrix]] · [[chsh-bell-inequality]] · [[fast-detector-simulation]] · [[root-roofit]] · [[systematic-uncertainty-dominance]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]]
+[[spin-correlation-matrix]] · [[chsh-bell-inequality]] · [[fast-detector-simulation]] · [[root-roofit]] · [[systematic-uncertainty-dominance]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[atlas-same-sign-ww-jj-2024]] · [[profile-likelihood-ratio]]

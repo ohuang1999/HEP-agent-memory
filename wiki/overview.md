@@ -3,7 +3,7 @@ title: Overview
 type: meta
 tags: []
 created: 2026-08-19
-updated: 2026-09-08
+updated: 2026-09-30
 confidence: low
 ---
 
@@ -13,12 +13,16 @@ The map of the domain: **agentic AI for high-energy physics**. Two halves, one b
 
 ## Shape of the field
 
-**Physics half** — what HEP measures and how. Four sources in, spanning the genres a collider literature produces — a measurement, a theory proposal, a projection, and a search:
+**Physics half** — what HEP measures and how. Five sources in, spanning the genres a collider literature produces — a measurement, a theory proposal, a projection, and a search:
 
 - **The mature measurement.** Anchored on the [[higgs-boson]]: discovered 2012, mapped in detail by [[atlas-experiment]] at the [[lhc]] through Run 2, and so far exactly as the [[standard-model]] predicts ([[atlas-higgs-run2-combination-2022]]). The machinery — [[signal-strength]], the [[kappa-framework]], [[simplified-template-cross-sections]], [[profile-likelihood-ratio]] — is the vocabulary any agent working here has to speak. Limited by [[systematic-uncertainty-dominance]].
 - **The theory proposal.** [[afik-munoz-de-nova-tops-entanglement-2021]] — the origin of the whole collider-quantum-information line: [[top-quark]] spins as a two-qubit state, entanglement readable from **one** angular distribution as D = tr[C]/3 < −1/3, plus a [[quantum-tomography]] protocol that nothing since has implemented. Analytic LO, no pipeline, no artefacts. Its lesson is that the limiting step was a *selection choice* — a CMS measurement precise enough to show entanglement had already been published, and showed nothing, because it applied no mass cut.
 - **The frontier projection.** [[top-quark]] pairs as a TeV-scale two-qubit system ([[severi-quantum-tops-entanglement-2022]]): [[quantum-entanglement-in-collider-events]] is a >5σ measurement sitting in already-recorded data, while a [[chsh-bell-inequality]] test stalls at ~2σ even after HL-LHC. Statistical uncertainties only; the bottleneck is [[unfolding]], not systematics.
 - **The null-result search.** [[exotic-higgs-decays]] into light hidden-sector scalars ([[atlas-exotic-higgs-4b-6b-2025]]): 140 fb⁻¹, no excess, [[cls-limit-setting|95% CL limits]] of 4–25%, and two ~2σ deviations that the [[look-elsewhere-effect]] deflates. Most of the intellectual work is in [[heavy-flavour-tagging]] and region design, not in the statistics. This is where the wiki learns what a *calibrated* learned component looks like — see [[dexter]] and [[trexfitter]].
+
+- **The electroweak measurement, three times interpreted.** [[vector-boson-scattering]] in same-sign W±W±jj ([[atlas-same-sign-ww-jj-2024]]): fiducial and differential cross sections unfolded by likelihood, then dimension-8 [[effective-field-theory]] limits and a [[georgi-machacek-model]] H±± search from the same fit machinery. Statistics-limited; the richest [[hepdata]] record in the wiki (with Rivet); one fluctuation that answers to all three interpretations ([[look-elsewhere-effect]]).
+- **The competing search.** [[cms-charged-higgs-vbf-vv-2021]] — CMS's VBF H±± → W±W± and H± → WZ search, the wiki's first CMS-authored source. Read against the ATLAS record at matched masses, it neither confirms nor excludes the 450 GeV excess. Its [[hepdata]] record has a covariance matrix and three documented traps.
+- **The combination.** [[atlas-charged-higgs-vbf-combination-2024]] is ATLAS's joint fit of H±± → W±W± and H± → WZ, with the strongest GM limits to date. The excess moves to 375 GeV and stays at 2.5σ global: the two channels peak 75 GeV apart, so adding the second channel did not raise the significance.
 
 **Methods half** — ML and agentic systems applied to that workflow. **Open, but only halfway.** [[evenet-foundation-model-2026]] is the wiki's first dedicated methods source: [[evenet]], an event-level [[foundation-models-in-hep|foundation model]] pretrained on 500M simulated events with [[hybrid-pretraining-with-simulation-labels]], which replaces the per-analysis model-building layer with one fine-tunable backbone and validates on **real** collision data ([[cms-open-data]]). It lands directly on the physics half — same t̄t observable D as [[severi-quantum-tops-entanglement-2022]] — which makes it the first source that genuinely bridges rather than sits in one half. It now has a second point of contact: its exotic-Higgs benchmark is the same final state as [[atlas-exotic-higgs-4b-6b-2025]], so the wiki holds one matched pair of *foundation-model benchmark* and *real collaboration search*.
 
@@ -38,6 +42,7 @@ The **agent** half is still empty. Nothing here describes an LLM agent, a memory
 | **ML for collider analysis** | **newly opened — one strong source, open weights and code** | [[foundation-models-in-hep]] · [[evenet]] · [[hybrid-pretraining-with-simulation-labels]] · [[particle-cloud-event-representation]] · [[spanet]] |
 | Model-independent searches | one source, real collision data | [[weakly-supervised-anomaly-detection]] · [[cms-open-data]] |
 | ML evaluation metrics | one source | [[significance-improvement-characteristic]] |
+| Electroweak / VBS measurements + EFT | three sources: one ATLAS measurement with three result types, one CMS resonance search on the same final states, one ATLAS two-channel combination | [[vector-boson-scattering]] · [[effective-field-theory]] · [[georgi-machacek-model]] · [[atlas-same-sign-ww-jj-2024]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-charged-higgs-vbf-combination-2024]] |
 | Kinematic / BSM searches | one full source; null result, hidden-sector scalars | [[exotic-higgs-decays]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] |
 | Reconstruction and calibrated ML components | **new — the rule ML must satisfy to enter a published result** | [[heavy-flavour-tagging]] · [[dexter]] · [[particle-cloud-event-representation]] |
 | The precision bottleneck | now known to be regime-dependent, not universal | [[systematic-uncertainty-dominance]] |

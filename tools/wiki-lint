@@ -203,4 +203,30 @@ for p in wiki/episodes/*.md; do
 done
 
 echo
+echo "== RETRIEVAL LAYER"
+
+echo
+echo "-- pages with no lead sentence after the # H1 (invisible in wiki-context --digest)"
+# The digest is how a consumer chooses what to open without opening it. A page whose first
+# body line is a heading, a table or blank is present in the corpus and unreadable at
+# choosing time — the same failure as not being in the corpus at all.
+for p in $(git ls-files 'wiki/*.md' 2>/dev/null | grep -v '_templates'); do
+  case "$p" in wiki/index.md|wiki/log.md) continue ;; esac
+  lead=$(awk 'f && NF && !/^#/ && !/^---/ && !/^\|/ {print; exit} /^# /{f=1}' "$p")
+  [ -n "$lead" ] || echo "  $p"
+done
+
+echo
+echo "-- slots whose terms match nothing in the corpus (dead query vocabulary)"
+if [ -e tools/retrieval-slots.tsv ]; then
+  grep -v '^#' tools/retrieval-slots.tsv | sed '/^[[:space:]]*$/d' | while IFS=$'\t' read -r slot rest; do
+    hit=0
+    for t in $(printf '%s' "$rest" | tr '\t' '\n'); do
+      grep -rqila -- "$t" wiki --include='*.md' 2>/dev/null && { hit=1; break; }
+    done
+    [ "$hit" = 1 ] || echo "  $slot — no term matches any page; the slot is dead or the corpus has a gap"
+  done
+fi
+
+echo
 echo "(orphans, contradictions, and gaps still need the LLM's read)"

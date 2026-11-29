@@ -5,3 +5,6 @@
 # paths but never tracked. This directory only entered the working tree when the repo
 # was re-rooted from .claude/ to here; it was always outside it before.
 archive/
+
+# ATLAS asetup environment dump (local machine state)
+.asetup.save

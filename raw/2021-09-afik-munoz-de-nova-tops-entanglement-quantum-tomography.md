@@ -114,6 +114,9 @@ with $s_{t\bar{t}}$ the usual Mandelstam variable. In the CM frame, this gives $
 \end{equation}
 from where we immediately see that threshold production ($\beta=0$) corresponds to $M_{t\bar{t}}=2m_t \approx 346~\textrm{GeV}$, the minimum energy possible for a $t\bar{t}$ pair.
 
+
+![Figure 1](assets/afik-2021-fig1.png)
+
 \begin{figure}[tb!]
 \centering
 \includegraphics[width=\columnwidth]{Feynman}
@@ -183,6 +186,9 @@ The spin polarizations and correlations characterizing the production spin densi
 
 The production spin density matrix and all its coefficients are only functions of $\beta$ and $\cos\Theta$. Specifically, in the SM, the correlation matrix $\tilde{C}_{ij}$ is symmetric and $\tilde{B}_i^{+}=\tilde{B}_i^{-}$. Furthermore, at LO, the net polarizations vanish, $\tilde{B}_i^{\pm}=0$, and the spin in the $n$-axis is uncorrelated to the spin in the remaining directions, $\tilde{C}_{nr}=\tilde{C}_{nk}=0$. Thus, at LO, only $5$ parameters are needed to characterize the production spin density matrix: $\tilde{A},\tilde{C}_{kk},\tilde{C}_{nn},\tilde{C}_{rr},\tilde{C}_{kr}$. The values of these coefficients can be obtained analytically for each $R^I$ and are listed in Appendix~\ref{app:LODensityMatrix}, where the procedure to compute the production spin density matrix $R$ and the associated density matrices is also summarized.
 
+
+![Figure 2](assets/afik-2021-fig2.png)
+
 \begin{figure}[tb!]\includegraphics[width=\columnwidth]{TotalBasis.eps}
 \centering
      \caption{Different orthonormal basis in the CM frame considered in this work. Left: helicity basis. Right: beam basis.}
@@ -190,6 +196,9 @@ The production spin density matrix and all its coefficients are only functions o
 \end{figure}
 
 \section{Entanglement in $t\bar{t}$ production} \label{sec:entanglement}
+
+
+![Figure 3](assets/afik-2021-fig3.png)
 
 \begin{figure*}[tb!]
 \begin{tabular}{@{}cc@{}}
@@ -255,6 +264,9 @@ We also see that in the opposite limit of very high energies and production angl
 With the help of the partonic processes, we compute the spin density matrix $\rho(M_{t\bar{t}},\hat{k})$ characterizing $t\bar{t}$ production at the LHC by Eq. (\ref{eq:partonicstates}). For the computation of the probabilities $w_I(M_{t\bar{t}},\hat{k})$ for each process, the CM frame of the $pp$ collisions is set to be $\sqrt{s}=13$~TeV, which corresponds to the latest data recorded~\cite{Aaboud:2019hwz,Sirunyan:2019lnl}. We analyze the presence of entanglement in $\rho(M_{t\bar{t}},\hat{k})$ in Fig. \ref{fig:Concurrence}c, while in Fig. \ref{fig:Concurrence}d the associated differential cross section is displayed. We note the strong resemblance between Figs.~\ref{fig:Concurrence}a,c, resulting from the dominance of gluon fusion in $t\bar{t}$ production at the LHC, i.e., $w_{q\bar{q}}(M_{t\bar{t}},\hat{k})\ll w_{gg}(M_{t\bar{t}},\hat{k})$~\cite{Bernreuther2004}. From Fig. \ref{fig:Concurrence}d, we also see that a strong signal is expected in the lower sub-region close to threshold where $\rho(M_{t\bar{t}},\hat{k})$ is entangled.
 
 \section{Total quantum state}\label{sec:totalquantumstate}
+
+
+![Figure 4](assets/afik-2021-fig4.png)
 
 \begin{figure*}[tb!]
 \begin{tabular}{@{}cc@{}}
@@ -361,6 +373,9 @@ None & $B^{\pm}_{i},C_{ij}$ & 15 \\
 
 
 \section{Experimental entanglement detection}\label{sec:experimental}
+
+
+![Figure 5](assets/afik-2021-fig5.png)
 
 \begin{figure*}[tb!]
 \begin{tabular}{@{}cc@{}}

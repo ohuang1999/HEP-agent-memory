@@ -4,8 +4,8 @@ type: entity
 kind: infrastructure
 tags: [hep, data, reproducibility, automation]
 created: 2026-08-19
-updated: 2026-09-02
-sources: [atlas-higgs-run2-combination-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026]
+updated: 2026-09-30
+sources: [atlas-higgs-run2-combination-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024]
 confidence: medium
 ---
 
@@ -67,5 +67,54 @@ The disclosure ladder across the wiki's four sources:
 
 The lesson for anyone treating "openness" as one number: **it is at least two independent axes** — the model/data axis, which the methods community has largely solved, and the statistics/environment axis, which it has not. A reproduction agent needs both, and the second one fails silently at install time rather than at result time. *(inference)*
 
+## A sixth rung: numbers *and* a reinterpretation routine (2024)
+
+[[atlas-same-sign-ww-jj-2024]] deposits HEPData record **141650** (INSPIRE 2729396), which is the richest record in the wiki so far:
+- 30 tables: unfolded EW and inclusive differential cross sections for 5 observables, each with 5–6 generator predictions attached
+- full bin-to-bin correlation matrices
+- EFT limit scans vs clipping scale, including the *inner* excluded-zero limits and the unitarity bounds
+- H±± limits vs mass
+- a **Rivet routine**, i.e. executable particle-level selection, not only numbers
+
+What it does not have: analysis code, a serialised likelihood, 2D EFT contours, or post-fit yields.
+
+**Paper-vs-record check.** Table 8 in the arXiv LaTeX carries an "At 1 TeV" column that is suppressed in the typeset PDF. Its values match HEPData Tables 21–28 at M_cut = 1.0 TeV exactly, so the record holds more than the PDF shows, and a PDF-only reader would miss it. This is a concrete case for the ingest rule to check the e-print and HEPData before digitising a plot.
+
+| Source | Numbers | Events | Code / weights | Environment | Reinterpretation |
+|---|---|---|---|---|---|
+| [[atlas-same-sign-ww-jj-2024]] | HEPData 141650 (30 tables) | no | no | no | **Rivet routine** |
+
+## A seventh rung, and the first record with traps in it (2021)
+
+[[cms-charged-higgs-vbf-vv-2021]] deposits HEPData **102461** (INSPIRE 1857811): the yield and systematics tables, all 58 fit bins with per-process yields and signal templates, the **58 × 58 covariance matrix** of those bins, acceptance × efficiency, and three limit tables with ±1σ/±2σ bands. The covariance plus templates is enough for a simplified-likelihood reinterpretation without experiment software; no other record in the wiki has that (inference).
+
+Checked against the paper on 2026-09-28, the record has three defects a consumer must catch:
+1. **A column name that lies.** "Number of background events" in the per-bin table is the total **minus SM W±W±** in the W±W± SR (verified per bin to < 10⁻³). Read at face value it gives Data/background ≈ 1.7 where the fit gives 1.00.
+2. **Figure numbers shifted by two.** Record "Figure 4/5/6-a,b,c" are paper Figs. 6/7/8.
+3. **Per-bin sums vs the paper's table.** Nonprompt yields sum to 252.0 / 273.2 in two regions where Table 3 says 262 / 263.
+
+Lesson: a HEPData record is an author-written artefact with its own errors, not a mechanical dump of the paper. **Cross-check one table-level total against the paper before trusting per-bin data** — the same habit as checking the arXiv e-print ([[atlas-same-sign-ww-jj-2024]]).
+
+| Source | Numbers | Events | Code / weights | Environment | Reinterpretation |
+|---|---|---|---|---|---|
+| [[cms-charged-higgs-vbf-vv-2021]] | HEPData 102461 (8 tables) | no | no | no | **covariance + templates** (simplified likelihood); no Rivet |
+
+## An eighth: a combination's record (2024)
+
+[[atlas-charged-higgs-vbf-combination-2024]] deposits HEPData **153847 v2** (INSPIRE 2807795), 5 tables:
+- post-fit m_WZ and inclusive m_T per process, with data, total background uncertainty and signal template
+- σ×B limits for both states with ±1σ/±2σ bands
+- sin θ_H limits, **combined and per channel from the same fit setup**
+
+No likelihood, no covariance, and not the m_jj-sliced m_T distributions actually fitted. Two practical notes from 2026-09-30:
+- **Distributions are in events/GeV.** Yields need × bin width; the WZ SR integrates to 66 observed / 60.6 background.
+- **Per-table CSV download returned HTTP 403** for scripted requests. The whole-submission archive (`/download/submission/ins2807795/2/yaml`) worked, and it is a **tar.gz despite the `.zip`-style download**.
+
+Per-channel curves published next to the combination are a ready-made check for any method that approximates a combination from public limits *(inference)*.
+
+| Source | Numbers | Events | Code / weights | Environment | Reinterpretation |
+|---|---|---|---|---|---|
+| [[atlas-charged-higgs-vbf-combination-2024]] | HEPData 153847 (5 tables) | no | no | no | per-channel + combined limits; no likelihood |
+
 ## Related
-[[root-roofit]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[ml-in-hep-analysis]] · [[atlas-experiment]] · [[cern]] · [[cms-open-data]] · [[evenet-foundation-model-2026]] · [[evenet-tt2l-qc-study-code-2026]]
+[[root-roofit]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[ml-in-hep-analysis]] · [[atlas-experiment]] · [[cern]] · [[cms-open-data]] · [[evenet-foundation-model-2026]] · [[evenet-tt2l-qc-study-code-2026]] · [[atlas-same-sign-ww-jj-2024]]
