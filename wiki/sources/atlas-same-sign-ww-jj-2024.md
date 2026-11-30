@@ -3,7 +3,7 @@ title: "ATLAS: Same-sign W±W±jj — measurement, aQGC limits and an H±± sear
 type: source
 tags: [hep, atlas, vector-boson-scattering, electroweak, measurement, differential, unfolding, eft, aqgc, bsm-search, georgi-machacek, hepdata, rivet]
 created: 2026-09-28
-updated: 2026-09-30
+updated: 2026-11-30
 author: The ATLAS Collaboration
 published: 2023-12-01 (arXiv v1); v2 2024-04-11; JHEP 04 (2024) 026
 url: https://arxiv.org/abs/2312.00420
@@ -140,7 +140,7 @@ Eboli-basis **dimension-8** operators that affect WWWW: O_S0,1,2 (with f_S0 = f_
 
 ## H±± search in the Georgi–Machacek model (§9)
 
-VBF H5±± → W±W±, H5plane benchmark, narrow width (Γ/m < 5%), 23 mass points 200–3000 GeV, sin θ_H = 0.5 (≤ 800 GeV) / 0.25 (above). Fit observable: **m_T** in SR (m_jj binning as in the SM fit), with the EW W±W±jj and QCD WZ normalisations both free. The signal is ∝ sin²θ_H. The search adds an NLO EW uncertainty on the signal.
+VBF H5±± → W±W±, H5plane benchmark, narrow width (Γ/m < 5%), 23 mass points 200–3000 GeV, sin θ_H = 0.5 (≤ 800 GeV) / 0.25 (above). Fit observable: **m_T** in SR (m_jj binning as in the SM fit), with the EW W±W±jj and QCD WZ normalisations both free. The signal is ∝ sin²θ_H. The search adds an NLO EW uncertainty on the signal. BR = 100%, the NNLO normalisation and the Γ/m > 10% "disfavoured" region all cite ref. [101] = [[logan-zaro-gm-h5-vbf-benchmark-2015]]. That note's benchmark line is s_H = 0.5 up to **1000** GeV; this search switches at 800 "to be compatible with present constraints". At 800 GeV s_H = 0.5 gives Γ/m = 4.9%, just inside the 5% narrow-width assumption; at 1000 GeV it would be 7.9% *(inference, from the note's Table XI width)*.
 
 - **Observed 95% CL exclusion: sin θ_H > 0.11–0.42** for m_H5 = 200–1500 GeV. σ×B limits run up to 3 TeV, observed 4.1 fb at 3 TeV (per HEPData Table 29).
 - **Excess:** local p = 5.5 × 10⁻⁴ (3.3σ) at m = 450 GeV, global p = 5.4 × 10⁻³ (**2.5σ**). The best fit is σ_VBF × B = 72 ± 25 fb. At that point the fit drops μ_EW(W±W±jj) to **0.79 ± 0.15**, down from 1.15: the H±± template absorbs the m_T mismodelling that the SM fit had assigned to the EW signal.

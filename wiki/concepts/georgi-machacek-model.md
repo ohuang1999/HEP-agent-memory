@@ -3,8 +3,8 @@ title: Georgi–Machacek model
 type: concept
 tags: [bsm, extended-higgs-sector, doubly-charged-higgs, charged-higgs, search]
 created: 2026-09-28
-updated: 2026-11-29
-sources: [atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024, atlas-resonant-wz-lvll-2023]
+updated: 2026-11-30
+sources: [logan-zaro-gm-h5-vbf-benchmark-2015, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024, atlas-resonant-wz-lvll-2023]
 confidence: medium
 ---
 
@@ -17,12 +17,20 @@ It is the standard benchmark for the SM-forbidden s-channel slot in same-sign [[
 
 ## How it works
 - **Spectrum:** custodial fiveplet H5 (H5±±, H5±, H5⁰), which couples to W/Z, is fermiophobic, and is mass-degenerate at tree level (m_H5); triplet H3 (including an H3±), with fermion couplings only; two CP-even singlets h (≈125 GeV, SM-like) and H.
-- **sin θ_H ≡ s_H** sets the triplet contribution to the W/Z masses: s_H² is the fraction of m_W² from the triplet vev. The VBF H5 rate ∝ s_H². ATLAS writes sin θ_H; CMS writes s_H ([[cms-charged-higgs-vbf-vv-2021]]).
-- **H5plane benchmark:** triplets heavier than the fiveplet, so H5 → VV ≈ 100%. Signal is simulated narrow-width (Γ/m ≲ 5%). Where Γ/m > 10% the model is disfavoured by perturbativity/vacuum stability (hatched/shaded in Fig. 12b of [[atlas-same-sign-ww-jj-2024]] and Fig. 8 of [[cms-charged-higgs-vbf-vv-2021]]).
+- **sin θ_H ≡ s_H** sets the triplet contribution to the W/Z masses: s_H² is the fraction of m_W² from the triplet vev (s_H = 2√2 v_χ/v). The VBF H5 rate ∝ s_H². ATLAS writes sin θ_H; CMS writes s_H ([[cms-charged-higgs-vbf-vv-2021]]).
+- **Couplings, all ∝ s_H** (per [[logan-zaro-gm-h5-vbf-benchmark-2015]]): H5⁰WW −s_H/√3, H5⁰ZZ +2s_H/√3, H5⁺W⁻Z s_H, H5⁺⁺W⁻W⁻ −√2 s_H, in units of the SM-like 2√(√2G_F)M_V². Two consequences: H5± couples to WZ **at tree level** (one loop in a 2HDM), and **Γ(H5⁰→WW)/Γ(H5⁰→ZZ) → ½** at high mass against 2 for the SM Higgs, so H5⁰ VBF is not a rescaled SM-Higgs VBF.
+- **H5plane benchmark — the conventions all come from one 2015 note.** [[logan-zaro-gm-h5-vbf-benchmark-2015]] (LHCHXSWG-2015-001, cited by the ATLAS combination, ATLAS W±W±jj and CMS):
+  - BR(H5 → VV) = 1. H5 → VH3 / H3H3 are closed when the triplets are heavier; in a GMCALC scan the VV BRs exceed 99% at > 98% of points.
+  - σ(VBF → H5) = s_H² σ₁ and Γ = s_H² Γ₁, tabulated at s_H = 1: NNLO QCD (VBF@NNLO) for 200–1000 GeV at 8 TeV and 200–2000 GeV at 13 TeV. Theory uncertainty: scale ≲ 1%, PDF 2–5.5%, plus ±7% for missing NLO EW (±12% on widths). The EW term is the one that matters.
+  - Allowed points have **Γ/m < 10%**; above that the model is disfavoured by perturbative unitarity / vacuum stability. That is the hatched/shaded region in Fig. 12b of [[atlas-same-sign-ww-jj-2024]] and Fig. 8 of [[cms-charged-higgs-vbf-vv-2021]].
+  - Searches depend only on (m₅, s_H), so results go in that plane. Valid only for m₅ ≥ 200 GeV.
+  - Benchmark lines: s_H = 0.5 for m₅ ≤ 1000 GeV, 0.25 for ≤ 2000 GeV.
+- **Narrow width is a separate, experimental assumption.** The signal templates assume Γ/m ≲ 5% (resolution). Γ/m = s_H²Γ₁/m₅: s_H = 0.5 gives 4.9% at 800 GeV and 7.8% at 1000 GeV. The 5% boundary is s_H = 0.69 / 0.51 / 0.40 at 600 / 800 / 1000 GeV (per [[logan-zaro-gm-h5-vbf-benchmark-2015]], arithmetic on Table XII). The ATLAS searches switch from 0.5 to 0.25 above **800** GeV, not the note's 1000, "to be compatible with present constraints" (Logan–Reimer 2017, per [[atlas-resonant-wz-lvll-2023]]). That also keeps every sample under 5% *(inference)*. The note's own Fig. 1 puts s_H = 0.5 outside the allowed region by ≈ 1000 GeV (read).
 - **Search observable:** m_T of the leptons + E_T^miss, which separates a resonance from the non-resonant continuum. CMS fits it in 2D with m_jj.
 - **One multiplet, two searches.** Because H5± and H5±± are degenerate, a model-parameter limit can use both. The model-independent σ×B limits set the other state to zero; the s_H limit includes both at once ([[cms-charged-higgs-vbf-vv-2021]]).
 
 ## Where it shows up
+- [[logan-zaro-gm-h5-vbf-benchmark-2015]] — the theory input (2015): conventions, NNLO σ₁ and Γ₁ tables. Not a search. Records a 2014 recast of ATLAS W±W±jj that excluded H5±± at m₅ ≈ 140–400 GeV for s_H = 0.5.
 - [[atlas-same-sign-ww-jj-2024]] — H±± only. Observed exclusion sin θ_H > 0.11–0.42 for m_H5 = 200–1500 GeV. Local 3.3σ / **global 2.5σ** excess at 450 GeV; σ×B = 72 ± 25 fb at best fit.
 - [[atlas-charged-higgs-vbf-combination-2024]] — ATLAS H±± + H± combination, 140 fb⁻¹; the strongest limits to date. Observed exclusion sin θ_H > 0.10–0.36 for 200–1500 GeV (the combined curve stops at 1000 GeV; 0.36 is W±W± alone at 1500). Largest excess **375 GeV, 3.3σ local / 2.5σ global**. Per channel: WZ 2.8/1.6σ at 375 GeV, W±W± 3.2/2.5σ at 450 GeV.
 - [[atlas-resonant-wz-lvll-2023]] — ATLAS **H± → WZ alone**, 139 fb⁻¹, the WZ input to the combination. ANN VBF selection: observed sin θ_H limit 0.18–0.30 for 200–1000 GeV, **2.8σ local / 1.6σ global at 375 GeV**. A cut-based VBF selection on the same data is published for reinterpretation; its expected limits are 1.20–1.39× weaker in sin θ_H.
@@ -70,4 +78,4 @@ Now that both have an H± + H±± fit, they can be compared like-for-like. Value
 - **Spin is untested.** The same 375 GeV WZ excess is quoted as 2.5σ local for a vector [[heavy-vector-triplet]] W′. Only m_WZ is fitted, so a scalar H5± and a vector W′ are not distinguished ([[atlas-resonant-wz-lvll-2023]]).
 
 ## Related
-[[vector-boson-scattering]] · [[atlas-charged-higgs-vbf-combination-2024]] · [[atlas-resonant-wz-lvll-2023]] · [[heavy-vector-triplet]] · [[exotic-higgs-decays]] · [[higgs-boson]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] · [[cms-experiment]]
+[[vector-boson-scattering]] · [[logan-zaro-gm-h5-vbf-benchmark-2015]] · [[atlas-charged-higgs-vbf-combination-2024]] · [[atlas-resonant-wz-lvll-2023]] · [[heavy-vector-triplet]] · [[exotic-higgs-decays]] · [[higgs-boson]] · [[cls-limit-setting]] · [[look-elsewhere-effect]] · [[cms-experiment]]

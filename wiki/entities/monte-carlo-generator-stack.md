@@ -4,8 +4,8 @@ type: entity
 kind: framework
 tags: [hep, simulation, software, tooling, automation]
 created: 2026-08-23
-updated: 2026-11-29
-sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-resonant-wz-lvll-2023]
+updated: 2026-11-30
+sources: [afik-munoz-de-nova-tops-entanglement-2021, severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, atlas-exotic-higgs-4b-6b-2025, atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-resonant-wz-lvll-2023, logan-zaro-gm-h5-vbf-benchmark-2015]
 confidence: high
 ---
 
@@ -107,5 +107,11 @@ Signal: MG5_aMC 2.4.2 at LO, normalised to NNLO GM cross sections. EW W±W±/WZ:
 
 *(inference)* "Generate once, rescale per model" is a validity claim (narrow width, same kinematics) that an automated pipeline should check rather than assume. The paper checks it in prose; a pipeline would need a Γ/resolution test per mass point.
 
+## Where the normalisation comes from: theory tables (2015)
+
+The GM signal samples above are generated at LO or NLO, then **normalised to NNLO QCD** from tables in [[logan-zaro-gm-h5-vbf-benchmark-2015]]. Those tables were computed with VBF@NNLO (structure-function approach) and MSTW2008. The widths come from GMCALC 1.0.1. Each is tabulated at s_H = 1 and scaled by s_H². NNLO moves NLO by ≈ 1%; the uncertainty that matters is a flat ±7% placeholder for missing NLO EW.
+
+*(inference)* This supplies the per-mass-point test asked for above: Γ/m = s_H²Γ₁/m₅ from the note's width table. For the ATLAS choice (s_H = 0.5 up to 800 GeV) it gives 4.9% at 800 GeV, inside the 5% narrow-width assumption. The tables exist only as PDF text, so every analysis re-transcribes them.
+
 ## Related
-[[fast-detector-simulation]] · [[unfolding]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[severi-quantum-tops-entanglement-2022]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[hybrid-pretraining-with-simulation-labels]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[atlas-same-sign-ww-jj-2024]] · [[vector-boson-scattering]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-resonant-wz-lvll-2023]] · [[heavy-vector-triplet]]
+[[fast-detector-simulation]] · [[unfolding]] · [[heavy-flavour-tagging]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[root-roofit]] · [[severi-quantum-tops-entanglement-2022]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[cms-open-data]] · [[hybrid-pretraining-with-simulation-labels]] · [[afik-munoz-de-nova-tops-entanglement-2021]] · [[atlas-same-sign-ww-jj-2024]] · [[vector-boson-scattering]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-resonant-wz-lvll-2023]] · [[heavy-vector-triplet]] · [[logan-zaro-gm-h5-vbf-benchmark-2015]]
