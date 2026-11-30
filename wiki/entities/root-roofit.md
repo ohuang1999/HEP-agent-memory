@@ -4,8 +4,8 @@ type: entity
 kind: software
 tags: [hep, statistics, software, automation]
 created: 2026-08-19
-updated: 2026-09-09
-sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026]
+updated: 2026-11-30
+sources: [atlas-higgs-run2-combination-2022, severi-quantum-tops-entanglement-2022, atlas-exotic-higgs-4b-6b-2025, evenet-tt2l-qc-study-code-2026, evenet-agent-unfolding-skill-2026]
 confidence: medium
 ---
 
@@ -37,5 +37,13 @@ The result is a pipeline whose machine-learning half ships as a pinned public Do
 
 Configuration used there, for the record: `RooUnfoldSvd` with regularisation *k* = 5, `Hunfold(2)` error treatment, 80 flattened bins — see [[unfolding]].
 
+**The `ErrorTreatment` argument, for reference** (per [[evenet-agent-unfolding-skill-2026]]):
+- `Hunfold(0)` = `kNoError` (√N)
+- `1` = `kErrors` (diagonal of the analytic covariance)
+- `2` = `kCovariance` (full analytic covariance)
+- `3` / `4` = `kErrorsToys` / `kCovToys` (toy-based)
+
+`RooUnfoldResponse` takes `Fill(reco, truth, w)`, `Miss(truth, w)` and `Fake(reco, w)`. The [[evenet-agent]] pipeline prescribes `2` for stat-only uncertainty.
+
 ## Related
-[[hepdata]] · [[trexfitter]] · [[cls-limit-setting]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[profile-likelihood-ratio]] · [[ml-in-hep-analysis]] · [[systematic-uncertainty-dominance]] · [[unfolding]] · [[monte-carlo-generator-stack]] · [[evenet-tt2l-qc-study-code-2026]]
+[[hepdata]] · [[trexfitter]] · [[cls-limit-setting]] · [[atlas-exotic-higgs-4b-6b-2025]] · [[profile-likelihood-ratio]] · [[ml-in-hep-analysis]] · [[systematic-uncertainty-dominance]] · [[unfolding]] · [[monte-carlo-generator-stack]] · [[evenet-tt2l-qc-study-code-2026]] · [[evenet-agent-unfolding-skill-2026]]
