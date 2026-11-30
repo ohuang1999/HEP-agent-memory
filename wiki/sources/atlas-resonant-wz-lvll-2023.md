@@ -3,7 +3,7 @@ title: "ATLAS: resonant WZ → ℓνℓℓ search, full Run 2 (2023)"
 type: source
 tags: [hep, atlas, bsm-search, georgi-machacek, charged-higgs, heavy-vector-triplet, vector-boson-scattering, ann, cls, hepdata, look-elsewhere, reinterpretation]
 created: 2026-11-29
-updated: 2026-11-29
+updated: 2026-11-30
 author: The ATLAS Collaboration
 published: 2022-07 (arXiv v1); v3 2023-08-16; Eur. Phys. J. C 83 (2023) 633
 url: https://arxiv.org/abs/2207.03925
@@ -26,7 +26,7 @@ confidence: high
 ## The physics
 
 - **Benchmarks:**
-  - **GM H5plane**: H5± → WZ = 100% when the triplets are heavier than the fiveplet; σ ∝ sin²θ_H. Signal at NLO (MadGraph 2.7.2 + Pythia 8.186, dipole recoil). Generated with sin θ_H = 0.5 up to 800 GeV and 0.25 above; mass points 200–1000 GeV.
+  - **GM H5plane**: H5± → WZ = 100% when the triplets are heavier than the fiveplet; σ ∝ sin²θ_H. Signal at NLO (MadGraph 2.7.2 + Pythia 8.186, dipole recoil). Generated with sin θ_H = 0.5 up to 800 GeV and 0.25 above; mass points 200–1000 GeV. This paper cites the YR4 handbook and Logan–Reimer for the H5plane, not [[logan-zaro-gm-h5-vbf-benchmark-2015]], which the other three charged-Higgs sources use.
   - **[[heavy-vector-triplet]] (HVT)**: Drell–Yan W′ in Model A (g_V = 1) and Model B (g_V = 3), c_F = 1, LO, 250 GeV–5 TeV. Model B reuses the Model A sample with its cross-section rescaled.
   - **VBF W′**: HVT with g_V = c_H = 1 and every other coupling, c_F included, set to 0, to maximise VBF. LO, 300–2000 GeV, m_jj > 150 GeV at generation.
 - **Width:** intrinsic Γ < 4% of the mass over nearly all of the probed space, below the resolution. VBF leakage into the Drell–Yan SR is < 1%, so it is neglected.
@@ -136,7 +136,7 @@ Raw MC counts for GM 450 GeV, VBF W′ 500 GeV and DY W′ 1000 GeV. The VBF SR 
 | 6 | `atlas-wz-res-2023-fig6.png` | Post-fit m_WZ: (a) WZ-QCD VBF CR, (b) ZZ VBF CR, (c) VBF SR with H5± 375 ×0.5 and W′ 600 ×4 | (c) **HEPData Table 2** (counts above). H5± 375 template puts roughly half its events in the 350–390 bin, with tails into 310–350 and 390–480 — read | (gap) (a,b) per-bin values; signal templates not on HEPData |
 | 7 | `atlas-wz-res-2023-fig7.png` | DY σ×B(W′→WZ) limits 250–5000 GeV + HVT A/B theory | **HEPData Table 12** (obs/exp/bands, 37 points). Obs 1.7 pb (250) → 4.7 fb minimum (1700) | (gap) theory curves |
 | 8 | `atlas-wz-res-2023-fig8.png` | VBF W′ σ×B limits 300–2000 GeV (ANN) + g_V c_H = 1–4 theory | **HEPData Table 13**. obs/exp 2.0–2.1 at 350–375 GeV, ~0.85 above 1 TeV | (gap) theory curves |
-| 9 | `atlas-wz-res-2023-fig9.png` | GM (a) σ×B, (b) sin θ_H (ANN), Γ/m > 5% and > 10% shaded | **HEPData Tables 14, 15** (table above). Γ/m > 0.05 boundary: sin θ_H ≈ 1 at 450 → 0.70 (600) → 0.51 (800) → 0.41 (1000); > 0.1: 1 at 600 → 0.73 (800) → 0.57 (1000) — read | (gap) width contours |
+| 9 | `atlas-wz-res-2023-fig9.png` | GM (a) σ×B, (b) sin θ_H (ANN), Γ/m > 5% and > 10% shaded | **HEPData Tables 14, 15** (table above). Γ/m > 0.05 boundary: sin θ_H ≈ 1 at 450 → 0.70 (600) → 0.51 (800) → 0.41 (1000); > 0.1: 1 at 600 → 0.73 (800) → 0.57 (1000) — read. **Cross-checked:** Γ/m = s_H²Γ₁/m from [[logan-zaro-gm-h5-vbf-benchmark-2015]] Table XII gives 5%: 0.69 / 0.51 / 0.40 and 10%: 0.71 / 0.56 at the same masses (text-provenance; within 0.02 of the reads) | contours themselves not on HEPData, but reproducible from the note's width table |
 | 10 | `atlas-wz-res-2023-fig10.png` | Cut-based VBF A×ε, GM and W′ | **HEPData Tables 10, 11**: GM 3.13–15.1%, W′ 3.62–7.75% | — |
 | 11 | `atlas-wz-res-2023-fig11.png` | Cut-based post-fit m_WZ: (a) CR, (b) ZZ CR, (c) SR with H5± 375 and W′ 600 ×10 | (c) **HEPData Table 3** (counts above). H5± 375 template (unscaled) peaks ≈ 51 events/50 GeV in 350–400 — read | (gap) (a,b) |
 | 12 | `atlas-wz-res-2023-fig12.png` | Cut-based VBF W′ limits | **HEPData Table 16** | (gap) theory curves |

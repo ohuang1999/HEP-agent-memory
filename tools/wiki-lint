@@ -135,6 +135,15 @@ for f in raw/*.md raw/*.txt raw/*.pdf; do
   grep -rqF "$(basename "$f")" wiki --include='*.md' || echo "  $f"
 done
 
+echo
+echo "== derived tables (raw/*.tsv: header, raw file exists + unchanged, every row re-parses exactly)"
+for f in raw/*.tsv; do
+  [ -e "$f" ] || continue
+  python3 tools/wiki-extract-tables --check "$f" | sed 's/^/  /'
+  grep -rqF "$(basename "$f")" wiki/sources --include='*.md' \
+    || echo "  $f: not referenced by any wiki/sources page (link it from data: and Not extracted)"
+done
+
 # ---------------------------------------------------------------- episodic layer
 echo
 echo "== EPISODIC LAYER"

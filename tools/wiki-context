@@ -224,6 +224,11 @@ cat <<'EOF'
   may state a claim that raw/ states precisely. Use `grep -a` in raw/ or files with odd
   bytes report as "Binary file matches" and stay invisible. raw/ is outside the mode gate:
   it is source material, not another run's experience.
+  Tabulated numbers: if raw/<slug>.*.tsv exists, copy values from it, not from the .md text
+  layer (which splits rows across lines, puts captions after the data and leaves page
+  numbers mid-table). Cite as "<slug> Table III row 25" with the TSV path. The TSV is
+  derived and script-checked against the .md; its `# raw:` header names the authority.
+  `ls raw/*.tsv` lists them; the source page names them under `data:`.
 
 --- 6. What to cite ---
   The bar is that the page changed a decision — a head, a mapping, an observable's

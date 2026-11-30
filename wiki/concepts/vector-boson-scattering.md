@@ -3,8 +3,8 @@ title: Vector boson scattering
 type: concept
 tags: [electroweak, vbs, ewsb, standard-model, measurement]
 created: 2026-09-28
-updated: 2026-11-29
-sources: [atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024, atlas-resonant-wz-lvll-2023]
+updated: 2026-11-30
+sources: [atlas-same-sign-ww-jj-2024, cms-charged-higgs-vbf-vv-2021, atlas-charged-higgs-vbf-combination-2024, atlas-resonant-wz-lvll-2023, logan-zaro-gm-h5-vbf-benchmark-2015]
 confidence: high
 ---
 
@@ -24,6 +24,7 @@ Without the Higgs, the longitudinal VV → VV amplitude grows with energy and vi
 - [[atlas-same-sign-ww-jj-2024]] — full-Run-2 ATLAS W±W±jj: σ_EW = 2.92 ± 0.22 (stat) ± 0.19 (syst) fb; statistics-dominated (7.4% vs 6.4% syst)
 - [[cms-charged-higgs-vbf-vv-2021]] — CMS turns the same-sign WW **and WZ** VBS selections into a resonance search. The SM EW W±W± and WZ become backgrounds fixed to NLO-corrected predictions (NLO QCD+EW lowers LO EW W±W± by 10–15% and EW WZ by 10%). Selection: m_jj > 500 GeV, |Δη_jj| > 2.5, Zeppenfeld max z*_ℓ < 0.75 (W±W±) / 1.0 (WZ)
 - [[atlas-charged-higgs-vbf-combination-2024]] — ATLAS combines its W±W±jj and WZjj VBS-based resonance searches in one fit. The WZ side uses an **ANN** (signal vs QCD+EW WZjj) in place of the plain m_jj/Δy_jj cut, and reconstructs m_WZ by solving for the neutrino p_z with a W-mass constraint. Post-fit EW W±W±jj normalisation 1.16 ± 0.11, QCD WZjj 0.73 ± 0.06.
+- [[logan-zaro-gm-h5-vbf-benchmark-2015]] — theory input for the resonance interpretation of the VBS selections below: NNLO VBF cross sections for all five H5 charge states (H5⁰ → WW/ZZ, H5± → WZ, H5±± → W±W±), 200–2000 GeV at 13 TeV. VBF is the only production mode, since H5 is fermiophobic.
 - [[atlas-resonant-wz-lvll-2023]] — the standalone ATLAS WZjj resonance search behind the combination. Two VBF selections on the same data: ANN (66 events in the SR) and cut-based m_jj > 500 GeV, |Δy_jj| > 3.5 (381 events). In both, EW WZjj is a background comparable to QCD WZjj (26 vs 29 events in the ANN SR, from HEPData). Also interprets VBF WZ in a fermiophobic [[heavy-vector-triplet]] W′
 - [[monte-carlo-generator-stack]] — VBS needs a non-default parton-shower recoil: Pythia's global ISR recoil puts too much radiation in the central region, so dipole recoil is used (per [[atlas-same-sign-ww-jj-2024]])
 
@@ -33,4 +34,4 @@ Without the Higgs, the longitudinal VV → VV amplitude grows with energy and vi
 - HL-LHC reach: the channel is statistics-limited today, so it scales with luminosity (inference; see [[systematic-uncertainty-dominance]]).
 
 ## Related
-[[effective-field-theory]] · [[georgi-machacek-model]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-charged-higgs-vbf-combination-2024]] · [[atlas-resonant-wz-lvll-2023]] · [[heavy-vector-triplet]] · [[standard-model]] · [[higgs-boson]] · [[unfolding]]
+[[effective-field-theory]] · [[georgi-machacek-model]] · [[logan-zaro-gm-h5-vbf-benchmark-2015]] · [[cms-charged-higgs-vbf-vv-2021]] · [[atlas-charged-higgs-vbf-combination-2024]] · [[atlas-resonant-wz-lvll-2023]] · [[heavy-vector-triplet]] · [[standard-model]] · [[higgs-boson]] · [[unfolding]]

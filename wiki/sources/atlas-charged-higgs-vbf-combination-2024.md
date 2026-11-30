@@ -3,7 +3,7 @@ title: "ATLAS: VBF H5± → WZ + H5±± → W±W± combination, full Run 2 (2024
 type: source
 tags: [hep, atlas, bsm-search, georgi-machacek, charged-higgs, vector-boson-scattering, combination, cls, hepdata, look-elsewhere]
 created: 2026-09-30
-updated: 2026-11-29
+updated: 2026-11-30
 author: The ATLAS Collaboration
 published: 2024-07-15 (arXiv v1); v2 2024-12-10; Phys. Lett. B 860 (2025) 139137
 url: https://arxiv.org/abs/2407.10798
@@ -26,7 +26,7 @@ confidence: high
 ## The physics
 
 - **Model:** GM H5plane benchmark. The custodial fiveplet (H5±±, H5±, H5⁰) is degenerate at m_H5 and fermiophobic. B(H5± → WZ) = B(H5±± → W±W±) = 100%. σ and Γ ∝ sin²θ_H. The intrinsic width is < 5% in the probed space, below the resolution. Higher-order mass splittings of a few GeV inside the fiveplet are ignored.
-- **Signal MC:** H± at NLO (MG5_aMC 2.7.2 + Pythia 8.186), H±± at LO (MG5_aMC 2.9.5 + Pythia 8.245), dipole-recoil shower. Normalised to NNLO GM cross sections, with scale/PDF/α_s uncertainties and a missing-NLO-EW uncertainty (per the Higgs XS WG recommendation, ref. [16]). LO vs NLO shapes show no significant difference.
+- **Signal MC:** H± at NLO (MG5_aMC 2.7.2 + Pythia 8.186), H±± at LO (MG5_aMC 2.9.5 + Pythia 8.245), dipole-recoil shower. Normalised to NNLO GM cross sections, with scale/PDF/α_s uncertainties and a missing-NLO-EW uncertainty (per the Higgs XS WG recommendation, ref. [16] = [[logan-zaro-gm-h5-vbf-benchmark-2015]]: ±7% on σ). The NNLO cross sections cite both [15] (YR4) and [16]. LO vs NLO shapes show no significant difference.
 - **Model-independent limits** are set on each state separately. The sin θ_H limit includes both at once.
 
 ## Selection and regions

@@ -6,7 +6,7 @@
 #   raw/<slug>.md              text layer, page markers, figure image markers
 #   raw/assets/<prefix>-figN.png   ONE CROPPED FIGURE PER FILE
 #
-# Usage: tools/wiki-ingest-pdf <file.pdf> <slug> [--prefix NAME] [--dpi N] [--assets-only]
+# Usage: tools/wiki-ingest-pdf <file.pdf> <slug> [--prefix NAME] [--dpi N] [--assets-only] [--tables LAYOUT]
 #   tools/wiki-ingest-pdf ~/Downloads/2601.17126.pdf 2026-01-hsu-evenet-foundation-model \
 #       --prefix evenet-2026
 #
@@ -16,9 +16,18 @@
 # --assets-only renders the figures and nothing else, leaving raw/<slug>.md untouched.
 #   Use it to backfill a source that was ingested text-only: raw/ is immutable, so an
 #   already-ingested text layer is never rewritten, only its figures are added beside it.
+# --tables LAYOUT then runs tools/wiki-extract-tables on raw/<slug>.md with that layout,
+#   writing derived raw/<slug>.<block>.tsv companions (see CLAUDE.md, Ingest step 0b).
+#   Opt-in because generic PDF table detection corrupts stacked uncertainties; each layout
+#   is a parser in wiki-extract-tables. Without the flag, the tool only reports how many
+#   "TABLE N." captions the text contains, so numeric tables are not missed silently.
+#   For a source already in raw/, skip this tool and run wiki-extract-tables directly.
 #
 # Requires PyMuPDF. On Perlmutter:
-#   module load python/3.13-26.8.0 && python3 -m pip install --user pymupdf
+#   module load python && python3 -m pip install --user pymupdf
+# Load the unversioned default, not a dated tag: NERSC retires tags (python/3.13-26.8.0
+# vanished by 2026-11-30). The --user site is per Python minor version, so a default
+# that moves to a new minor version needs the pip install re-run once.
 # The system python3 (3.6) has neither pip nor PyMuPDF.
 #
 # Figures are located by caption, then cropped to the artwork above the caption —
@@ -27,16 +36,18 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 
-[ $# -ge 2 ] || { echo "usage: wiki-ingest-pdf <file.pdf> <slug> [--prefix NAME] [--dpi N] [--assets-only]"; exit 1; }
+[ $# -ge 2 ] || { echo "usage: wiki-ingest-pdf <file.pdf> <slug> [--prefix NAME] [--dpi N] [--assets-only] [--tables LAYOUT]"; exit 1; }
 PDF="$1"; SLUG="$2"; shift 2
 DPI=300
 PREFIX=""
 ASSETS_ONLY=0
+TABLES=""
 while [ $# -gt 0 ]; do
   case "$1" in
     --dpi) DPI="$2"; shift 2;;
     --prefix) PREFIX="$2"; shift 2;;
     --assets-only) ASSETS_ONLY=1; shift;;
+    --tables) TABLES="$2"; shift 2;;
     *) echo "unknown arg: $1"; exit 1;;
   esac
 done
@@ -63,7 +74,7 @@ except ImportError:
         import fitz  # PyMuPDF < 1.24 import name
     except ImportError:
         sys.exit("PyMuPDF not found. On Perlmutter:\n"
-                 "  module load python/3.13-26.8.0\n"
+                 "  module load python\n"
                  "  python3 -m pip install --user pymupdf")
 
 os.makedirs("raw/assets", exist_ok=True)
@@ -362,3 +373,17 @@ with open(f"raw/{slug}.md", "w", encoding="utf-8") as fh:
 print(f"\nwrote raw/{slug}.md ({len(doc)} pages, {len(fig_file)} figures cropped)")
 print(f"Next: fill the frontmatter, then tell the agent `ingest raw/{slug}.md`")
 PY
+
+# ---- numeric tables: derived TSV companions (opt-in; see --tables above)
+if [ -n "$TABLES" ]; then
+  python3 tools/wiki-extract-tables "raw/$SLUG.md" --layout "$TABLES"
+  for t in raw/"$SLUG".*.tsv; do python3 tools/wiki-extract-tables --check "$t"; done
+  echo "Verify before relying on it: row counts per table, >= 3 spot-checks per table vs raw/$SLUG.md,"
+  echo "and every value the source page quotes (CLAUDE.md, Ingest step 0b)."
+else
+  ncap=$(grep -acE '^(TABLE|Table) [0-9IVXL]+[.:]' "raw/$SLUG.md" || true)
+  if [ "${ncap:-0}" -gt 0 ]; then
+    echo "note: raw/$SLUG.md has $ncap caption-like \"TABLE N.\" line(s). If a consumer may copy values from them,"
+    echo "      add a layout to tools/wiki-extract-tables and run: tools/wiki-extract-tables raw/$SLUG.md --layout <name>"
+  fi
+fi

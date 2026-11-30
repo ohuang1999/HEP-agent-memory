@@ -3,7 +3,7 @@ title: "CMS: VBF charged Higgs → W±W± / WZ search, full Run 2 (2021)"
 type: source
 tags: [hep, cms, bsm-search, georgi-machacek, charged-higgs, vector-boson-scattering, null-result, cls, hepdata]
 created: 2026-09-28
-updated: 2026-09-30
+updated: 2026-11-30
 author: The CMS Collaboration
 published: 2021-04-10 (arXiv v1); v2 2021-08-12; Eur. Phys. J. C 81 (2021) 723
 url: https://arxiv.org/abs/2104.04762
@@ -31,7 +31,7 @@ In the Georgi–Machacek model the custodial fiveplet H5 (H5±±, H5±, H5⁰) i
 - **H±± → W±W± → ℓ±νℓ′±ν** (two same-sign leptons), via W±W± fusion (Fig. 1 right)
 - **H± → W±Z → ℓ±νℓ′±ℓ′∓** (three leptons), via W±Z fusion (Fig. 1 left)
 
-Signal generated with MG5_aMC 2.4.2 at LO; cross sections normalised to **NNLO** GM predictions (ref. [21]). The narrow-width assumption is Γ ≲ 0.05 m, stated to be below the experimental resolution.
+Signal generated with MG5_aMC 2.4.2 at LO; cross sections normalised to **NNLO** GM predictions (ref. [21] = [[logan-zaro-gm-h5-vbf-benchmark-2015]], which also supplies BR(H5 → VV) = 100%). The narrow-width assumption is Γ ≲ 0.05 m, stated to be below the experimental resolution.
 
 ## Selection (Table 1)
 
