@@ -9,7 +9,7 @@ published: 2015-04-30 (LHC Higgs Cross Section Working Group public note LHCHXSW
 url: https://cds.cern.ch/record/2002500
 raw: raw/2015-04-logan-zaro-gm-h5-vbf-benchmark.md
 assets: gm-h5-vbf-2015
-data: in-document tables only (Tables I–XIII); no HEPData record. INSPIRE 1400940
+data: raw/2015-04-logan-zaro-gm-h5-vbf-benchmark.tables.tsv (Tables I–X, 1170 rows: every sigma_1 row × LO/NLO/NNLO) and raw/2015-04-logan-zaro-gm-h5-vbf-benchmark.widths.tsv (Tables XI–XIII, 147 rows) — derived by tools/wiki-extract-tables, layout lhchxswg-2015-001; cite as Table N row k. No HEPData record. INSPIRE 1400940
 confidence: high
 ---
 
@@ -36,7 +36,7 @@ confidence: high
 - **Width.** Γ/m₅ is nearly identical for the three states and **stays below 10% for all points allowed** by the theory constraints (§III.B, Fig. 1). The upper bound on s_H above ≈ 500 GeV comes from tree-level perturbative unitarity of 2 → 2 VV/H scattering (§III.A).
 - **Prior limit.** A recast of an ATLAS W±W±jj measurement (Chiang, Kanemura, Yagyu 2014) excludes H5±± for m₅ ≈ 140–400 GeV at s_H = 0.5.
 - **Cross sections.** VBF@NNLO, structure-function approach (VBF as double DIS). Exact to NLO apart from LO interference terms below 0.1%; NNLO non-factorisable pieces are negligible. MSTW2008 at matching order, 68% CL. α_s(M_Z) = 0.13939 / 0.12018 / 0.11707 at LO / NLO / NNLO. μ_R, μ_F = virtuality of each quark line's V, varied independently over ×[½, 2]. Electroweak inputs: G_F = 1.16637×10⁻⁵ GeV⁻², M_W = 80.398, M_Z = 91.1876, Γ_W = 2.141, Γ_Z = 2.4952 GeV.
-- **Size of corrections.** At 8 TeV, NLO raises LO by 6–7% and NNLO adds at most 1%. NNLO scale uncertainty ≲ 1%; PDF uncertainty ≈ 2%. Over the full 13 TeV tables the PDF uncertainty reaches 5.5% (H5⁻⁻ at 2 TeV).
+- **Size of corrections.** At 8 TeV, NLO raises LO by 6–7% (the paper's text; its tables give 3.4–8.7%, see Contradictions) and NNLO adds at most 1%. NNLO scale uncertainty ≲ 1%; PDF uncertainty ≈ 2%. Over the full 13 TeV tables the PDF uncertainty reaches 5.5% (H5⁻⁻ at 2 TeV).
 - **Missing NLO EW:** ±7% on σ, ±12% on each partial width. Both are taken from the size of the SM Higgs NLO EW corrections below 700 GeV. For H5⁰, the total-width uncertainty is fully correlated (±12%) and the BR(WW) uncertainty fully anticorrelated (the maximally conservative choice).
 - **Outlook.** Recommends a fully differential NLO+PS study (MG5_aMC) and says the full one-loop EW renormalisation of the GM model is the largest remaining theory gap.
 
@@ -48,7 +48,7 @@ confidence: high
 
 ## Notable data
 
-All values are text-provenance (PDF text-layer tables), parsed and spot-checked against the raw file.
+All values are text-provenance (PDF text-layer tables). Every row of every table is in the derived TSVs named under `data:`; the selected rows below match them exactly (92 values checked 2026-11-30).
 
 **NNLO σ₁ (s_H = 1) at √s = 13 TeV, pb** (Tables III, IV, VII, VIII, X; 49 mass points, 200–2000 GeV):
 
@@ -92,12 +92,12 @@ All values are text-provenance (PDF text-layer tables), parsed and spot-checked 
 | 800 | 0.505 | 0.714 | **4.9%** | 1.2% |
 | 1000 | 0.399 | 0.564 | **7.8%** | 2.0% |
 | 1500 | 0.263 | 0.372 | 18% | 4.5% |
-| 2000 | 0.196 | 0.278 | 33% | 8.1% |
+| 2000 | 0.196 | 0.278 | 32% | 8.1% |
 
 - Matches the Γ/m boundaries read off ATLAS WZ Fig. 9 ([[atlas-resonant-wz-lvll-2023]]): 5%: 0.70 / 0.51 / 0.41 at 600 / 800 / 1000 GeV; 10%: 0.73 / 0.57 at 800 / 1000. Agreement ≤ 0.02 in s_H.
 - The 10% contour reaches s_H = 0.278 at 2 TeV, the same value as the top contour at the right edge of Fig. 1.
 - **Charge asymmetry** *(inference)*: σ₁(H5⁺⁺)/σ₁(H5⁻⁻) at 13 TeV is 2.3 at 200 GeV, 4.2 at 1 TeV, 6.5 at 2 TeV. H5⁺/H5⁻ is 1.5 → 2.5. This is the valence u/d imbalance growing with x. A search that sums charges is dominated by the positive state at high mass.
-- 13 TeV NNLO/LO = 1.04–1.10 across all states and masses; NNLO/NLO = 0.997–1.014. LO scale uncertainty reaches ≈ +22%.
+- 13 TeV NNLO/LO = 1.04–1.10 across all states and masses; NNLO/NLO = 0.997–1.014. LO scale uncertainty reaches +23.4% (H5⁻⁻, Table IV).
 
 ## Automation surface
 **Already automated:**
@@ -122,11 +122,12 @@ All values are text-provenance (PDF text-layer tables), parsed and spot-checked 
 | 1 | `gm-h5-vbf-2015-fig1.png` | (m₅, s_H) plane, 200–2000 GeV × 0–0.8: red GMCALC 1.0.1 scan points allowed by theory + indirect constraints; Γ/m contours 0.10, 0.03, 0.01, 0.003 (top to bottom; H5⁰ solid, H5± long-dash, H5±± short-dash, nearly coincident); blue curve = W±W±jj recast exclusion (above is excluded) | Contour values from the caption. Allowed region's upper edge ≈ 0.70–0.72 at 200–400 GeV, ≈ 0.6 at 600, ≈ 0.45 at 1000, ≈ 0.27 at 2000 GeV — read. It lies below the 10% contour everywhere, as the text states. Blue curve rises from s_H ≈ 0.39 at 200 GeV through 0.5 at ≈ 400 GeV to 0.8 at ≈ 620 GeV — read (consistent with "140–400 GeV at s_H = 0.5"). Contours are reproducible exactly from Tables XI–XIII (above) | (gap) per-point scan content; scan density is not a probability and is not interpreted |
 
 ## Not extracted
-- Full per-mass-point tables (29 rows at 8 TeV, 49 at 13 TeV, LO/NLO/NNLO with asymmetric scale and PDF uncertainties) are summarised above at selected masses only. Full rows are in `raw/`; a parsed TSV was made during ingest but not kept in the repo.
+- Nothing from the tables: the selected masses above are a summary, and **every row** (29 at 8 TeV, 49 at 13 TeV, LO/NLO/NNLO with asymmetric scale and PDF uncertainties; all three width tables with BR(H5⁰ → WW) ± EW) is in `raw/2015-04-logan-zaro-gm-h5-vbf-benchmark.tables.tsv` and `.widths.tsv`. Columns `table` and `row` give the printed Table N, row k. The raw `.md` is the authority; `tools/wiki-lint` re-parses both files from it on every run.
 - Full Γ₁ tables at 20–50 GeV spacing and per-point BR(H5⁰ → WW) uncertainties beyond 200 and 2000 GeV.
 - The H3 / singlet sector, beyond what is needed to justify BR = 1.
 
 ## Contradictions / tensions
+- **The paper's "6–7%" NLO correction vs its own tables.** §III.A says NLO QCD corrections raise the LO cross section by 6–7% (8 TeV). Tables I, II, V, VI and IX give NLO/LO = 1.034–1.087, depending on the state: H5⁺⁺ 1.034–1.053, H5⁺ 1.038–1.058, H5⁰ 1.048–1.063, H5⁻ 1.062–1.074, H5⁻⁻ 1.082–1.087 (computed from the derived TSV). The text is a rounded mid-range, not a bound. Use the tables.
 - **The note's benchmark line vs its own Fig. 1** *(inference)*. Eq. 17 recommends s_H = 0.5 up to m₅ = 1000 GeV. At 1000 GeV that gives Γ/m = 7.8%, above the 5% narrow-width assumption the experiments use ([[atlas-same-sign-ww-jj-2024]], [[cms-charged-higgs-vbf-vv-2021]]). The allowed region tops out at ≈ 0.45 there (Fig. 1 — read). At 800 GeV s_H = 0.5 gives Γ/m = 4.9%. The ATLAS searches switch to 0.25 above **800** GeV, not 1000, "to be compatible with present constraints" ([[atlas-same-sign-ww-jj-2024]]; [[atlas-resonant-wz-lvll-2023]] cites Logan–Reimer 2017 for this). This note's own Fig. 1 and Table XII already show both problems at 1000 GeV: s_H = 0.5 is above the allowed region and above Γ/m = 5%.
 - **"Below 10%" vs the experiments' "below 5%".** The note says allowed points have Γ/m < 10%. The experiments assume < 5% for their narrow-width templates and shade 5–10% separately (ATLAS WZ Fig. 9). Those are two different statements: a theory limit and a resolution assumption.
 

@@ -14,7 +14,7 @@ most valuable pages are the ones that bridge them. See [[ml-in-hep-analysis]] fo
 
 | Layer | Path | Who writes it | Rule |
 |---|---|---|---|
-| Raw sources | `raw/` | human | **Immutable.** Read, never edit, never delete. |
+| Raw sources | `raw/` | human | **Immutable.** Read, never edit, never delete. The one exception is `raw/<slug>.<block>.tsv`, which is generated: regenerate it with the command in its header, never hand-edit it. |
 | Wiki | `wiki/` | LLM | You create, update, cross-link, and prune. |
 | Run artifacts | `archive/`, pipeline `run/` dirs | pipeline | **Immutable.** Read, never edit. The `raw/` of the episodic layer. |
 | Episodic | `wiki/episodes/`, `wiki/recipes/`, `wiki/playbook.md` | LLM (reflector) | You create and curate. Written **only after a run's result is final**. |
@@ -29,7 +29,8 @@ the relative path in the Layers table above a lie that episodes worked around wi
 paths. Nothing here except `CLAUDE.md` was ever a Claude Code convention.)
 
 ```
-raw/                  sources, one file per source; raw/assets/<prefix>-figN.png for figures
+raw/                  sources, one file per source; raw/assets/<prefix>-figN.png for figures;
+                      raw/<slug>.<block>.tsv — derived numeric tables (see Ingest step 0b)
 archive/              run artifacts, immutable — gitignored (~140 MB), cited by episodes
 wiki/
   index.md            catalog of every page (content-oriented)
@@ -44,7 +45,7 @@ wiki/
   recipes/<task>/     scored, reusable configurations; lineage kept, never deleted
   playbook.md         procedural memory: transferable rules, read IN FULL at plan time
   _templates/         page skeletons — copy these
-tools/                wiki-search, wiki-lint, wiki-new, wiki-episode, wiki-ingest-pdf, playbook-apply (see below)
+tools/                wiki-search, wiki-lint, wiki-new, wiki-episode, wiki-ingest-pdf, wiki-extract-tables, playbook-apply (see below)
   wiki-context        the retrieval entry point for *consuming* agents — see `## Consumers`
   retrieval-slots.tsv the query vocabulary wiki-context hands consumers; curated here
 RETRIEVAL.md          the contract for agents that read this wiki (CLAUDE.md is for the one that writes it)
@@ -110,6 +111,23 @@ Trigger: "ingest raw/foo.md" or a new file appears in `raw/`.
    without anyone noticing. (This happened: the 2026-01 EveNet ingest captured the text layer
    only, so the per-mass-point sensitivities in its Fig. 2 — the benchmark's actual result —
    exist nowhere in this wiki. Only the ratios the body text happened to quote survived.)
+0b. **Tables a consumer may copy values from get a derived companion.**
+   `tools/wiki-extract-tables raw/<slug>.md --layout <name>` (or `wiki-ingest-pdf … --tables <name>`)
+   writes `raw/<slug>.<block>.tsv`, one file per column schema (e.g. `.tables.tsv`, `.widths.tsv`).
+   It is derived and script-generated. **The raw text remains the authority: if the two disagree,
+   the TSV is wrong.** Each file opens with `#` header lines (raw file and its sha256, layout,
+   command, date, tables covered). Every row carries `table` and `row` (1-based, as printed), so a
+   value is citable as "Table III row 25". Values are copied exactly as printed: `a · 10−b` → `ae-b`,
+   Unicode minus → `-`, no rounding, no interpolation. Name the files in the source page's `data:`.
+   Extraction is opt-in and per-layout, because generic PDF table detection is not reliable:
+   PyMuPDF's `find_tables` interleaves stacked asymmetric uncertainties (`+7.8%/−6.8%` →
+   `+ −7 6. .8 8%`). A new layout is a parser function that asserts its row structure and raises on
+   anything unexpected. Before relying on a new extraction, check row counts per table, at least 3
+   spot checks per table against the raw text, and every value the source page already quotes.
+   `tools/wiki-lint` re-parses every `raw/*.tsv` from its raw file and requires an exact match.
+   (First use: [[logan-zaro-gm-h5-vbf-benchmark-2015]], whose cross-section rows span 7 lines each
+   with the caption after the data. Checking the page against the TSV found two errors in numbers
+   summarised by hand: a mis-rounded percentage and a maximum taken over one table instead of five.)
 1. Read the source in full, then **view every figure image it links**. Not "images that
    matter" — you cannot know which matter before looking, and a caption promising numeric
    panels is exactly the case where the text is least sufficient. For each figure, record
@@ -261,7 +279,8 @@ Verb is one of `ingest | query | lint | refactor | run | reflect`. Keep the `## 
 
 ## Hard rules
 
-1. Never modify or delete anything in `raw/`.
+1. Never modify or delete anything in `raw/`. Sole exception: regenerating a derived `raw/<slug>.<block>.tsv`
+   with the command in its own header (see Ingest step 0b).
 2. Never invent a fact or a citation. Unknown is a valid wiki entry — write `TODO` or `(gap)`.
 3. Never leave `index.md` or `log.md` stale after a write — same pass, not later.
 4. Prefer updating an existing page over creating a near-duplicate; check `index.md` first.
