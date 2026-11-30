@@ -3,7 +3,7 @@ title: Overview
 type: meta
 tags: []
 created: 2026-08-19
-updated: 2026-11-29
+updated: 2026-11-30
 confidence: low
 ---
 
@@ -49,7 +49,7 @@ The **agent** half is still empty. Nothing here describes an LLM agent, a memory
 | The precision bottleneck | now known to be regime-dependent, not universal | [[systematic-uncertainty-dominance]] |
 | Tooling and data infrastructure | stubs, plus three real ones | [[root-roofit]] · [[trexfitter]] · [[hepdata]] · [[cms-open-data]] · [[nersc-perlmutter]] |
 | Reproducibility / released pipelines | one code source; runs halfway | [[evenet-tt2l-qc-study-code-2026]] · [[hepdata]] · [[root-roofit]] · [[unfolding]] |
-| Agents in scientific workflow | **still no sources** | [[ml-in-hep-analysis]] · [[benchmarking-agent-memory-in-hep]] |
+| Agents in scientific workflow | **one source, a rule file rather than a paper**: [[evenet-agent]]'s unfolding skill, which disagrees with the playbook on two points | [[evenet-agent-unfolding-skill-2026]] · [[evenet-agent]] · [[ml-in-hep-analysis]] · [[benchmarking-agent-memory-in-hep]] |
 | Open physics frontier | named, not measured | [[higgs-self-coupling]] |
 
 ## Hubs

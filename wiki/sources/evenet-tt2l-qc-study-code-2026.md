@@ -3,7 +3,7 @@ title: "EveNet-HEP/TT2L-QC-Study — released analysis code for the tt̄ quantum
 type: source
 tags: [ml, hep, top-quark, entanglement, unfolding, code, reproducibility, methods, evenet]
 created: 2026-09-02
-updated: 2026-09-15
+updated: 2026-11-30
 author: EveNet-HEP (GitHub org; authors of [[evenet-foundation-model-2026]])
 published: 2026-08-16 (HEAD commit ba0f905)
 url: https://github.com/EveNet-HEP/TT2L-QC-Study
@@ -94,6 +94,8 @@ These are not claims the source makes; they are properties of the released imple
 3. **The response matrix has no acceptance correction.** `unfold.py:61-63` guards with `if truth_val != np.nan`, which is always true (NaN compares unequal to everything, including itself). The `response.Miss(truth_val, weight)` branch is therefore unreachable, and events reconstructed as NaN by `mask_invalid` are filled as ordinary entries rather than registered as misses. The same pattern at lines 81 and 83 makes the histogram guards no-ops. An SVD unfold without `Miss` entries corrects for migration but not for inefficiency *(inference on the consequence; the dead branch itself is plain)*.
 
    **The inferred consequence is wrong — measured, three times.** Reproducing the defect and the correction side by side gives *bit-identical* results in every field: [[ep-0001-hsu-bench3-helicity-repro]] (measurement of ROOT's actual behaviour), [[ep-0002-tt2l-qc-entangle]] (four-variant matrix), [[ep-0003-hsu-1p5pct-repro]] (`defect` vs `accfix` keys of `analysis/stageC/results.json`). `Fill(NaN, truth, w)` sends the entry to the x-overflow of `Hresponse` while still filling `Htruth` — which is what `Miss()` would have done. The dead branch is real; the missing acceptance correction is not.
+
+   The [[evenet-agent]] pipeline's unfolding resource now forbids the pattern ("use `isnan()` … never `!= np.nan`"). It still states the stronger consequence, that losing `Miss` loses acceptance (per [[evenet-agent-unfolding-skill-2026]]).
 
 4. **The released `configs_TT2L/options.yaml` silently freezes `InvisibleInputProjector` at random initialisation.** The file lists no `InvisibleInputProjector` block under `Training.Components`, where the framework's own `share/options/options.yaml:27-33` does. `scripts/engine.py:1287-1307` builds optimizer groups by iterating *config entries*, not model modules, and `engine.py:1189-1210` builds optimizers only from those groups — so the module is constructed, sits on the neutrino-generation input path (`evenet/network/evenet_model.py:322-325`), and is never updated. It is also absent from the released 20M checkpoint, so it is random *and* frozen. Verified from the run's own rank log, which prints `generation: modules: ['TruthGeneration']` under this config versus `['InvisibleInputProjector', 'TruthGeneration']` under the shared one (per [[ep-0003-hsu-1p5pct-repro]]). Nothing warns. Anyone running the released recipe verbatim inherits this.
 

@@ -1,14 +1,14 @@
 ---
 title: Index
 type: meta
-updated: 2026-11-29
+updated: 2026-11-30
 ---
 
 # Index
 
 Catalog of every page in the wiki. Updated on every ingest. Read this first when answering a query.
 
-**Domain:** agentic AI for high-energy physics · **Counts:** sources 9 · entities 15 · concepts 27 · questions 1 · episodes 4 · recipes 4 · playbook entries 17
+**Domain:** agentic AI for high-energy physics · **Counts:** sources 11 · entities 16 · concepts 28 · questions 1 · episodes 4 · recipes 4 · playbook entries 17
 
 ## Meta
 - [[overview]] — the map of the domain; start here
@@ -55,6 +55,7 @@ in `warm-start` mode. Never deleted — superseded entries are kept as stepping 
 | [[cms-charged-higgs-vbf-vv-2021]] | CMS, *Search for charged Higgs bosons produced in vector boson fusion processes and decaying into vector boson pairs*, EPJC 81 (2021) 723 (arXiv:2104.04762) — **first CMS-authored source**; VBF H±± → W±W± + H± → WZ, no significant excess, s_H > 0.20–0.35 excluded; the "less sensitive" search ATLAS cites. Matched-mass comparison: it does not exclude the ATLAS 450 GeV best fit. HEPData 102461 (covariance; 3 traps) | 2021-08 | 12 pages |
 | [[atlas-charged-higgs-vbf-combination-2024]] | ATLAS, *Combination of searches for singly and doubly charged Higgs bosons produced via vector-boson fusion*, PLB 860 (2025) 139137 (arXiv:2407.10798) — H±± → W±W± + H± → WZ joint fit, 140 fb⁻¹; sin θ_H > 0.10–0.36 excluded (strongest to date); excess moves to **375 GeV, 3.3σ local / 2.5σ global**, the two channels peak 75 GeV apart. HEPData 153847 (per-channel + combined limits, no likelihood) | 2024-12 | 12 pages |
 | [[atlas-resonant-wz-lvll-2023]] | ATLAS, *Search for resonant WZ production in the fully leptonic final state*, EPJC 83 (2023) 633 (arXiv:2207.03925) — the **WZ input to the combination**; DY HVT W′ excluded < 2.4/2.5 TeV; VBF H5± and W′ via an ANN, 2.8σ local / 1.6σ global at 375 GeV; **cut-based VBF selection published for reinterpretation costs 1.45–1.93× in expected σ×B**, and shows no 375 GeV excess. HEPData 129151 (18 tables, events/50 GeV, 3 cutflows not in the paper) | 2023-08 | 15 pages |
+| [[evenet-agent-unfolding-skill-2026]] | Yue Xu, `evenet-agent/agent-resources/result-synthesizer/unfolding.md`. **First agent-facing source**: the RooUnfold rules the pipeline's `result-synthesizer` reads (Fill/Miss/Fake, `isnan`, joint binning, real-truth `extra_save`, three closure plots, `Hunfold(2)` + quadrature). Silent on the regulariser and on response-sample independence; **contradicts [[P-005]]/[[P-016]] (closure to truth as success) and [[P-009]] (quadrature)** | 2026-09 | 7 pages |
 
 ## Entities
 
@@ -67,7 +68,8 @@ in `warm-start` mode. Never deleted — superseded entries are kept as stepping 
 | [[lhc]] | facility | Proton–proton collider; Run 2 = 139/140 fb⁻¹ at 13 TeV; HL-LHC = 3 ab⁻¹ | 7 |
 | [[cern]] | org | Host laboratory — thin stub | 1 |
 | [[hepdata]] | infrastructure | Machine-readable published results — a disclosure ladder that is not totally ordered, and records with their own errors | 8 |
-| [[root-roofit]] | software | The C++ statistics stack HEP combinations are built in; RooUnfold is the reproduction wall | 4 |
+| [[root-roofit]] | software | The C++ statistics stack HEP combinations are built in; RooUnfold is the reproduction wall; `Hunfold` error-treatment enum | 5 |
+| [[evenet-agent]] | framework | The multi-agent EveNet pipeline this wiki serves and whose runs are the episodes; holds its own rule files, which disagree with the playbook on unfolding | 1 |
 | [[monte-carlo-generator-stack]] | framework | MadGraph → Pythia → Delphes → RooUnfold; and the collaboration version, where every generator choice becomes a systematic | 7 |
 | [[evenet]] | model | Event-level foundation model; open weights; 500M pretraining events; a downstream fine-tune is one LR ratio and ~2 h × 16 A100 | 2 |
 | [[cms-open-data]] | infrastructure | Real CMS collision data + full-sim MC, per-sample DOIs — the outsider's route to genuine LHC events | 1 |
@@ -92,7 +94,7 @@ in `warm-start` mode. Never deleted — superseded entries are kept as stepping 
 | [[quantum-tomography]] | Reconstruct ρ, not one inequality — 2/4/15 parameters, fixed basis, positivity constraint; proposed 2021, still not performed | 2 |
 | [[chsh-bell-inequality]] | √2\|−C_rr + C_nn\| ≤ 2; ~2σ even at HL-LHC — and now an implemented estimator, in the region where it cannot fire | 2 |
 | [[helicity-basis]] | {k̂, r̂, n̂} — the triad C is quoted in; **contested**: the origin paper says the fixed beam basis is required for tomography | 4 |
-| [[unfolding]] | Detector correction as an inverse problem — where sensitivity goes to die; still unchallenged in 2026, and the 2026 pipeline skips the stability sweep | 3 |
+| [[unfolding]] | Detector correction as an inverse problem — where sensitivity goes to die; still unchallenged in 2026, and the 2026 pipeline skips the stability sweep |; the agent pipeline's own rules skip the regulariser and read closure-to-truth as success | 5 |
 | [[fast-detector-simulation]] | Delphes; enables outside phenomenology, pretrains foundation models — and ATLAS rations full sim too | 3 |
 | [[foundation-models-in-hep]] | One pretrained backbone, many analyses; the compute economics (~2 h × 16 A100 per fine-tune) — and the calibration barrier | 3 |
 | [[hybrid-pretraining-with-simulation-labels]] | Why SSL alone is the wrong recipe when your simulator ships perfect truth labels; the ladder is one LR ratio | 2 |

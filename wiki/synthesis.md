@@ -3,7 +3,7 @@ title: Synthesis
 type: meta
 tags: []
 created: 2026-08-19
-updated: 2026-11-29
+updated: 2026-11-30
 confidence: low
 ---
 
@@ -12,6 +12,18 @@ confidence: low
 The evolving thesis. Opinionated by design; revised as sources arrive.
 
 ## Current position
+
+**After eleven sources: the eleventh is the first written *for* an agent. It shows the pipeline's procedural memory and this wiki's disagree.**
+
+[[evenet-agent-unfolding-skill-2026]] is the RooUnfold rule file that [[evenet-agent]]'s `result-synthesizer` reads. Most of it agrees with what the episodes learned: fill every truth-valid event, test with `isnan()`, use real truth particles, show truth / reco / unfolded side by side. Two of its rules contradict the [[playbook]]:
+- it treats an unfold landing near truth as success, which is exactly the pinning artefact behind [[P-005]] and [[P-016]];
+- it calls quadrature over separately unfolded C_ij valid, where [[P-009]] calls it a lower bound.
+
+It is also silent on the regulariser and on whether the response sample is independent: the two things this wiki has flagged most about the same pipeline.
+
+**What moves.** The memory-design question in [[benchmarking-agent-memory-in-hep]] is no longer hypothetical. A pipeline with two rule stores (one hand-written, one distilled from runs) can hold opposite rules for one step, read by different agents. The episodes were written from the second store and never saw the first *(inference)*. Agents in scientific workflow now have one source, and it is a rule file, not a paper.
+
+---
 
 **After ten sources — the tenth is the WZ half of that combination, and it brings the first published measurement of what an ML selection costs the people who cannot run it.**
 
@@ -173,6 +185,7 @@ One negative observation deserves standing: the t̄t paper solves a hard inferen
 | The ATLAS H5 excess (450 GeV in H±± alone, 375 GeV combined) is a fluctuation, not a signal | **medium** | 2.5σ global; the same region is where the SM m_T distribution is mismodelled ([[atlas-same-sign-ww-jj-2024]]); CMS reports no significant excess ([[cms-charged-higgs-vbf-vv-2021]]); **adding the WZ channel leaves the global at 2.5σ, and the two channels peak 75 GeV apart** ([[atlas-charged-higgs-vbf-combination-2024]]); **the WZ leg's 350–390 GeV excess (12 vs 4.6) is absent from the cut-based selection of the same paper (38 vs 37.5 at 350–400)** ([[atlas-resonant-wz-lvll-2023]]) | the mismodelling and the excess cannot be separated in the published fit; **the CMS limit does not exclude the ATLAS best-fit σ×B, and CMS also fluctuates up at 500 GeV** — the CMS non-observation is weaker evidence than its prose suggests |
 | An unreleased ML selection costs reinterpreters ~1.5–1.9× in reach; shipping the model would remove the trade | **medium–low** | [[atlas-resonant-wz-lvll-2023]]: cut-based vs ANN expected σ×B 1.45–1.93 (GM), 1.20–1.51 (W′), same data, both on HEPData 129151 | one analysis; the cut-based selection was not optimised as hard as the ANN, so the ratio may overstate the ML gain; no source has released a selection model to test the second half |
 | A measurement's reusable core is selection + background model + nuisances; the "science" is the observable choice | **medium** | one analysis, three result types from one likelihood ([[atlas-same-sign-ww-jj-2024]]) | one source; other analyses may not factor this cleanly |
+| The evenet-agent pipeline's hand-written unfolding rules conflict with the rules distilled from its own runs | **medium–high** | [[evenet-agent-unfolding-skill-2026]] vs [[P-005]], [[P-009]], [[P-016]] (all from four episodes) | the skill file may have been superseded or deleted upstream; version read by each run unknown |
 | Reproducibility fails on the statistics dependency, not the model | ~~medium~~ → **low** | ML half in a pinned public container; the README points at CERN GitLab SSH + a source ROOT build — but the public route works ([[ep-0004-tt2l-spincorr-repro]]) | the caveat recorded here was the correct one: RooUnfold does have a public remote the repo does not point at, and it is sufficient. The barrier is a bad install doc |
 
 ## Live tensions

@@ -353,3 +353,15 @@ Recent activity: `grep "^## \[" wiki/log.md | tail -5`
 - raw metadata error (not edited, raw/ is immutable): the frontmatter says EPJC 83 (2023) **663**; the PDF header says **633**. The wiki uses 633.
 - tooling note (propagated to `hepdata`): HEPData 129151 stores variable-width bins as **events / 50 GeV**, unlike 153847's events/GeV. Setting a custom `User-Agent` on curl returned a Cloudflare challenge page (HTML, HTTP 200) instead of the archive; curl's default client worked.
 - correction during ingest: a draft line on `cls-limit-setting` claimed this was the first source to quantify the asymptotic-vs-toys check; [[atlas-exotic-higgs-4b-6b-2025]] already does ("better than 10%"). Reworded before commit.
+
+## [2026-11-30] ingest | evenet-agent result-synthesizer skill: Unfolding (RooUnfold)
+- raw: `raw/2026-09-xu-evenet-agent-unfolding-skill.md`, a verbatim copy of `xuyue1231/evenet-agent` `agent-resources/result-synthesizer/unfolding.md` (file last changed 7e3682f, 2026-09-02; copied at 35e501c). Markdown, not a PDF: no figures, no `assets:`. Read in full.
+- pages: created `sources/evenet-agent-unfolding-skill-2026`, `entities/evenet-agent`; updated `unfolding` (new section: the pipeline's own rules + a 3-row disagreement table), `root-roofit` (ErrorTreatment enum, Fill/Miss/Fake API), `evenet-tt2l-qc-study-code-2026` (defect 3 cross-link), `synthesis` (new position after eleven sources + claim row), `overview` (agents thread: first source), `index`
+- notable: **first source written *for* an agent**. It overlaps with the playbook heavily, but contains no regulariser / stability-sweep guidance and never asks whether the response sample is independent.
+- contradiction flagged: the skill reads "a correct unfold should land close to the truth-direct value" as validation. [[P-005]]/[[P-016]] and [[ep-0004-tt2l-spincorr-repro]] (agreement to 1.4×10⁻⁷) say same-sample closure is guaranteed by construction.
+- contradiction flagged: the skill calls quadrature over separately unfolded C_ij valid. [[P-009]] says it is a lower bound (same events).
+- contradiction flagged (partial): the skill says the `!= nan` bug loses acceptance via the dead `Miss`. Four episodes measured it harmless for the `Fill(NaN, truth)` pattern. The rule itself (`isnan()`) stands.
+- inference recorded: §4 requests `Hunfold(2)` full covariance, then propagates per-bin σ only, so intra-histogram correlations are dropped.
+- playbook not edited: an ingest is not a reflect, and playbook deltas come only from episodes.
+- process note: a second concurrent session briefly wrote a duplicate page (`xu-evenet-agent-unfolding-skill-2026`) and an `unfolding` section for this same raw file; it removed them before this pass. Unverified claim from that session: the upstream file was deleted on 2026-11-30 and its content moved here. Not asserted on any page.
+- mechanical: the index `Counts` line was stale before this ingest (sources 9 / concepts 27 vs 10 / 28 on disk); corrected to 11 / 16 / 28.

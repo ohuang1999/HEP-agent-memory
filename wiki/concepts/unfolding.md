@@ -3,8 +3,8 @@ title: Unfolding
 type: concept
 tags: [hep, statistics, methods, inverse-problems, automation]
 created: 2026-08-23
-updated: 2026-09-28
-sources: [severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, evenet-tt2l-qc-study-code-2026, atlas-same-sign-ww-jj-2024]
+updated: 2026-11-30
+sources: [severi-quantum-tops-entanglement-2022, evenet-foundation-model-2026, evenet-tt2l-qc-study-code-2026, atlas-same-sign-ww-jj-2024, evenet-agent-unfolding-skill-2026]
 confidence: high
 ---
 
@@ -93,5 +93,26 @@ Why it can skip regularisation here: bins were chosen for roughly equal expected
 
 Also: signal events that pass reconstruction but fail the fiducial cuts (31% of EW SR signal) are scaled by the same μ as the bin they reconstruct in. That is a modelling assumption, not a correction.
 
+## The agent pipeline's own unfolding rules (2026)
+
+[[evenet-agent]] ships a resource file its `result-synthesizer` reads before any RooUnfold step ([[evenet-agent-unfolding-skill-2026]]). It encodes several of this page's findings as rules:
+- **Response matrix.** Fill every truth-valid event (`Fill` if reco is valid, `Miss` if not, check for `Fake`). Test validity with `isnan()`.
+- **Binning.** Bin jointly across the full range, then slice: the same flattening the released code uses.
+- **Truth side.** Use real truth particles carried as `extra_save` fields, never truth-matched reco.
+- **Checks.** Three verification plots, the last a truth-direct / raw-reco / unfolded table for D.
+- **Uncertainty.** Analytic `Hunfold(2)` errors (per [[evenet-agent-unfolding-skill-2026]]).
+
+What it leaves out is what this page calls the automation target. There is **no guidance on the regulariser (*k*, iterations) or on a stability sweep**, and **no question of whether the response sample is independent** of the unfolded one *(inference from absence)*.
+
+It also disagrees with the wiki in three places (details on [[evenet-agent-unfolding-skill-2026]] § Contradictions):
+
+| Point | Skill file | Wiki |
+|---|---|---|
+| Unfolded close to truth | "a correct unfold should land close to the truth-direct value" | guaranteed by construction when the response is built from the same events; ep-0004 measured 1.4×10⁻⁷ agreement ([[P-005]], [[P-016]]) |
+| Quadrature for D | valid if each C_ij was unfolded as its own 1D histogram | lower bound: same events, correlated parameters ([[P-009]]) |
+| `!= nan` bug | makes `Miss` unreachable, and `Miss` carries acceptance | unreachable, but `Fill(NaN, truth)` already does `Miss`'s job; bit-identical in four runs (above) |
+
+A fourth tension, *(inference)*: it requests the full covariance via `Hunfold(2)`, but propagates to C_ij = −9⟨…⟩ with per-bin σ only. This drops the bin-to-bin correlations noted under *How it works*.
+
 ## Related
-[[spin-correlation-matrix]] · [[chsh-bell-inequality]] · [[fast-detector-simulation]] · [[root-roofit]] · [[systematic-uncertainty-dominance]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[atlas-same-sign-ww-jj-2024]] · [[profile-likelihood-ratio]]
+[[spin-correlation-matrix]] · [[chsh-bell-inequality]] · [[fast-detector-simulation]] · [[root-roofit]] · [[systematic-uncertainty-dominance]] · [[ml-in-hep-analysis]] · [[evenet-foundation-model-2026]] · [[foundation-models-in-hep]] · [[evenet-tt2l-qc-study-code-2026]] · [[helicity-basis]] · [[atlas-same-sign-ww-jj-2024]] · [[profile-likelihood-ratio]] · [[evenet-agent-unfolding-skill-2026]] · [[evenet-agent]]
